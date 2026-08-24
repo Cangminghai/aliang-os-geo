@@ -1,0 +1,647 @@
+/* Company is a folder in the primary navigation. Its four page sections live
+   directly below the company item, while the project switcher stays lower. */
+.company-subnav {
+  display: none !important;
+  margin: 8px 0 8px 18px !important;
+  padding: 0 0 0 12px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+.rail-folder {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.side:has(.rail-tab[data-view="company"].active) .company-subnav {
+  display: block !important;
+}
+
+.company-subnav .context-heading {
+  display: flex !important;
+  min-height: 40px !important;
+  margin: 0 0 5px !important;
+  padding: 8px 8px 8px 10px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.company-subnav .context-heading > div {
+  min-width: 0 !important;
+}
+
+.company-subnav .context-label {
+  display: block !important;
+  color: #9fb3ce !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+
+.company-subnav .context-heading strong {
+  display: block !important;
+  overflow: hidden !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.company-subnav .context-add-button {
+  display: grid !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  place-items: center !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.company-subnav .context-add-button .icon {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+.company-subnav .context-nav {
+  display: grid !important;
+  gap: 2px !important;
+  padding: 0 !important;
+}
+
+.company-subnav .context-link {
+  position: relative !important;
+  display: grid !important;
+  min-height: 38px !important;
+  padding: 7px 8px 7px 12px !important;
+  gap: 1px !important;
+  border: 1px solid transparent !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: #d7e2f0 !important;
+  text-align: left !important;
+}
+
+.company-subnav .context-link::before {
+  position: absolute;
+  top: 50%;
+  left: -13px;
+  width: 12px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  content: "";
+}
+
+.company-subnav .context-link span {
+  color: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+
+.company-subnav .context-link small {
+  overflow: hidden !important;
+  color: #9fb3ce !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.company-subnav .context-link:hover,
+.company-subnav .context-link.active {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.company-subnav .context-link.active::after {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+  content: "";
+}
+
+.side:not(:has(#view-master.active)) .side-context {
+  margin-top: 8px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+@media (max-width: 760px) {
+  .rail-folder {
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+
+  .company-subnav {
+    display: none !important;
+  }
+
+  .side:has(.rail-tab[data-view="company"].active) .company-subnav {
+    display: block !important;
+    margin: 0 10px 10px !important;
+    padding: 0 0 0 10px !important;
+  }
+}
+
+/* Empty states keep an unselected project from looking like a broken layout. */
+.knowledge-side:empty,
+.knowledge-content:empty,
+#deliveryPlanSummary:empty,
+#deliveryCommandPanel:empty,
+#deliveryPlanSteps:empty {
+  display: grid !important;
+  min-height: 112px !important;
+  place-items: center !important;
+  border: 1px dashed var(--reference-line) !important;
+  border-radius: 6px !important;
+  background: #fafbfc !important;
+  color: var(--reference-muted) !important;
+  text-align: center !important;
+}
+
+.knowledge-side:empty::before {
+  content: "选择公司后查看资料分区";
+}
+
+.knowledge-content:empty::before {
+  content: "选择公司后加载品牌事实、优化方向和竞品配置";
+}
+
+#deliveryPlanSummary:empty::before,
+#deliveryCommandPanel:empty::before,
+#deliveryPlanSteps:empty::before {
+  content: "选择公司后加载检测与交付数据";
+}
+
+/* The first-page navigation has no project switcher block or status controls
+   at the bottom. Keep their DOM hooks for existing data refresh code, but do
+   not expose those implementation controls in the product navigation. */
+.shell:has(#view-master.active) .side-context,
+.shell:not(:has(#view-master.active)) .side-context,
+.shell:has(#view-master.active) .rail-bottom,
+.shell:not(:has(#view-master.active)) .rail-bottom {
+  display: none !important;
+}
+
+.shell:has(#view-master.active) .side-rail,
+.shell:not(:has(#view-master.active)) .side-rail {
+  min-height: 100vh !important;
+  padding-bottom: 24px !important;
+}
+
+/* One continuous metric band: a single outer radius and shadow, with quiet
+   dividers between equal-height values. */
+.company-ops-bar {
+  overflow: hidden !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: var(--reference-shadow) !important;
+}
+
+.shell:not(:has(#view-master.active)) .company-ops-bar {
+  border-radius: 12px !important;
+}
+
+.company-ops-bar-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(150px, 1.15fr) !important;
+  grid-template-rows: 166px !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+}
+
+.company-ops-bar-grid .metric {
+  display: grid !important;
+  min-width: 0 !important;
+  min-height: 166px !important;
+  padding: 18px 14px !important;
+  align-content: start !important;
+  grid-template-rows: auto minmax(44px, auto) 32px 10px !important;
+  gap: 7px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--reference-line) !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.company-ops-bar-grid .metric:last-child {
+  border-right: 0 !important;
+  background: #fafbfc !important;
+}
+
+.company-ops-bar-grid .data-card-label {
+  overflow: hidden !important;
+  color: var(--reference-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.company-ops-bar-grid .data-card-value {
+  overflow: hidden !important;
+  color: var(--reference-ink) !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.company-ops-bar-grid .metric:last-child .data-card-value {
+  display: -webkit-box !important;
+  overflow: hidden !important;
+  font-size: 18px !important;
+  line-height: 1.22 !important;
+  white-space: normal !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+}
+
+.company-ops-bar-grid .metric small {
+  display: block !important;
+  overflow: hidden !important;
+  min-height: 32px !important;
+  color: var(--reference-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.company-ops-bar-grid .progress-meter {
+  align-self: end !important;
+  height: 10px !important;
+  border-radius: 999px !important;
+  background: #ebecf0 !important;
+}
+
+.company-ops-bar-grid .progress-meter b {
+  border-radius: 999px !important;
+  background: var(--reference-primary) !important;
+}
+
+.company-ops-bar > .hero-actions {
+  display: flex !important;
+  min-height: 66px !important;
+  margin: 0 !important;
+  padding: 14px 18px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-top: 1px solid var(--reference-line) !important;
+  background: #fafbfc !important;
+}
+
+/* Knowledge sections are tabs, not rectangular action cards. */
+.knowledge-tabs {
+  display: flex !important;
+  gap: 6px !important;
+  padding: 0 0 12px !important;
+  border-bottom: 1px solid var(--reference-line) !important;
+}
+
+.knowledge-tab {
+  min-height: 36px !important;
+  padding: 7px 13px !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--reference-muted) !important;
+  box-shadow: none !important;
+}
+
+.knowledge-tab:hover {
+  border-color: #b3d4ff !important;
+  background: #f4f8ff !important;
+  color: var(--reference-primary) !important;
+}
+
+.knowledge-tab.active {
+  border-color: #b3d4ff !important;
+  background: #deebff !important;
+  color: var(--reference-primary) !important;
+}
+
+/* The shared button rule is intentionally broad. Repeat the page scope here
+   so knowledge sections remain a quiet segmented control instead of six
+   unrelated primary buttons. */
+.shell:not(:has(#view-master.active)) .knowledge-tabs .knowledge-tab {
+  min-height: 36px !important;
+  padding: 7px 13px !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: var(--reference-muted) !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .knowledge-tabs .knowledge-tab:hover {
+  border-color: #b3d4ff !important;
+  background: #f4f8ff !important;
+  color: var(--reference-primary) !important;
+}
+
+.shell:not(:has(#view-master.active)) .knowledge-tabs .knowledge-tab.active {
+  border-color: #b3d4ff !important;
+  background: #deebff !important;
+  color: var(--reference-primary) !important;
+}
+
+.shell:not(:has(#view-master.active)) .knowledge-mode-switch .knowledge-mode {
+  min-height: 34px !important;
+  padding: 6px 14px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--reference-muted) !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .knowledge-mode-switch .knowledge-mode.active {
+  border: 0 !important;
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .knowledge-side,
+.shell:not(:has(#view-master.active)) .knowledge-content {
+  border-radius: 10px !important;
+}
+
+.shell:not(:has(#view-master.active)) .knowledge-field-grid,
+.shell:not(:has(#view-master.active)) .knowledge-read-note,
+.shell:not(:has(#view-master.active)) .knowledge-read-card,
+.shell:not(:has(#view-master.active)) .knowledge-empty {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+body .shell #view-company.active .knowledge-tabs .knowledge-tab {
+  min-height: 36px !important;
+  padding: 7px 13px !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: var(--reference-muted) !important;
+  box-shadow: none !important;
+}
+
+body .shell #view-company.active .knowledge-tabs .knowledge-tab:hover {
+  border-color: #b3d4ff !important;
+  background: #f4f8ff !important;
+  color: var(--reference-primary) !important;
+}
+
+body .shell #view-company.active .knowledge-tabs .knowledge-tab.active {
+  border-color: #b3d4ff !important;
+  background: #deebff !important;
+  color: var(--reference-primary) !important;
+}
+
+body .shell #view-company.active .knowledge-mode-switch .knowledge-mode {
+  min-height: 34px !important;
+  padding: 6px 14px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--reference-muted) !important;
+  box-shadow: none !important;
+}
+
+body .shell #view-company.active .knowledge-mode-switch .knowledge-mode.active {
+  border: 0 !important;
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Readiness is one information surface. Use dividers between equal cells so
+   the state cards do not look like a second layer of floating panels. */
+.shell:not(:has(#view-master.active)) #settingsReadinessPanel {
+  display: grid !important;
+  grid-template-rows: repeat(2, minmax(136px, auto)) !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card {
+  min-height: 136px !important;
+  padding: 16px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--reference-line) !important;
+  border-bottom: 1px solid var(--reference-line) !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card:nth-child(3n) {
+  border-right: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card:nth-child(n + 4) {
+  border-bottom: 0 !important;
+}
+
+.knowledge-mode-switch {
+  display: inline-flex !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 8px !important;
+  background: #f4f5f7 !important;
+}
+
+.knowledge-mode-switch .knowledge-mode {
+  min-height: 34px !important;
+  padding: 6px 14px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: var(--reference-muted) !important;
+  box-shadow: none !important;
+}
+
+.knowledge-mode-switch .knowledge-mode.active {
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 1180px) and (min-width: 761px) {
+  .company-ops-bar-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-rows: 166px !important;
+  }
+
+  .company-ops-bar-grid .metric {
+    min-height: 166px !important;
+    padding-right: 10px !important;
+    padding-left: 10px !important;
+  }
+
+  .company-ops-bar-grid .metric:nth-child(n) {
+    border-top: 0 !important;
+  }
+
+  .company-ops-bar-grid .data-card-value {
+    font-size: 22px !important;
+  }
+
+  .company-ops-bar-grid .metric:last-child .data-card-value {
+    font-size: 17px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell:has(#view-master.active) .side,
+  .shell:not(:has(#view-master.active)) .side {
+    position: relative !important;
+    z-index: 40 !important;
+    overflow: visible !important;
+  }
+
+  .shell:has(#view-master.active) .side-rail,
+  .shell:not(:has(#view-master.active)) .side-rail {
+    display: grid !important;
+    grid-template-columns: 32px minmax(0, 1fr) !important;
+    grid-template-rows: 42px !important;
+    align-items: start !important;
+    gap: 8px !important;
+    min-height: 66px !important;
+    padding: 10px !important;
+    overflow: visible !important;
+  }
+
+  .shell:has(#view-master.active) .brand-mark,
+  .shell:not(:has(#view-master.active)) .brand-mark {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 32px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+
+  .shell:has(#view-master.active) .brand-mark::after,
+  .shell:not(:has(#view-master.active)) .brand-mark::after {
+    display: none !important;
+  }
+
+  .shell:has(#view-master.active) .brand-mark .icon,
+  .shell:not(:has(#view-master.active)) .brand-mark .icon {
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  .shell:has(#view-master.active) .rail-nav,
+  .shell:not(:has(#view-master.active)) .rail-nav {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+    overflow: visible !important;
+    align-items: center !important;
+  }
+
+  .shell:has(#view-master.active) .rail-tab,
+  .shell:not(:has(#view-master.active)) .rail-tab {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 0 7px !important;
+    gap: 6px !important;
+    border-radius: 8px !important;
+  }
+
+  .shell:has(#view-master.active) .rail-tab .icon,
+  .shell:not(:has(#view-master.active)) .rail-tab .icon {
+    width: 16px !important;
+    height: 16px !important;
+    flex-basis: 16px !important;
+  }
+
+  .shell:has(#view-master.active) .rail-tab span,
+  .shell:not(:has(#view-master.active)) .rail-tab span {
+    font-size: 11px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .rail-folder {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .company-subnav {
+    position: absolute !important;
+    z-index: 30 !important;
+    top: 48px !important;
+    left: 0 !important;
+    width: 230px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-left: 0 !important;
+    border-radius: 0 10px 10px 10px !important;
+    background: var(--reference-sidebar) !important;
+    box-shadow: 0 10px 24px rgba(9, 30, 66, 0.22) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .company-subnav .context-heading {
+    margin: 0 0 5px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .company-subnav .context-nav {
+    padding: 0 !important;
+  }
+
+  .company-ops-bar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, 150px) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .company-workspace .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .company-ops-bar-grid .metric {
+    min-height: 150px !important;
+    padding: 16px 14px !important;
+  }
+
+  .company-ops-bar-grid .metric:nth-child(odd) {
+    border-right: 1px solid var(--reference-line) !important;
+  }
+
+  .company-ops-bar-grid .metric:nth-child(even) {
+    border-right: 0 !important;
+  }
+
+  .company-ops-bar-grid .metric:nth-child(n + 3) {
+    border-top: 1px solid var(--reference-line) !important;
+  }
+
+  .knowledge-tabs {
+    overflow-x: auto !important;
+  }
+}

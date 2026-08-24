@@ -1,0 +1,17 @@
+{
+  "repoRoot": "G:\\BDE\\GEO",
+  "pythonExe": "C:\\Users\\luoveau\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "inputMode": "local_json",
+  "intakePath": "G:\\BDE\\GEO\\examples\\intake_record.sample.json",
+  "feishuRecordId": "",
+  "outputDir": "G:\\BDE\\GEO\\output\\n8n_campaign_run",
+  "maxArticleTasks": 2,
+  "maxRewriteRounds": 1,
+  "skipOllama": false,
+  "stackAction": "start",
+  "syncDraftsToFeishu": false,
+  "notes": [
+    "把这个文件里的值同步到 n8n 的 Seed 节点即可",
+    "如果切换为飞书记录模式，请把 inputMode 改为 feishu_record 并填写 feishuRecordId"
+  ]
+}

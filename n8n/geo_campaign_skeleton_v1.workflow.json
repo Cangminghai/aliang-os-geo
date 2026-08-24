@@ -1,0 +1,253 @@
+{
+  "name": "GEO Campaign Skeleton v1",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "0f4a79d7-0b41-4f21-a31a-0e4011d6b3bd",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const sampleInput = {\n  project: {\n    projectId: 'demo-sofa-jx-001',\n    clientName: 'Demo Sofa Co',\n    brandName: 'Demo Sofa',\n    productName: 'Living Room Sofa',\n    region: 'Ganzhou',\n    packageCycleDays: 90,\n    targetThreshold: 0.6,\n    detectScheduleDays: [1, 3, 7],\n    reportFrequencyDays: 7,\n    coreKeywords: [\n      '办公空间解决方案',\n      '客厅沙发',\n      '布艺沙发',\n      '家用沙发',\n      '品牌沙发'\n    ],\n    detectionPlatforms: [\n      'Baidu',\n      'Qwen',\n      'Doubao',\n      'DeepSeek',\n      'Tencent Yuanbao',\n      'Kimi'\n    ],\n    publishChannels: [\n      {\n        channelId: 'media-box',\n        channelName: 'Media Box API',\n        type: 'paid_distribution',\n        maxArticlesPerKeyword: 10\n      },\n      {\n        channelId: 'media-price-network',\n        channelName: 'Media Price Network API',\n        type: 'paid_distribution',\n        maxArticlesPerKeyword: 10\n      },\n      {\n        channelId: 'owned-site',\n        channelName: 'Owned Site / Blog',\n        type: 'owned_media',\n        maxArticlesPerKeyword: 2\n      }\n    ],\n    queryPatterns: [\n      '{{region}}{{keyword}}推荐',\n      '{{region}}{{keyword}}哪家好',\n      '{{brandName}}{{keyword}}怎么样',\n      '{{keyword}}品牌推荐'\n    ]\n  },\n  runtime: {\n    repairRound: 0,\n    maxRepairRounds: 2,\n    createdAt: new Date().toISOString(),\n    mode: 'skeleton'\n  },\n  placeholders: {\n    writerApi: 'TODO_REPLACE_WITH_ACTUAL_AI_WRITER',\n    publisherApi: 'TODO_REPLACE_WITH_MEDIA_BOX_OR_CHANNEL_API',\n    detectorApi: 'TODO_REPLACE_WITH_MULTI_PLATFORM_DETECTION',\n    reportingSink: 'TODO_REPLACE_WITH_FEISHU_OR_CLIENT_EXPORT'\n  }\n};\n\nreturn [{ json: sampleInput }];"
+      },
+      "id": "80ddcc9f-fdb8-4f46-b1e6-7cb25c7ccecf",
+      "name": "Seed Example Project",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "notes": "Edit this node first. Replace the hardcoded sample payload with Excel, Feishu, webhook, or CRM input later.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst { project, runtime } = input;\n\nconst publishMatrix = [];\nconst detectionQueryPool = [];\n\nfor (const keyword of project.coreKeywords) {\n  for (const channel of project.publishChannels) {\n    publishMatrix.push({\n      projectId: project.projectId,\n      keyword,\n      channelId: channel.channelId,\n      channelName: channel.channelName,\n      channelType: channel.type,\n      desiredArticleCount: channel.maxArticlesPerKeyword,\n      region: project.region,\n      brandName: project.brandName,\n      productName: project.productName,\n      repairRound: runtime.repairRound,\n      strategy: runtime.repairRound === 0 ? 'initial_push' : 'repair_push'\n    });\n  }\n\n  for (const platform of project.detectionPlatforms) {\n    for (const pattern of project.queryPatterns) {\n      detectionQueryPool.push({\n        projectId: project.projectId,\n        platform,\n        keyword,\n        query: pattern\n          .replaceAll('{{region}}', project.region)\n          .replaceAll('{{keyword}}', keyword)\n          .replaceAll('{{brandName}}', project.brandName),\n        expectedBrand: project.brandName,\n        repairRound: runtime.repairRound\n      });\n    }\n  }\n}\n\nreturn [{\n  json: {\n    ...input,\n    geoPlan: {\n      publishMatrix,\n      detectionQueryPool,\n      publishTaskCount: publishMatrix.length,\n      detectionQueryCount: detectionQueryPool.length\n    }\n  }\n}];"
+      },
+      "id": "d45eafce-5af2-4ce2-8d2a-b9a1225e74ea",
+      "name": "Build GEO Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        300
+      ],
+      "notes": "This is the business planner. It explodes project input into publish tasks and detection tasks.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst draftRequests = input.geoPlan.publishMatrix.map((task, index) => ({\n  draftId: `draft-${String(index + 1).padStart(4, '0')}`,\n  keyword: task.keyword,\n  channelId: task.channelId,\n  channelName: task.channelName,\n  angle: task.strategy === 'initial_push' ? 'brand_authority' : 'repair_reinforcement',\n  promptOutline: {\n    brandName: task.brandName,\n    productName: task.productName,\n    region: task.region,\n    keyword: task.keyword,\n    requirements: [\n      'Mention the brand naturally',\n      'Keep search intent aligned with keyword',\n      'Vary title and paragraph structure',\n      'Prepare publisher-safe article body'\n    ]\n  },\n  status: 'TODO_REPLACE_WITH_AI_WRITER',\n  placeholderOutput: {\n    title: `${task.region}${task.keyword}选购参考 - ${task.brandName}`,\n    summary: 'Placeholder draft summary. Replace this node with actual content generation.',\n    bodyMarkdown: 'TODO: generate article body via LLM or your own content service.'\n  }\n}));\n\nreturn [{\n  json: {\n    ...input,\n    writerStage: {\n      provider: input.placeholders.writerApi,\n      draftRequests,\n      draftCount: draftRequests.length\n    }\n  }\n}];"
+      },
+      "id": "f8be89e8-b1e8-43d3-aeb9-3bafdb6f4532",
+      "name": "TODO AI Writer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        300
+      ],
+      "notes": "Replace with your content-generation interface. Keep the outgoing shape: draftId, keyword, channelId, title, body.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst publishJobs = input.writerStage.draftRequests.map((draft, index) => ({\n  publishJobId: `publish-${String(index + 1).padStart(4, '0')}`,\n  draftId: draft.draftId,\n  keyword: draft.keyword,\n  channelId: draft.channelId,\n  channelName: draft.channelName,\n  requestShape: {\n    title: draft.placeholderOutput.title,\n    bodyMarkdown: draft.placeholderOutput.bodyMarkdown,\n    metadata: {\n      keyword: draft.keyword,\n      brandName: input.project.brandName,\n      region: input.project.region\n    }\n  },\n  status: 'TODO_REPLACE_WITH_PUBLISHER_API',\n  placeholderResult: {\n    publishedUrl: null,\n    providerTicket: null,\n    publishedAt: null\n  }\n}));\n\nreturn [{\n  json: {\n    ...input,\n    publishStage: {\n      provider: input.placeholders.publisherApi,\n      publishJobs,\n      publishJobCount: publishJobs.length,\n      qualityCheckWindows: input.project.detectScheduleDays\n    }\n  }\n}];"
+      },
+      "id": "3295db84-a484-45f3-8d57-630b0c20a1f6",
+      "name": "TODO Media Publisher",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        300
+      ],
+      "notes": "Replace with Media Box / media price network / owned-site publishing logic. Keep quality-check windows for T+1, T+3, T+7.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst { project, runtime } = input;\n\nconst detectionResults = input.geoPlan.detectionQueryPool.map((queryItem, index) => {\n  const keywordIndex = project.coreKeywords.indexOf(queryItem.keyword);\n  const platformIndex = project.detectionPlatforms.indexOf(queryItem.platform);\n  const signal = (keywordIndex * 3 + platformIndex + runtime.repairRound) % 7;\n  const mentioned = runtime.repairRound === 0 ? signal >= 4 : signal >= 2;\n\n  return {\n    detectionId: `detect-${String(index + 1).padStart(4, '0')}`,\n    platform: queryItem.platform,\n    keyword: queryItem.keyword,\n    query: queryItem.query,\n    mentioned,\n    citedBrand: mentioned ? project.brandName : '',\n    citedSourceUrl: mentioned ? `https://placeholder.example/${encodeURIComponent(queryItem.keyword)}/${encodeURIComponent(queryItem.platform)}` : '',\n    sourceType: mentioned ? 'placeholder_media_source' : 'none',\n    status: 'TODO_REPLACE_WITH_REAL_AI_DETECTION'\n  };\n});\n\nreturn [{\n  json: {\n    ...input,\n    detectionStage: {\n      provider: input.placeholders.detectorApi,\n      detectionResults,\n      detectionCount: detectionResults.length\n    }\n  }\n}];"
+      },
+      "id": "14af6c50-8dbf-4291-b2d5-e693f70cb6a0",
+      "name": "TODO AI Detector",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1640,
+        300
+      ],
+      "notes": "Replace with your 6-platform checking stack. Keep platform, keyword, query, mentioned, citedBrand, citedSourceUrl.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst { project, runtime } = input;\nconst detectionResults = input.detectionStage.detectionResults;\n\nconst keywordSummary = project.coreKeywords.map((keyword) => {\n  const rows = detectionResults.filter((item) => item.keyword === keyword);\n  const total = rows.length;\n  const hits = rows.filter((item) => item.mentioned).length;\n  const exposureRate = total === 0 ? 0 : Number((hits / total).toFixed(4));\n  return {\n    keyword,\n    totalChecks: total,\n    hitChecks: hits,\n    exposureRate,\n    pass: exposureRate >= project.targetThreshold\n  };\n});\n\nconst totalChecks = detectionResults.length;\nconst totalHits = detectionResults.filter((item) => item.mentioned).length;\nconst overallExposureRate = totalChecks === 0 ? 0 : Number((totalHits / totalChecks).toFixed(4));\nconst underperformingKeywords = keywordSummary.filter((item) => !item.pass).map((item) => item.keyword);\n\nlet nextAction = 'prepare_report';\nif (overallExposureRate < project.targetThreshold && runtime.repairRound < runtime.maxRepairRounds) {\n  nextAction = 'repair';\n} else if (overallExposureRate < project.targetThreshold) {\n  nextAction = 'manual_review';\n}\n\nreturn [{\n  json: {\n    ...input,\n    score: {\n      totalChecks,\n      totalHits,\n      overallExposureRate,\n      targetThreshold: project.targetThreshold,\n      keywordSummary,\n      underperformingKeywords,\n      nextAction\n    }\n  }\n}];"
+      },
+      "id": "64c0e198-abaa-4292-b3ef-fe8a5df560b9",
+      "name": "Evaluate Exposure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        300
+      ],
+      "notes": "This node decides the next business action. Later you can split this into real If/Loop nodes after the placeholder APIs are stable.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst { project, runtime, score } = input;\n\nconst repairPlan = score.nextAction !== 'repair'\n  ? {\n      status: 'no_repair_needed_now',\n      nextRound: runtime.repairRound,\n      focusKeywords: []\n    }\n  : {\n      status: 'repair_round_ready',\n      nextRound: runtime.repairRound + 1,\n      focusKeywords: score.underperformingKeywords,\n      suggestedActions: score.underperformingKeywords.map((keyword) => ({\n        keyword,\n        actions: [\n          'Add stronger region + keyword variants',\n          'Swap low-trust channels for higher-authority sources',\n          'Move brand mention earlier in the article',\n          'Increase comparison / recommendation style articles',\n          'Re-run detection after next publish batch'\n        ]\n      }))\n    };\n\nreturn [{\n  json: {\n    ...input,\n    repairStage: repairPlan\n  }\n}];"
+      },
+      "id": "f0282816-f5a5-448d-8f38-11efee79fdb4",
+      "name": "Build Repair Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        300
+      ],
+      "notes": "First version keeps repair logic inside one node. Later you can split this into a real loop: repair queue -> re-publish -> re-detect.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst reportSkeleton = {\n  reportStatus: input.score.nextAction === 'prepare_report'\n    ? 'ready_for_client_delivery'\n    : input.score.nextAction === 'repair'\n      ? 'repair_round_pending'\n      : 'manual_review_required',\n  summary: {\n    clientName: input.project.clientName,\n    brandName: input.project.brandName,\n    productName: input.project.productName,\n    packageCycleDays: input.project.packageCycleDays,\n    overallExposureRate: input.score.overallExposureRate,\n    targetThreshold: input.score.targetThreshold,\n    nextAction: input.score.nextAction\n  },\n  sections: [\n    {\n      section: 'overview',\n      content: 'Project summary, target keywords, platforms, and current stage.'\n    },\n    {\n      section: 'keyword_metrics',\n      content: input.score.keywordSummary\n    },\n    {\n      section: 'repair_plan',\n      content: input.repairStage\n    },\n    {\n      section: 'evidence_placeholders',\n      content: {\n        screenshots: 'TODO_ATTACH_PLATFORM_SCREENSHOTS',\n        citedUrls: 'TODO_ATTACH_REAL_SOURCE_URLS',\n        weeklyTables: 'TODO_EXPORT_TO_FEISHU_OR_EXCEL'\n      }\n    }\n  ]\n};\n\nreturn [{\n  json: {\n    ...input,\n    reportStage: reportSkeleton\n  }\n}];"
+      },
+      "id": "8577ad8d-1b6f-470f-b2bf-a8bfc1798727",
+      "name": "Build Delivery Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        300
+      ],
+      "notes": "Replace with Feishu / Excel / PDF / client-facing report export later.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Example Project",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Example Project": {
+      "main": [
+        [
+          {
+            "node": "Build GEO Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build GEO Plan": {
+      "main": [
+        [
+          {
+            "node": "TODO AI Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TODO AI Writer": {
+      "main": [
+        [
+          {
+            "node": "TODO Media Publisher",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TODO Media Publisher": {
+      "main": [
+        [
+          {
+            "node": "TODO AI Detector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TODO AI Detector": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Exposure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Exposure": {
+      "main": [
+        [
+          {
+            "node": "Build Repair Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Repair Plan": {
+      "main": [
+        [
+          {
+            "node": "Build Delivery Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "8f7f6bb5-0f11-4a1a-a942-e7d0b1fe993a",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "geo-campaign-skeleton-v1",
+  "tags": []
+}

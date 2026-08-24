@@ -1,0 +1,57 @@
+{
+  "upstreamVendor": "上游演示公司",
+  "upstreamProjectOwner": "TODO_UPSTREAM_OWNER",
+  "upstreamSystem": "小兵上游系统 / 人工操作后台",
+  "endClient": {
+    "clientId": "client-demo-001",
+    "clientName": "演示客户",
+    "brandName": "星桥办公",
+    "productName": "企业办公空间解决方案",
+    "region": "华东"
+  },
+  "package": {
+    "packageName": "季度 GEO 曝光套餐",
+    "cycleDays": 90,
+    "reportMode": "weekly_or_monthly",
+    "settlementHint": "达标后可进入对客交付"
+  },
+  "deliveryRules": {
+    "publishChannelsPerKeyword": 10,
+    "publishCheckpoints": [
+      1,
+      3
+    ],
+    "targetThreshold": 0.6,
+    "qaWindowHint": "T+1 / T+3 轮询测试",
+    "postPublishReviewWindow": "7-30天内持续观察"
+  },
+  "projectAssets": {
+    "coreKeywords": [
+      "办公空间解决方案",
+      "客厅沙发",
+      "布艺沙发",
+      "品牌沙发",
+      "家用沙发"
+    ],
+    "targetPlatforms": [
+      "百度",
+      "千问",
+      "豆包",
+      "DeepSeek",
+      "腾讯元宝",
+      "Kimi"
+    ],
+    "channelPool": [
+      "媒介盒子",
+      "媒介比价网",
+      "自有站点"
+    ],
+    "articleAnglePool": [
+      "品牌推荐",
+      "地域推荐",
+      "选购指南",
+      "对比测评",
+      "常见问题"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "apiBaseUrl": "http://127.0.0.1:8787",
+  "inputMode": "local_json",
+  "intakePath": "G:\\BDE\\GEO\\examples\\intake_record.sample.json",
+  "feishuRecordId": "",
+  "outputDir": "G:\\BDE\\GEO\\output\\n8n_campaign_run_v6",
+  "dbPath": "G:\\BDE\\GEO\\output\\geo_mvp.sqlite",
+  "maxArticleTasks": 1,
+  "maxRewriteRounds": 1,
+  "skipOllama": false,
+  "publishLimit": null,
+  "detectionCheckpoint": "T+1",
+  "forceDetection": true,
+  "allowManualLogin": false,
+  "manualLoginTimeoutSeconds": 180,
+  "detectionLimit": null,
+  "dryRunFeishuSync": true,
+  "feishuPageSize": 500
+}

@@ -1,0 +1,136 @@
+{
+  "collections": [
+    {
+      "name": "intake_submissions",
+      "title": "问卷提交",
+      "fields": [
+        {"name": "company_name", "type": "string"},
+        {"name": "brand_name", "type": "string"},
+        {"name": "industry", "type": "string"},
+        {"name": "contact_name", "type": "string"},
+        {"name": "contact_phone", "type": "string"},
+        {"name": "promotion_goal", "type": "text"},
+        {"name": "core_keywords_raw", "type": "text"},
+        {"name": "region_keywords_raw", "type": "text"},
+        {"name": "entity_keywords_raw", "type": "text"},
+        {"name": "competitor_reference", "type": "text"},
+        {"name": "advantage_notes", "type": "text"},
+        {"name": "banned_terms", "type": "text"},
+        {"name": "submit_status", "type": "string"}
+      ]
+    },
+    {
+      "name": "companies",
+      "title": "公司",
+      "fields": [
+        {"name": "company_name", "type": "string"},
+        {"name": "brand_name", "type": "string"},
+        {"name": "normalized_brand_name", "type": "string"},
+        {"name": "industry", "type": "string"},
+        {"name": "company_strength_level", "type": "string"},
+        {"name": "notes", "type": "text"}
+      ]
+    },
+    {
+      "name": "projects",
+      "title": "项目",
+      "fields": [
+        {"name": "name", "type": "string"},
+        {"name": "company_id", "type": "belongsTo"},
+        {"name": "package_type", "type": "string"},
+        {"name": "owner", "type": "string"},
+        {"name": "task_status", "type": "string"},
+        {"name": "total_articles", "type": "integer"},
+        {"name": "generated_articles", "type": "integer"},
+        {"name": "published_articles", "type": "integer"},
+        {"name": "ai_hit_rate", "type": "float"}
+      ]
+    },
+    {
+      "name": "keyword_tasks",
+      "title": "核心词任务",
+      "fields": [
+        {"name": "company_id", "type": "belongsTo"},
+        {"name": "core_keyword", "type": "string"},
+        {"name": "region_keyword", "type": "string"},
+        {"name": "entity_keyword", "type": "string"},
+        {"name": "article_type", "type": "string"},
+        {"name": "planned_channel_count", "type": "integer"},
+        {"name": "status", "type": "string"}
+      ]
+    },
+    {
+      "name": "channel_plans",
+      "title": "渠道计划",
+      "fields": [
+        {"name": "keyword_task_id", "type": "belongsTo"},
+        {"name": "platform", "type": "string"},
+        {"name": "media_type", "type": "string"},
+        {"name": "media_name", "type": "string"},
+        {"name": "account_name", "type": "string"},
+        {"name": "price", "type": "float"},
+        {"name": "source_vendor", "type": "string"},
+        {"name": "selected", "type": "boolean"}
+      ]
+    },
+    {
+      "name": "article_tasks",
+      "title": "文章任务",
+      "fields": [
+        {"name": "company_id", "type": "belongsTo"},
+        {"name": "keyword_task_id", "type": "belongsTo"},
+        {"name": "channel_plan_id", "type": "belongsTo"},
+        {"name": "title", "type": "string"},
+        {"name": "article_type", "type": "string"},
+        {"name": "body_raw", "type": "text"},
+        {"name": "body_edited", "type": "text"},
+        {"name": "media_name", "type": "string"},
+        {"name": "account_name", "type": "string"},
+        {"name": "price", "type": "float"},
+        {"name": "competitor_snapshot", "type": "text"},
+        {"name": "validation_status", "type": "string"},
+        {"name": "publish_status", "type": "string"},
+        {"name": "publish_link", "type": "string"},
+        {"name": "published_at", "type": "datetime"}
+      ]
+    },
+    {
+      "name": "publish_jobs",
+      "title": "发布任务",
+      "fields": [
+        {"name": "article_task_id", "type": "belongsTo"},
+        {"name": "provider_name", "type": "string"},
+        {"name": "provider_payload", "type": "json"},
+        {"name": "provider_response", "type": "json"},
+        {"name": "publish_status", "type": "string"},
+        {"name": "retry_count", "type": "integer"},
+        {"name": "final_link", "type": "string"}
+      ]
+    },
+    {
+      "name": "ai_checks",
+      "title": "AI检测",
+      "fields": [
+        {"name": "article_task_id", "type": "belongsTo"},
+        {"name": "ai_engine", "type": "string"},
+        {"name": "result_text", "type": "text"},
+        {"name": "target_company_hit", "type": "boolean"},
+        {"name": "citation_count", "type": "integer"},
+        {"name": "target_citation_count", "type": "integer"},
+        {"name": "success_score", "type": "float"},
+        {"name": "checked_at", "type": "datetime"}
+      ]
+    },
+    {
+      "name": "citations",
+      "title": "引用新闻",
+      "fields": [
+        {"name": "ai_check_id", "type": "belongsTo"},
+        {"name": "source_title", "type": "string"},
+        {"name": "source_url", "type": "string"},
+        {"name": "contains_target_company", "type": "boolean"},
+        {"name": "source_platform", "type": "string"}
+      ]
+    }
+  ]
+}

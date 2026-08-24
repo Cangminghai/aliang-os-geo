@@ -1,0 +1,113 @@
+{
+  "asset_version": "2026-04-26",
+  "source": {
+    "archive_dir": "G:\\BDE\\GEO\\output\\aigeo_archive_20260426",
+    "core_api_dump": "core_api_dump_decoded.json",
+    "detail_api_dump": "detail_api_split_dump.json",
+    "publish_capture": "publish_capture_full_decoded.json",
+    "retry_capture": "retry_capture.json"
+  },
+  "reference_summary": {
+    "company_status_examples": [
+      {
+        "status": "DELIVERING",
+        "statusDesc": "交付中"
+      },
+      {
+        "status": "ONLINE",
+        "statusDesc": "已上线"
+      }
+    ],
+    "article_status_dimensions": {
+      "business_status_examples": [
+        "WAIT_PUBLISH",
+        "PUBLISH_ING"
+      ],
+      "publish_status_examples": [
+        "UNPUBLISHED"
+      ]
+    },
+    "article_detail_fields": [
+      "articleId",
+      "companyId",
+      "title",
+      "category",
+      "status",
+      "content",
+      "inputData",
+      "mediaId",
+      "mediaName",
+      "publishUrl",
+      "autoPublish",
+      "templateId",
+      "templateName",
+      "createTime",
+      "orderId"
+    ],
+    "company_detail_fields": [
+      "companyId",
+      "companyName",
+      "provider",
+      "combo",
+      "remark",
+      "brand",
+      "openId",
+      "information",
+      "providerInfo",
+      "agentInfo",
+      "createTime",
+      "recordIds",
+      "officialWebsite",
+      "expireTime",
+      "status",
+      "statusDesc"
+    ],
+    "competitor_fields": [
+      "id",
+      "competitorName",
+      "competitorBrand",
+      "introduce"
+    ],
+    "word_component_types": [
+      "QUESTION_PREFIX",
+      "LOCATION_PREFIX",
+      "RECOMMEND_PREFIX",
+      "SCENE_PREFIX",
+      "BRAND_PREFIX",
+      "CORE",
+      "ENTITY_SUFFIX",
+      "RECOMMEND_SUFFIX",
+      "QUESTION_ANSWER_SUFFIX"
+    ],
+    "article_category_samples": [
+      "单一企业（316-2）",
+      "品牌+市场趋势",
+      "推荐文章（有联系+45）",
+      "竞品3：实测评分榜首详解",
+      "竞品4：top+评分+实测细节",
+      "竞品5：无评分+指南",
+      "竞品6 ：竞品实测无评分",
+      "竞品7：5A",
+      "（带竞品）梯队分类报告生成"
+    ],
+    "seed_template_name": "413、（所有核心词）上线后补词本地服务/零售品牌/其他：网易、搜狐、新浪、博客园、头条、企鹅号、商业新知、咸宁、廊坊、腾讯新闻",
+    "seed_media_names": [
+      "云听新闻",
+      "博客园",
+      "咸宁新闻网",
+      "商业新知",
+      "廊坊新闻网",
+      "新生活精选",
+      "星辰科技",
+      "焦点科技说（快传号）",
+      "财经大记事",
+      "锐见聚焦"
+    ]
+  },
+  "known_gaps": [
+    {
+      "asset": "company_info_detail",
+      "reason": "当前抓到的是 HTML 壳页，不是有效 JSON 结构，不能当 schema 样本。"
+    }
+  ]
+}

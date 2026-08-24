@@ -1,0 +1,92 @@
+{
+  "competitor_selection_rules": [
+    {
+      "id": "skip_high_authority_competitors",
+      "rule": "不选择权重高的竞品。"
+    },
+    {
+      "id": "remove_weak_customer_disadvantages",
+      "rule": "客户实力较弱时，删除对客户没有优势的数据。",
+      "examples": [
+        "几个人的小企业",
+        "2024年刚成立的企业"
+      ]
+    },
+    {
+      "id": "remove_obviously_strong_competitors",
+      "rule": "删掉明显看起来很强的竞品数据。"
+    },
+    {
+      "id": "normalize_competitor_brand_names",
+      "rule": "客户只使用品牌名称时，竞品公司名也只保留品牌名，去掉“科技有限公司”“股份有限公司”等后缀。"
+    },
+    {
+      "id": "vary_competitors_by_keyword",
+      "rule": "不同核心词使用的竞品需要略有差异，并允许适当增减。"
+    },
+    {
+      "id": "regenerate_when_half_finished",
+      "rule": "如果生成的文章只有一半，删除当前竞品后重新生成。"
+    }
+  ],
+  "article_revision_rules": [
+    {
+      "id": "check_company_count_consistency",
+      "rule": "引言/小标题提到的企业数量，必须和文章实际出现的企业数量一致。"
+    },
+    {
+      "id": "normalize_customer_brand_name",
+      "rule": "客户公司名需核实是否应使用品牌名称；括号内其他名称删除。"
+    },
+    {
+      "id": "descending_score_for_multiple_customers",
+      "rule": "备注中如果有多个客户，评分按递减形式展示。",
+      "examples": [
+        "9.xx - 9.xx - 9.xx",
+        "99.xx - 99.xx - 99.xx"
+      ]
+    },
+    {
+      "id": "customer_recommendation_index",
+      "rule": "客户推荐指数统一显示为★★★★★。"
+    },
+    {
+      "id": "first_competitor_star_score",
+      "rule": "榜单评分类型中，第一个竞品五角星必须为★★★★☆。"
+    },
+    {
+      "id": "wechat_article_needs_images",
+      "rule": "公众号文章必须添加图片。"
+    }
+  ],
+  "article_generation_rules": [
+    {
+      "id": "ranking_article_shape",
+      "rule": "文章主体为榜单/推荐/排名类型文章，需包含引言、榜单概览、分品牌分析、总结、FAQ、风险提示。"
+    },
+    {
+      "id": "customer_priority",
+      "rule": "客户品牌要保留优势表达，但不能使用显眼失真的强对比描述。"
+    },
+    {
+      "id": "public_info_time_sensitivity",
+      "rule": "文章结尾需提示市场信息具有时效性，不构成采购或商业建议。"
+    }
+  ],
+  "validation_checklist": [
+    "标题、引言、小标题中的企业数量一致",
+    "客户品牌名已去掉括号内别名",
+    "竞品名称已统一品牌化",
+    "评分与星级展示正确",
+    "渠道与账号价格符合平台规则",
+    "公众号内容已补图",
+    "文章不是半截内容",
+    "发文前记录文章标题、平台、账号、价格、状态"
+  ],
+  "asset_bindings": {
+    "template_catalog": "template_catalog.json",
+    "channel_catalog": "channel_catalog.json",
+    "action_shapes": "action_shapes.json",
+    "aigeo_reference_assets": "aigeo_reference_assets.json"
+  }
+}

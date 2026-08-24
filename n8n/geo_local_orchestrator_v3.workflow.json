@@ -1,0 +1,200 @@
+{
+  "name": "GEO Local Orchestrator v3",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-v3",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## GEO 本地一体化编排 v3\n\n这版不是旧草图，而是直接编排当前本地可运行能力：\n\n- 先检查并启动本地栈\n- 调 `geo_mvp.cli run-local-campaign`\n- 输出 campaign package / drafts / publish queue / detection queue\n- 生成后续飞书回填命令",
+        "height": 320,
+        "width": 1620,
+        "color": 7
+      },
+      "id": "sticky-overview-v3",
+      "name": "Overview Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 先改这里\n\n1. `pythonExe`\n2. `inputMode`\n3. `intakePath` 或 `feishuRecordId`\n4. `outputDir`\n5. `skipOllama`\n\n如果只是联调结构，先把 `skipOllama` 设为 `true`。",
+        "height": 320,
+        "width": 500,
+        "color": 4
+      },
+      "id": "sticky-edit-v3",
+      "name": "Edit Here Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const runtime = {\n  repoRoot: 'G:\\\\BDE\\\\GEO',\n  pythonExe: 'C:\\\\Users\\\\luoveau\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe',\n  inputMode: 'local_json',\n  intakePath: 'G:\\\\BDE\\\\GEO\\\\examples\\\\intake_record.sample.json',\n  feishuRecordId: '',\n  outputDir: 'G:\\\\BDE\\\\GEO\\\\output\\\\n8n_campaign_run',\n  maxArticleTasks: 2,\n  maxRewriteRounds: 1,\n  skipOllama: false,\n  stackAction: 'start',\n  syncDraftsToFeishu: false,\n  notes: [\n    '如果走飞书记录模式，把 inputMode 改成 feishu_record 并填写 feishuRecordId',\n    '如果 Ollama 还没起来，先把 skipOllama 改成 true',\n    '这版 workflow 直接调用本地 Python CLI，不再把生成逻辑写死在 n8n 节点里'\n  ]\n};\nreturn [{ json: runtime }];"
+      },
+      "id": "seed-runtime-v3",
+      "name": "1 Seed Local Runtime",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        420
+      ],
+      "notes": "这是唯一需要先手动改的节点。其他节点尽量都吃这里的配置。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst sq = (value) => `'${String(value).replace(/'/g, \"''\")}'`;\n\nconst psPrefix = [\n  `[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n  `[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n  `$OutputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n  `$env:PYTHONUTF8 = '1'`,\n  `$env:PYTHONIOENCODING = 'utf-8'`,\n  `Set-Location -LiteralPath ${sq(input.repoRoot)}`\n];\n\nconst stackCommandBody = [\n  `& ${sq(`${input.repoRoot}\\\\ops\\\\geo_local_stack.ps1`)} -Action ${input.stackAction}`\n].concat(psPrefix).join('; ');\n\nlet pythonCommand = `& ${sq(input.pythonExe)} -X utf8 -m geo_mvp.cli `;\nif (input.inputMode === 'feishu_record' && input.feishuRecordId) {\n  pythonCommand += `run-local-campaign-from-feishu-record --record-id ${sq(input.feishuRecordId)} --output-dir ${sq(input.outputDir)} --max-article-tasks ${input.maxArticleTasks} --max-rewrite-rounds ${input.maxRewriteRounds}`;\n} else {\n  pythonCommand += `run-local-campaign --input ${sq(input.intakePath)} --output-dir ${sq(input.outputDir)} --max-article-tasks ${input.maxArticleTasks} --max-rewrite-rounds ${input.maxRewriteRounds}`;\n}\nif (input.skipOllama) {\n  pythonCommand += ' --skip-ollama';\n}\n\nconst integratedCommand = `powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"${stackCommandBody}; ${pythonCommand}\"`;\nreturn [{\n  json: {\n    ...input,\n    integratedCommand,\n    summary: {\n      mode: input.inputMode,\n      outputDir: input.outputDir,\n      skipOllama: input.skipOllama,\n      maxArticleTasks: input.maxArticleTasks,\n      maxRewriteRounds: input.maxRewriteRounds\n    }\n  }\n}];"
+      },
+      "id": "build-command-v3",
+      "name": "2 Build Integrated Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        420
+      ],
+      "notes": "这个节点会先调用 geo_local_stack.ps1，再直接调用 geo_mvp.cli 生成本地执行包。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "executeOnce": true,
+        "command": "={{ $json.integratedCommand }}"
+      },
+      "id": "execute-local-campaign-v3",
+      "name": "3 Execute Local Campaign",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        420
+      ],
+      "notes": "如果本机路径不一样，优先回到 Seed 节点修改。这里预期 stdout 返回 JSON 摘要。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const row = $input.first().json;\nlet parsed;\ntry {\n  parsed = JSON.parse(row.stdout || '{}');\n} catch (error) {\n  parsed = {\n    parseError: String(error),\n    stdout: row.stdout || '',\n    stderr: row.stderr || '',\n    exitCode: row.exitCode,\n  };\n}\n\nconst repoRoot = 'G:\\\\BDE\\\\GEO';\nconst pythonExe = 'C:\\\\Users\\\\luoveau\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe';\nconst sq = (value) => `'${String(value).replace(/'/g, \"''\")}'`;\nconst campaignPath = parsed?.written_files?.campaign_package || '';\nlet syncDraftsCommand = '';\nif (campaignPath) {\n  const ps = [\n    `[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n    `[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n    `$OutputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n    `$env:PYTHONUTF8 = '1'`,\n    `$env:PYTHONIOENCODING = 'utf-8'`,\n    `Set-Location -LiteralPath ${sq(repoRoot)}`,\n    `& ${sq(pythonExe)} -X utf8 -m geo_mvp.cli sync-campaign-drafts-to-feishu --campaign ${sq(campaignPath)} --dry-run`\n  ].join('; ');\n  syncDraftsCommand = `powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"${ps}\"`;\n}\n\nreturn [{\n  json: {\n    ...parsed,\n    rawExecution: row,\n    nextCommands: {\n      syncDraftsDryRun: syncDraftsCommand\n    }\n  }\n}];"
+      },
+      "id": "parse-local-campaign-v3",
+      "name": "4 Parse Campaign Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        420
+      ],
+      "notes": "这里会把 stdout 解析成 JSON，并且顺手给出文章草稿回填飞书的 dry-run 命令。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nreturn [{\n  json: {\n    status: input.parseError ? 'needs_manual_fix' : 'campaign_package_ready',\n    outputDir: input.output_dir || '',\n    writtenFiles: input.written_files || {},\n    summary: input.summary || {},\n    runtime: input.runtime || {},\n    nextCommands: input.nextCommands || {},\n    nextSteps: [\n      '打开 campaign_package.json / drafts.json 检查生成内容',\n      '如果 drafts 有待重写项，先人工抽查 review issues',\n      '确认后再运行 sync-campaign-drafts-to-feishu 的 dry-run',\n      '等飞书字段映射稳定后，再把 dry-run 改成真实写回'\n    ]\n  }\n}];"
+      },
+      "id": "final-summary-v3",
+      "name": "5 Final Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        420
+      ],
+      "notes": "这一步把运行结果压成一个适合在 n8n UI 里直接看的摘要。",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "1 Seed Local Runtime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 Seed Local Runtime": {
+      "main": [
+        [
+          {
+            "node": "2 Build Integrated Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 Build Integrated Command": {
+      "main": [
+        [
+          {
+            "node": "3 Execute Local Campaign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 Execute Local Campaign": {
+      "main": [
+        [
+          {
+            "node": "4 Parse Campaign Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 Parse Campaign Result": {
+      "main": [
+        [
+          {
+            "node": "5 Final Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "geo-local-orchestrator-v3",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "geo-local-orchestrator-v3",
+  "tags": []
+}

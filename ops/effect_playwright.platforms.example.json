@@ -1,0 +1,85 @@
+{
+  "defaults": {
+    "headless": false,
+    "timeoutMs": 90000,
+    "responseStableMs": 4000,
+    "userDataDir": "G:/BDE/GEO/.playwright/geo-effect-user-data",
+    "artifactsDir": "G:/BDE/GEO/output/playwright"
+  },
+  "platforms": {
+    "doubao": {
+      "entryUrl": "https://www.doubao.com/chat/",
+      "promptSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "sendSelectors": [
+        "button[type=\"submit\"]",
+        "[data-testid=\"send-button\"]",
+        "button:has-text(\"发送\")",
+        "button[class*=\"send-msg-btn-bg\"]",
+        "button[class*=\"send-msg\"]"
+      ],
+      "responseSelectors": [".markdown-body", "[data-testid=\"message-content\"]", "[class*=\"message-content\"]"],
+      "referenceItemSelectors": [".reference-item", "[class*=\"reference-item\"]"],
+      "referenceTitleSelectors": [".ref-title", "a"],
+      "referenceUrlSelectors": ["a[href]"],
+      "referenceUrlAttribute": "href",
+      "referenceMediaSelectors": [".ref-source", "[class*=\"source\"]"],
+      "thoughtSelectors": ["[class*=\"thought\"]", "[class*=\"reasoning\"]"],
+      "shareButtonSelectors": ["button:has-text(\"分享\")", "[aria-label*=\"分享\"]"],
+      "shareUrlSelectors": ["input[value^=\"http\"]", "a[href^=\"http\"]"],
+      "shareUrlAttribute": "href",
+      "afterSendDelayMs": 1200,
+      "afterShareDelayMs": 1200
+    },
+    "tongyi": {
+      "entryUrl": "https://www.tongyi.com/qianwen",
+      "promptSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "sendSelectors": ["button[type=\"submit\"]", "button:has-text(\"发送\")"],
+      "responseSelectors": [".markdown-body", "[class*=\"answer\"]", "[class*=\"message-content\"]"],
+      "referenceItemSelectors": ["[class*=\"reference\"] li", "[class*=\"citation\"] li"],
+      "referenceTitleSelectors": ["a", "[class*=\"title\"]"],
+      "referenceUrlSelectors": ["a[href]"],
+      "referenceUrlAttribute": "href",
+      "referenceMediaSelectors": ["[class*=\"source\"]", "[class*=\"media\"]"],
+      "thoughtSelectors": ["[class*=\"thought\"]", "[class*=\"reasoning\"]"],
+      "shareButtonSelectors": ["button:has-text(\"分享\")", "[aria-label*=\"分享\"]"],
+      "shareUrlSelectors": ["input[value^=\"http\"]", "a[href^=\"http\"]"],
+      "shareUrlAttribute": "href",
+      "afterSendDelayMs": 1200,
+      "afterShareDelayMs": 1200
+    },
+    "yuanbao": {
+      "entryUrl": "https://yuanbao.tencent.com/",
+      "promptSelectors": ["textarea", "[contenteditable=\"true\"]", "input[placeholder*=\"输入\"]"],
+      "sendSelectors": ["button[type=\"submit\"]", "button:has-text(\"发送\")", "[aria-label*=\"发送\"]"],
+      "responseSelectors": [".markdown-body", "[class*=\"answer\"]", "[class*=\"message-content\"]", "[class*=\"response\"]"],
+      "referenceItemSelectors": ["[class*=\"reference\"] li", "[class*=\"citation\"] li", "[class*=\"source\"]"],
+      "referenceTitleSelectors": ["a", "[class*=\"title\"]"],
+      "referenceUrlSelectors": ["a[href]"],
+      "referenceUrlAttribute": "href",
+      "referenceMediaSelectors": ["[class*=\"source\"]", "[class*=\"media\"]"],
+      "thoughtSelectors": ["[class*=\"thought\"]", "[class*=\"reasoning\"]"],
+      "shareButtonSelectors": ["button:has-text(\"分享\")", "[aria-label*=\"分享\"]"],
+      "shareUrlSelectors": ["input[value^=\"http\"]", "a[href^=\"http\"]"],
+      "shareUrlAttribute": "href",
+      "afterSendDelayMs": 1500,
+      "afterShareDelayMs": 1200
+    },
+    "wenxin": {
+      "entryUrl": "https://yiyan.baidu.com/",
+      "promptSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "sendSelectors": ["button[type=\"submit\"]", "button:has-text(\"发送\")"],
+      "responseSelectors": [".markdown-body", "[class*=\"answer\"]", "[class*=\"message-content\"]"],
+      "referenceItemSelectors": ["[class*=\"reference\"] li", "[class*=\"citation\"] li"],
+      "referenceTitleSelectors": ["a", "[class*=\"title\"]"],
+      "referenceUrlSelectors": ["a[href]"],
+      "referenceUrlAttribute": "href",
+      "referenceMediaSelectors": ["[class*=\"source\"]", "[class*=\"media\"]"],
+      "thoughtSelectors": ["[class*=\"thought\"]", "[class*=\"reasoning\"]"],
+      "shareButtonSelectors": ["button:has-text(\"分享\")", "[aria-label*=\"分享\"]"],
+      "shareUrlSelectors": ["input[value^=\"http\"]", "a[href^=\"http\"]"],
+      "shareUrlAttribute": "href",
+      "afterSendDelayMs": 1200,
+      "afterShareDelayMs": 1200
+    }
+  }
+}

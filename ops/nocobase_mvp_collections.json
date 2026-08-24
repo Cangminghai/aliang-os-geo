@@ -1,0 +1,99 @@
+{
+  "collections": [
+    {
+      "name": "companies",
+      "title": "公司",
+      "phase": "mvp",
+      "fields": [
+        {"name": "company_name", "type": "string", "required": true},
+        {"name": "brand_name", "type": "string", "required": true},
+        {"name": "industry", "type": "string"}
+      ]
+    },
+    {
+      "name": "projects",
+      "title": "项目",
+      "phase": "mvp",
+      "fields": [
+        {"name": "name", "type": "string", "required": true},
+        {"name": "company_id", "type": "belongsTo", "target": "companies", "required": true},
+        {"name": "package_type", "type": "string"},
+        {"name": "owner", "type": "string"},
+        {"name": "task_status", "type": "string", "default": "intake_submitted"}
+      ]
+    },
+    {
+      "name": "keyword_tasks",
+      "title": "核心词任务",
+      "phase": "mvp",
+      "fields": [
+        {"name": "project_id", "type": "belongsTo", "target": "projects", "required": true},
+        {"name": "core_keyword", "type": "string", "required": true},
+        {"name": "region_keyword", "type": "string"},
+        {"name": "entity_keyword", "type": "string"},
+        {"name": "article_type", "type": "string"},
+        {"name": "status", "type": "string", "default": "draft"}
+      ]
+    },
+    {
+      "name": "channel_plans",
+      "title": "渠道计划",
+      "phase": "mvp",
+      "fields": [
+        {"name": "keyword_task_id", "type": "belongsTo", "target": "keyword_tasks", "required": true},
+        {"name": "platform", "type": "string", "required": true},
+        {"name": "media_name", "type": "string"},
+        {"name": "account_name", "type": "string"},
+        {"name": "price", "type": "float"},
+        {"name": "selected", "type": "boolean", "default": true}
+      ]
+    },
+    {
+      "name": "article_tasks",
+      "title": "文章任务",
+      "phase": "mvp",
+      "fields": [
+        {"name": "project_id", "type": "belongsTo", "target": "projects", "required": true},
+        {"name": "keyword_task_id", "type": "belongsTo", "target": "keyword_tasks", "required": true},
+        {"name": "channel_plan_id", "type": "belongsTo", "target": "channel_plans"},
+        {"name": "title", "type": "string"},
+        {"name": "body_raw", "type": "text"},
+        {"name": "body_edited", "type": "text"},
+        {"name": "media_name", "type": "string"},
+        {"name": "account_name", "type": "string"},
+        {"name": "price", "type": "float"},
+        {"name": "validation_status", "type": "string", "default": "pending"},
+        {"name": "publish_status", "type": "string", "default": "draft"}
+      ]
+    },
+    {
+      "name": "intake_submissions",
+      "title": "问卷提交",
+      "phase": "optional_mvp",
+      "fields": [
+        {"name": "company_name", "type": "string", "required": true},
+        {"name": "brand_name", "type": "string"},
+        {"name": "industry", "type": "string"},
+        {"name": "promotion_goal", "type": "text"},
+        {"name": "core_keywords_raw", "type": "text"},
+        {"name": "region_keywords_raw", "type": "text"},
+        {"name": "entity_keywords_raw", "type": "text"},
+        {"name": "competitor_reference", "type": "text"},
+        {"name": "advantage_notes", "type": "text"},
+        {"name": "banned_terms", "type": "text"},
+        {"name": "submit_status", "type": "string", "default": "submitted"}
+      ]
+    }
+  ],
+  "deferred_collections": [
+    "publish_jobs",
+    "ai_checks",
+    "citations",
+    "competitor_sets"
+  ],
+  "notes": [
+    "MVP 优先跑通：导入资料 -> 项目/公司页 -> 核心词选渠道 -> 生成文章 -> 编辑 -> 待发布",
+    "publish_jobs / ai_checks / citations / competitor_sets 放到第二阶段",
+    "keyword_tasks 和 article_tasks 都直接挂 project_id，避免同公司多项目串数据"
+  ]
+}

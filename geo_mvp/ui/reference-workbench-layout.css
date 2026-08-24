@@ -1,0 +1,828 @@
+/* Page composition rules. Keep these separate from color and control tokens. */
+
+.shell:not(:has(#view-master.active)) .global-command-strip {
+  display: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .workspace-grid,
+.shell:not(:has(#view-master.active)) .workspace-stack,
+.shell:not(:has(#view-master.active)) .settings-workspace {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  gap: 20px !important;
+}
+
+/* Company: work from the knowledge and profile area, keep follow-up tools in
+   one stable rail instead of scattering them between content blocks. */
+.shell:not(:has(#view-master.active)) .company-workspace {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 360px) !important;
+  align-items: start !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-company .company-detail-stack {
+  display: grid !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  gap: 20px !important;
+  align-content: start !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-company .company-detail-stack > *,
+.shell:not(:has(#view-master.active)) #view-company .company-detail-stack .workspace-band {
+  min-width: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .workspace-main,
+.shell:not(:has(#view-master.active)) .workspace-aside,
+.shell:not(:has(#view-master.active)) .settings-main,
+.shell:not(:has(#view-master.active)) .settings-aside {
+  min-width: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .workspace-main,
+.shell:not(:has(#view-master.active)) .workspace-aside,
+.shell:not(:has(#view-master.active)) .settings-main,
+.shell:not(:has(#view-master.active)) .settings-aside {
+  display: grid !important;
+  gap: 20px !important;
+  align-content: start !important;
+}
+
+.shell:not(:has(#view-master.active)) .workspace-aside,
+.shell:not(:has(#view-master.active)) .settings-aside {
+  position: static !important;
+  top: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  scrollbar-width: auto !important;
+}
+
+.shell:not(:has(#view-master.active)) .hero-panel {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+}
+
+.shell:not(:has(#view-master.active)) .hero-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  max-width: 58% !important;
+}
+
+.shell:not(:has(#view-master.active)) .company-ops-bar:has(#companyOpsBar:empty) {
+  display: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .knowledge-layout {
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) !important;
+  gap: 20px !important;
+  min-height: 320px !important;
+}
+
+.shell:not(:has(#view-master.active)) .knowledge-side,
+.shell:not(:has(#view-master.active)) .knowledge-content {
+  min-width: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .company-profile-editor .form-grid {
+  gap: 16px !important;
+  margin-bottom: 16px !important;
+}
+
+/* Content: the workflow is the primary surface; its action rail remains a
+   readable column and the step map gets a stable four-column rhythm. */
+.shell:not(:has(#view-master.active)) #view-content .workspace-stack {
+  gap: 20px !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-content .content-flow-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 340px) !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-content .content-flow-aside {
+  position: sticky !important;
+  top: 20px !important;
+  align-self: start !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-content .content-flow-metrics {
+  grid-template-columns: minmax(180px, 1.35fr) repeat(5, minmax(105px, 1fr)) !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-content .content-flow-metric:first-child strong {
+  overflow: hidden !important;
+  font-size: 19px !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-content .content-workflow-map {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-content .content-workflow-step {
+  min-height: 138px !important;
+  padding: 14px !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-content .content-command-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* Delivery: summary, decision, and evidence are separate stages. The two
+   decision panels sit beside each other; evidence and forms stay full width. */
+.shell:not(:has(#view-master.active)) #view-delivery .delivery-planner {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  align-items: start !important;
+  padding: 24px !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-delivery .delivery-planner > .section-head,
+.shell:not(:has(#view-master.active)) #view-delivery #deliveryPlanSummary,
+.shell:not(:has(#view-master.active)) #view-delivery .delivery-command-panel,
+.shell:not(:has(#view-master.active)) #view-delivery #deliveryPlanSteps,
+.shell:not(:has(#view-master.active)) #view-delivery .delivery-planner-grid {
+  grid-column: 1 / -1 !important;
+  min-width: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-delivery .delivery-loop-panel,
+.shell:not(:has(#view-master.active)) #view-delivery .delivery-result-panel {
+  min-width: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-delivery .delivery-planner-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-delivery .delivery-plan-summary {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+}
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-grid,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(146px, auto) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-grid > .delivery-command-card:last-child {
+    grid-column: auto !important;
+  }
+
+.shell:not(:has(#view-master.active)) #view-delivery .workspace-band.two-col {
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-delivery .split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 16px !important;
+}
+
+/* Settings: the left column owns configuration; the right rail owns status,
+   safety, and audit. Lists use two columns where the content is repetitive. */
+.shell:not(:has(#view-master.active)) .settings-workspace {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 360px) !important;
+  align-items: start !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-readiness-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-list.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+/* Settings rows are editable forms, not scrollable articles. Keep every
+   field inside its row so the page owns the only vertical scroll position. */
+.shell:not(:has(#view-master.active)) .settings-row {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-field-grid,
+.shell:not(:has(#view-master.active)) .settings-field-grid.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  min-width: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-field-grid > *,
+.shell:not(:has(#view-master.active)) .settings-field-grid .field,
+.shell:not(:has(#view-master.active)) .settings-field-grid input,
+.shell:not(:has(#view-master.active)) .settings-field-grid select {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* The workbench uses one page scroll. The status rail must never become a
+   second viewport with its own scrollbar. */
+.shell:not(:has(#view-master.active)) .settings-aside {
+  position: static !important;
+  top: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-right: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-system-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-panel,
+.shell:not(:has(#view-master.active)) .settings-readiness-panel {
+  padding: 20px !important;
+}
+
+@media (max-width: 1540px) and (min-width: 1181px) {
+  .shell:not(:has(#view-master.active)) .settings-list,
+  .shell:not(:has(#view-master.active)) .settings-list.compact {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Motion and charts should explain state, not decorate empty space. */
+.shell:not(:has(#view-master.active)) .content-workflow-step,
+.shell:not(:has(#view-master.active)) .delivery-plan-step,
+.shell:not(:has(#view-master.active)) .progress-meter b,
+.shell:not(:has(#view-master.active)) .platform-bar-track i {
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+  animation: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .chart-line,
+.shell:not(:has(#view-master.active)) .overview-donut-chart {
+  animation: none !important;
+}
+
+@media (max-width: 1180px) and (min-width: 761px) {
+  .shell:not(:has(#view-master.active)) .company-workspace,
+  .shell:not(:has(#view-master.active)) .settings-workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .workspace-aside,
+  .shell:not(:has(#view-master.active)) .settings-aside,
+  .shell:not(:has(#view-master.active)) #view-content .content-flow-aside {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .content-flow-layout,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-planner {
+    grid-template-columns: 1fr !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .exposure-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-loop-panel,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-panel {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell:not(:has(#view-master.active)) .company-workspace,
+  .shell:not(:has(#view-master.active)) .settings-workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .hero-panel {
+    display: grid !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .hero-actions {
+    max-width: none !important;
+    justify-content: flex-start !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .knowledge-layout,
+  .shell:not(:has(#view-master.active)) #view-content .content-flow-layout,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-planner,
+  .shell:not(:has(#view-master.active)) #view-delivery .split {
+    grid-template-columns: 1fr !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .content-flow-metrics,
+  .shell:not(:has(#view-master.active)) #view-content .content-command-grid,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-grid,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-grid,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-plan-summary,
+  .shell:not(:has(#view-master.active)) .settings-readiness-grid,
+  .shell:not(:has(#view-master.active)) .settings-list,
+  .shell:not(:has(#view-master.active)) .settings-list.compact,
+  .shell:not(:has(#view-master.active)) .settings-system-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .content-workflow-map,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-planner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .workspace-aside,
+  .shell:not(:has(#view-master.active)) .settings-aside,
+  .shell:not(:has(#view-master.active)) #view-content .content-flow-aside {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Desktop information architecture: sequential stages are one continuous
+   surface. Do not leave a gray cell behind simply because the item count does
+   not divide evenly into the grid. */
+@media (min-width: 1181px) {
+  .shell:not(:has(#view-master.active)) .company-flow-steps,
+  .shell:not(:has(#view-master.active)) #view-content .content-workflow-map,
+  .shell:not(:has(#view-master.active)) #view-content .content-command-grid,
+  .shell:not(:has(#view-master.active)) #view-content .content-plan-steps,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-grid,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-plan-steps,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-loop-gate {
+    gap: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid var(--reference-line) !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .company-flow-steps,
+  .shell:not(:has(#view-master.active)) #view-content .content-plan-steps,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-plan-steps {
+    padding: 0 !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .company-flow-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .content-command-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-loop-gate {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .company-flow-steps > *,
+  .shell:not(:has(#view-master.active)) #view-content .content-workflow-map > *,
+  .shell:not(:has(#view-master.active)) #view-content .content-command-grid > *,
+  .shell:not(:has(#view-master.active)) #view-content .content-plan-steps > *,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-grid > *,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-plan-steps > *,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-loop-gate > * {
+    min-width: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border-right: 1px solid var(--reference-line) !important;
+    border-bottom: 1px solid var(--reference-line) !important;
+    box-shadow: none !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-panel {
+    overflow: hidden !important;
+    padding: 0 !important;
+    border: 1px solid var(--reference-line) !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-panel > .sub-panel-head {
+    margin: 0 !important;
+    padding: 14px 14px 10px !important;
+    background: #ffffff !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-command-grid {
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    border-left: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-loop-panel,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-panel {
+    background: #ffffff !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .content-plan-steps > *,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-plan-steps > * {
+    overflow: hidden !important;
+  }
+
+  /* The result evidence is a stage, not a narrow side card. Full width keeps
+     the lead and its four metrics readable at normal desktop widths. */
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-loop-panel,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-panel {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-grid {
+    grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1.18fr) !important;
+    gap: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-grid > *,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-result-metrics > * {
+    min-width: 0 !important;
+  }
+
+  /* Keep recommendation and feedback content beside the form instead of
+     making a narrow rail taller than the entire workspace. */
+  .shell:not(:has(#view-master.active)) #view-content .content-planner-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .planner-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .planner-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .planner-side > .plan-advice {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .planner-side > .planner-side-block {
+    min-width: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .planner-side .insight-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .planner-side > .manual-review-actions,
+  .shell:not(:has(#view-master.active)) #view-content .planner-side > .checkline {
+    grid-column: 1 / -1 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery article.insight-card {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery #deliveryBaselinePanel,
+  .shell:not(:has(#view-master.active)) #view-delivery #deliveryTrustPanel {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: start !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-delivery #deliveryBaselinePanel > .insight-card:first-child,
+  .shell:not(:has(#view-master.active)) #view-delivery #deliveryTrustPanel > .insight-card:nth-child(-n + 2) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 1540px) and (min-width: 1181px) {
+  .shell:not(:has(#view-master.active)) .company-workspace .hero-panel,
+  .shell:not(:has(#view-master.active)) .settings-main .settings-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .company-workspace .hero-actions,
+  .shell:not(:has(#view-master.active)) .settings-main .settings-hero .hero-actions {
+    max-width: none !important;
+    justify-content: flex-start !important;
+  }
+}
+
+@media (min-width: 1541px) {
+  .shell:not(:has(#view-master.active)) .company-flow-steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1180px) and (min-width: 761px) {
+  .shell:not(:has(#view-master.active)) .company-flow-steps,
+  .shell:not(:has(#view-master.active)) #view-content .content-command-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .content-plan-steps,
+  .shell:not(:has(#view-master.active)) #view-delivery .delivery-plan-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .planner-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #view-content .planner-side > .plan-advice {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* Desktop surface polish: keep scrolling on the page, and make any bounded
+   log/table scroll areas use the same quiet control language. */
+@media (min-width: 1181px) {
+  html {
+    scrollbar-width: thin !important;
+    scrollbar-color: #aeb8c5 transparent !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .main,
+  .shell:not(:has(#view-master.active)) .view.active,
+  .shell:not(:has(#view-master.active)) .settings-workspace,
+  .shell:not(:has(#view-master.active)) .settings-main {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .settings-aside {
+    max-height: none !important;
+    overflow: visible !important;
+    scrollbar-width: none !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .settings-aside::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #settingsReadinessPanel {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: minmax(136px, auto) !important;
+    align-items: stretch !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card {
+    min-height: 136px !important;
+    border-right: 1px solid var(--reference-line) !important;
+    border-bottom: 1px solid var(--reference-line) !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card:nth-child(3n),
+  .shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card:last-child {
+    border-right: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card:nth-last-child(-n + 3) {
+    border-bottom: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card strong {
+    min-width: 0 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+  }
+
+  *::-webkit-scrollbar-track {
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent !important;
+    border-radius: 999px !important;
+    background: #aeb8c5 !important;
+    background-clip: padding-box !important;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #7d8da4 !important;
+    background-clip: padding-box !important;
+  }
+}
+
+/* --- RESPONSIVE LAYOUT & TEXT-WRAPPING REPAIRS --- */
+
+/* 1. Global word wrapping rules to prevent Chinese vertical text columns */
+body, h1, h2, h3, h4, h5, h6, p, td, th, span, strong, small, label, button, a {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  writing-mode: horizontal-tb !important;
+}
+
+/* Specific long identifier and path wrapping fields */
+.master-risk-item p,
+.overview-pending-item p,
+.system-card p,
+.settings-system-grid input,
+.settings-system-grid select,
+.settings-system-grid textarea,
+#dbPath,
+#settingsActiveDbPath,
+#settingsBackupDir,
+.action-log,
+.insight-card p {
+  overflow-wrap: anywhere !important;
+}
+
+/* 2. Transform Rigid Overview Company Table into Responsive Grid Cards */
+.shell:has(#view-master.active) .overview-table-wrap {
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.shell:has(#view-master.active) #overviewCompanyTable {
+  min-width: 0 !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  background: transparent !important;
+}
+
+.shell:has(#view-master.active) #overviewCompanyTable thead {
+  display: none !important;
+}
+
+.shell:has(#view-master.active) #overviewCompanyTable tbody {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  width: 100% !important;
+  background: transparent !important;
+}
+
+.shell:has(#view-master.active) #overviewCompanyTable tr {
+  display: grid !important;
+  grid-template-columns: 1fr !important; /* Stack vertically by default */
+  gap: 12px !important;
+  padding: 16px !important;
+  border: 1px solid var(--ui-line) !important;
+  border-radius: 12px !important;
+  background: var(--ui-surface) !important;
+  box-shadow: var(--ui-shadow) !important;
+  margin-bottom: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.shell:has(#view-master.active) #overviewCompanyTable td {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  color: var(--ui-text) !important;
+}
+
+.shell:has(#view-master.active) #overviewCompanyTable td .label-hint {
+  display: inline-block !important;
+  width: 130px !important;
+  color: var(--ui-text-soft) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Deskop layout: Structured 4-row layout */
+@media (min-width: 768px) {
+  .shell:has(#view-master.active) #overviewCompanyTable tr {
+    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-rows: auto auto auto auto !important;
+    gap: 14px 20px !important;
+    padding: 20px !important;
+  }
+  
+  .shell:has(#view-master.active) #overviewCompanyTable td {
+    grid-column: span 1 !important;
+  }
+  
+  /* Row 1: Company Info & General Statuses */
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(1) { grid-column: span 2 !important; }
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(2) { grid-column: span 2 !important; }
+  
+  /* Row 2: Metric Values (Baseline, Exposure, Mention, Keywords) */
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(3) { grid-column: span 1 !important; }
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(4) { grid-column: span 1 !important; }
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(5) { grid-column: span 1 !important; }
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(6) { grid-column: span 1 !important; }
+  
+  /* Row 3: Pub/Index stats, Last check time, Action button */
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(7) { grid-column: span 2 !important; }
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(8) { grid-column: span 1 !important; }
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(9) { grid-column: span 1 !important; }
+  
+  /* Row 4: Risk and Block Reasons */
+  .shell:has(#view-master.active) #overviewCompanyTable td:nth-child(10) { grid-column: span 4 !important; }
+}
+
+/* 3. Fluid Responsive Wrapping at Screen Width < 1340px */
+@media (max-width: 1340px) {
+  .shell:not(:has(#view-master.active)) .company-workspace,
+  .shell:not(:has(#view-master.active)) .settings-workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* 4. Adaptive Grids for System status panels, readiness checks and checklists */
+.shell:not(:has(#view-master.active)) .settings-system-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 16px !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-list,
+.shell:not(:has(#view-master.active)) .settings-list.compact {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.shell:not(:has(#view-master.active)) .settings-field-grid,
+.shell:not(:has(#view-master.active)) .settings-field-grid.compact {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  gap: 12px !important;
+}
+
+/* Settings Readiness Panel card layout overrides */
+.shell:not(:has(#view-master.active)) #settingsReadinessPanel {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: minmax(136px, auto) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) #settingsReadinessPanel .settings-readiness-card {
+  min-height: 136px !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  padding: 16px !important;
+  box-shadow: var(--reference-shadow) !important;
+}
+
+/* Overview Health Check cards auto-fit wrapping */
+.shell:has(#view-master.active) .overview-health-summary {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 12px !important;
+}
+

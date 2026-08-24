@@ -1,0 +1,200 @@
+{
+  "name": "GEO Local Orchestrator v5",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-v5",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## GEO Local Orchestrator v5\n\nThis version is built for the current local n8n runtime:\n\n- no `executeCommand`\n- no `require()` in Code nodes\n- calls the local GEO HTTP bridge instead\n\nFlow:\n1. call `/health`\n2. call `/run-local-campaign`\n3. call `/sync-campaign-package-to-feishu`\n\nDefault sync mode is dry-run so it is safe before Feishu credentials are ready.",
+        "height": 320,
+        "width": 1700,
+        "color": 7
+      },
+      "id": "sticky-overview-v5",
+      "name": "Overview Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Edit Here\n\n1. `apiBaseUrl`\n2. `inputMode`\n3. `intakePath` or `feishuRecordId`\n4. `outputDir`\n5. `skipOllama`\n6. `dryRunFeishuSync`\n\nBefore using this workflow, make sure `G:\\BDE\\GEO\\ops\\geo_local_api.cmd -Action start` has already started the local API.",
+        "height": 320,
+        "width": 520,
+        "color": 4
+      },
+      "id": "sticky-edit-v5",
+      "name": "Edit Here Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{ json: {\n  apiBaseUrl: 'http://127.0.0.1:8787',\n  inputMode: 'local_json',\n  intakePath: 'G:\\\\BDE\\\\GEO\\\\examples\\\\intake_record.sample.json',\n  feishuRecordId: '',\n  outputDir: 'G:\\\\BDE\\\\GEO\\\\output\\\\n8n_campaign_run_v5',\n  maxArticleTasks: 1,\n  maxRewriteRounds: 1,\n  skipOllama: false,\n  dryRunFeishuSync: true,\n  feishuPageSize: 500\n} }];"
+      },
+      "id": "seed-runtime-v5",
+      "name": "1 Seed Runtime",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.apiBaseUrl + '/health' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "api-health-v5",
+      "name": "2 API Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        900,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 Seed Runtime\"].json[\"apiBaseUrl\"] + '/run-local-campaign' }}",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input_mode: $node[\"1 Seed Runtime\"].json[\"inputMode\"], intake_path: $node[\"1 Seed Runtime\"].json[\"intakePath\"], feishu_record_id: $node[\"1 Seed Runtime\"].json[\"feishuRecordId\"], output_dir: $node[\"1 Seed Runtime\"].json[\"outputDir\"], max_article_tasks: $node[\"1 Seed Runtime\"].json[\"maxArticleTasks\"], max_rewrite_rounds: $node[\"1 Seed Runtime\"].json[\"maxRewriteRounds\"], skip_ollama: $node[\"1 Seed Runtime\"].json[\"skipOllama\"] }) }}",
+        "options": {
+          "timeout": 900000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "run-local-campaign-v5",
+      "name": "3 Run Local Campaign",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1260,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 Seed Runtime\"].json[\"apiBaseUrl\"] + '/sync-campaign-package-to-feishu' }}",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ campaign_path: $node[\"3 Run Local Campaign\"].json[\"written_files\"][\"campaign_package\"], dry_run: $node[\"1 Seed Runtime\"].json[\"dryRunFeishuSync\"], page_size: $node[\"1 Seed Runtime\"].json[\"feishuPageSize\"] }) }}",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "sync-package-v5",
+      "name": "4 Sync Campaign Package",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1620,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "1 Seed Runtime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 Seed Runtime": {
+      "main": [
+        [
+          {
+            "node": "2 API Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 API Health": {
+      "main": [
+        [
+          {
+            "node": "3 Run Local Campaign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 Run Local Campaign": {
+      "main": [
+        [
+          {
+            "node": "4 Sync Campaign Package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "geo-local-orchestrator-v5",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "geo-local-orchestrator-v5",
+  "tags": []
+}

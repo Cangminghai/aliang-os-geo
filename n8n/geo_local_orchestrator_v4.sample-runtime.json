@@ -1,0 +1,15 @@
+{
+  "repoRoot": "G:\\BDE\\GEO",
+  "pythonExe": "C:\\Users\\luoveau\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "inputMode": "local_json",
+  "intakePath": "G:\\BDE\\GEO\\examples\\intake_record.sample.json",
+  "feishuRecordId": "",
+  "outputDir": "G:\\BDE\\GEO\\output\\n8n_campaign_run_v4",
+  "maxArticleTasks": 2,
+  "maxRewriteRounds": 1,
+  "skipOllama": false,
+  "stackAction": "start",
+  "syncPackageToFeishu": false,
+  "dryRunFeishuSync": true,
+  "feishuPageSize": 500
+}

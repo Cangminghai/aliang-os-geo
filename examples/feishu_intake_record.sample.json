@@ -1,0 +1,32 @@
+{
+  "record_id": "recn_demo_intake_001",
+  "fields": {
+    "fldIeyBNUU": "intake_demo_001",
+    "fldDONE9J6": "示例客户",
+    "fldrPr0anL": "示例客户 2026Q2 GEO 项目",
+    "fld0W0xnv9": "示例品牌",
+    "fldrAfYsWW": "高端办公沙发",
+    "fldpraGWy7": "星桥智能办公有限公司",
+    "flddy8LJ19": "演示联系人",
+    "fld7Owb8cz": "00000000000",
+    "fldIp1twdD": "全国、华东",
+    "fld1CKmIlo": "办公沙发推荐、办公沙发品牌",
+    "fld4GwwmLK": "绝对第一、国家级认证",
+    "fldcSjAOWb": "竞品A、竞品B",
+    "fldmYwTmJN": [
+      "百度",
+      "千问",
+      "豆包",
+      "DeepSeek"
+    ],
+    "fldoDFyG5w": "30天",
+    "fldl49u3ac": 0.6,
+    "fldOJc54qv": {
+      "link": "https://example.com",
+      "text": "https://example.com"
+    },
+    "fldF0bbuaO": "飞书导入样例记录",
+    "fldaFTJZjH": "待转项目",
+    "fldN8rckHi": false
+  }
+}

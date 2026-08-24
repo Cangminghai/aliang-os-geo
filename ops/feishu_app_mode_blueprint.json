@@ -1,0 +1,95 @@
+{
+  "navigation": [
+    {
+      "id": "customer",
+      "label": "客户",
+      "sourceTable": "企业主表",
+      "purpose": "客户总览入口",
+      "detailSections": ["企业资料", "企业账号", "项目", "核心词"]
+    },
+    {
+      "id": "publishing",
+      "label": "发文",
+      "sourceTable": "发文总览",
+      "purpose": "发文总览入口",
+      "detailSections": ["文章任务", "发布任务", "选渠规划"]
+    },
+    {
+      "id": "data",
+      "label": "数据",
+      "sourceTable": "数据总览",
+      "purpose": "数据总览入口",
+      "detailSections": ["检测任务", "检测结果", "交付"]
+    }
+  ],
+  "overviewTables": [
+    {
+      "name": "企业主表",
+      "pageLabel": "客户",
+      "columns": [
+        "企业名称",
+        "品牌名称",
+        "套餐类型",
+        "状态",
+        "到期时间",
+        "整体曝光度",
+        "最近一次任务名称",
+        "最近一次任务时间",
+        "最近检测时间"
+      ]
+    },
+    {
+      "name": "发文总览",
+      "pageLabel": "发文",
+      "columns": [
+        "企业记录关联",
+        "项目记录关联",
+        "套餐类型",
+        "发文状态",
+        "文章总数",
+        "待发布数",
+        "已发布数",
+        "发布失败数",
+        "最近生成时间",
+        "最近发布时间",
+        "最近任务名称"
+      ]
+    },
+    {
+      "name": "数据总览",
+      "pageLabel": "数据",
+      "columns": [
+        "企业记录关联",
+        "项目记录关联",
+        "整体可见度",
+        "豆包可见度",
+        "千问可见度",
+        "DeepSeek可见度",
+        "元宝可见度",
+        "百度可见度",
+        "达标词数",
+        "总词数",
+        "最近检测时间",
+        "最近检测批次",
+        "交付状态",
+        "下周期动作"
+      ]
+    }
+  ],
+  "drilldownRelations": [
+    "企业主表 -> 企业资料",
+    "企业主表 -> 企业账号",
+    "企业主表 -> 项目",
+    "发文总览 -> 文章任务",
+    "发文总览 -> 发布任务",
+    "数据总览 -> 检测任务",
+    "数据总览 -> 检测结果",
+    "数据总览 -> 交付"
+  ],
+  "implementationRule": {
+    "leftNavCount": 3,
+    "showRawTablesInLeftNav": false,
+    "useOverviewTableAsEntry": true,
+    "detailTablesOpenOnlyAfterClick": true
+  }
+}

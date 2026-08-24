@@ -1,0 +1,55 @@
+{
+  "name": "Code Exec Probe",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-probe",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const os = require('os');\nconst { execSync } = require('child_process');\nconst output = execSync('cmd /c echo probe-ok', { encoding: 'utf8' }).trim();\nreturn [{ json: { platform: os.platform(), output } }];"
+      },
+      "id": "code-probe",
+      "name": "Code Probe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code Probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "code-exec-probe",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "code-exec-probe",
+  "tags": []
+}

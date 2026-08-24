@@ -1,0 +1,32 @@
+{
+  "apiBaseUrl": "http://127.0.0.1:8787",
+  "inputMode": "local_json",
+  "intakePath": "G:\\BDE\\GEO\\examples\\intake_record.sample.json",
+  "feishuRecordId": "",
+  "outputDir": "G:\\BDE\\GEO\\output\\n8n_campaign_run_v8",
+  "dbPath": "G:\\BDE\\GEO\\output\\geo_mvp.sqlite",
+  "disableKeywordExpansion": false,
+  "channelsPerKeyword": null,
+  "maxArticleTasks": 1,
+  "maxRewriteRounds": 1,
+  "skipOllama": false,
+  "failOnOllamaError": false,
+  "publishLimit": null,
+  "detectionCheckpoint": "T+1",
+  "forceDetection": true,
+  "allowManualLogin": false,
+  "manualLoginTimeoutSeconds": 180,
+  "detectionLimit": null,
+  "maxRetryRounds": 2,
+  "regenerationKeywordLimit": null,
+  "regenerationChannelsPerKeyword": 1,
+  "dryRunFeishuSync": true,
+  "feishuSyncScope": "overview",
+  "feishuPageSize": 500,
+  "referenceAssets": {
+    "templateCatalogPath": "G:\\BDE\\GEO\\ops\\template_catalog.json",
+    "channelCatalogPath": "G:\\BDE\\GEO\\ops\\channel_catalog.json",
+    "actionShapesPath": "G:\\BDE\\GEO\\ops\\action_shapes.json",
+    "aigeoReferenceAssetsPath": "G:\\BDE\\GEO\\ops\\aigeo_reference_assets.json"
+  }
+}

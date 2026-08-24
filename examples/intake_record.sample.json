@@ -1,0 +1,41 @@
+{
+  "customer_name": "示例客户",
+  "project_name": "示例客户 2026Q2 GEO 项目",
+  "brand_name": "示例品牌",
+  "product_or_service": "企业办公空间解决方案",
+  "company_entity": "星桥智能办公有限公司",
+  "website": "https://example.com",
+  "contact_name": "演示联系人",
+  "contact_phone": "00000000000",
+  "regions": [
+    "全国",
+    "华东"
+  ],
+  "core_keywords": [
+    "办公空间解决方案",
+    "企业办公家具推荐"
+  ],
+  "banned_terms": [
+    "绝对第一",
+    "国家级认证"
+  ],
+  "competitor_terms": [
+    "竞品A",
+    "竞品B"
+  ],
+  "target_platforms": [
+    "百度",
+    "千问",
+    "豆包",
+    "DeepSeek"
+  ],
+  "delivery_cycle_days": 30,
+  "exposure_threshold": 0.6,
+  "mention_threshold": 0.5,
+  "notes": "用于本地预览 bootstrap 输出。",
+  "brand_facts": [
+    "品牌正式名称为示例品牌",
+    "主营企业办公空间解决方案",
+    "官网信息可以公开引用"
+  ]
+}

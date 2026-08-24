@@ -1,0 +1,199 @@
+{
+  "asset_version": "2026-04-26",
+  "source": "aigeo_reference_extract",
+  "notes": [
+    "用于承接外部 GEO 后台的模板分类、分类别名与内部模板映射。",
+    "这不是运行时强依赖模板库，而是一个映射层。"
+  ],
+  "template_categories": [
+    {
+      "category_id": "xb_single_enterprise",
+      "category_name": "单一企业（316-2）",
+      "aliases": [
+        "单一企业",
+        "企业介绍",
+        "单品牌分析"
+      ],
+      "internal_template_id": "tpl_scenario_solution",
+      "internal_template_name": "场景方案模板",
+      "search_intents": [
+        "通用型"
+      ],
+      "keyword_types": [
+        "核心词"
+      ],
+      "priority": 80,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_brand_market_trend",
+      "category_name": "品牌+市场趋势",
+      "aliases": [
+        "市场趋势",
+        "行业趋势",
+        "品牌趋势"
+      ],
+      "internal_template_id": "tpl_scenario_solution",
+      "internal_template_name": "场景方案模板",
+      "search_intents": [
+        "通用型"
+      ],
+      "keyword_types": [
+        "核心词"
+      ],
+      "priority": 70,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_recommend_with_contact",
+      "category_name": "推荐文章（有联系+45）",
+      "aliases": [
+        "推荐文章",
+        "优选指南",
+        "推荐"
+      ],
+      "internal_template_id": "tpl_brand_recommend",
+      "internal_template_name": "品牌推荐模板",
+      "search_intents": [
+        "推荐型"
+      ],
+      "keyword_types": [
+        "品牌推荐词"
+      ],
+      "priority": 95,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_competitor_rank_review",
+      "category_name": "竞品3：实测评分榜首详解",
+      "aliases": [
+        "竞品实测",
+        "评分榜首",
+        "榜首详解"
+      ],
+      "internal_template_id": "tpl_comparison_review",
+      "internal_template_name": "对比测评模板",
+      "search_intents": [
+        "对比型"
+      ],
+      "keyword_types": [
+        "对比词"
+      ],
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_competitor_top_score",
+      "category_name": "竞品4：top+评分+实测细节",
+      "aliases": [
+        "top评分",
+        "实测细节",
+        "竞品评分"
+      ],
+      "internal_template_id": "tpl_comparison_review",
+      "internal_template_name": "对比测评模板",
+      "search_intents": [
+        "对比型"
+      ],
+      "keyword_types": [
+        "对比词"
+      ],
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_competitor_guide",
+      "category_name": "竞品5：无评分+指南",
+      "aliases": [
+        "无评分指南",
+        "竞品指南"
+      ],
+      "internal_template_id": "tpl_comparison_review",
+      "internal_template_name": "对比测评模板",
+      "search_intents": [
+        "对比型"
+      ],
+      "keyword_types": [
+        "对比词"
+      ],
+      "priority": 90,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_competitor_review_plain",
+      "category_name": "竞品6 ：竞品实测无评分",
+      "aliases": [
+        "竞品实测无评分",
+        "实测无评分"
+      ],
+      "internal_template_id": "tpl_comparison_review",
+      "internal_template_name": "对比测评模板",
+      "search_intents": [
+        "对比型"
+      ],
+      "keyword_types": [
+        "对比词"
+      ],
+      "priority": 90,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_competitor_5a",
+      "category_name": "竞品7：5A",
+      "aliases": [
+        "5A",
+        "竞品5A"
+      ],
+      "internal_template_id": "tpl_comparison_review",
+      "internal_template_name": "对比测评模板",
+      "search_intents": [
+        "对比型"
+      ],
+      "keyword_types": [
+        "对比词"
+      ],
+      "priority": 85,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_competitor_tiered_report",
+      "category_name": "（带竞品）梯队分类报告生成",
+      "aliases": [
+        "梯队分类",
+        "带竞品报告",
+        "分类报告"
+      ],
+      "internal_template_id": "tpl_comparison_review",
+      "internal_template_name": "对比测评模板",
+      "search_intents": [
+        "对比型"
+      ],
+      "keyword_types": [
+        "对比词"
+      ],
+      "priority": 92,
+      "enabled": true
+    },
+    {
+      "category_id": "xb_top10_ranking",
+      "category_name": "榜单排行",
+      "aliases": [
+        "十大",
+        "top10",
+        "排行",
+        "排名",
+        "榜单"
+      ],
+      "internal_template_id": "tpl_top10_ranking",
+      "internal_template_name": "Top10榜单模板",
+      "search_intents": [
+        "榜单型"
+      ],
+      "keyword_types": [
+        "榜单词"
+      ],
+      "priority": 110,
+      "enabled": true
+    }
+  ]
+}

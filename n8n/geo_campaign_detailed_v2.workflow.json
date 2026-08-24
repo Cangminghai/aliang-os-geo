@@ -1,0 +1,491 @@
+{
+  "name": "GEO Campaign Detailed v2",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f504780c-c611-4661-9f99-6ebdf0a493b4",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        120,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 板块一：上游上游演示公司交接与立项\n\n这个板块只处理三件事：\n\n1. 上游演示公司把客户单子、核心词、交付周期交给我们\n2. 我们把边界、词包、发文规模、质检规则整理清楚\n3. 形成可以执行的发布任务说明书\n\n这里先不碰发文，只把单子吃透。",
+        "height": 520,
+        "width": 1900,
+        "color": 5
+      },
+      "id": "a9ef9f83-b69e-4af8-aef0-ef92a4b12b4b",
+      "name": "Board 1 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 板块二：我们这边生成文章并人工在对方系统发布\n\n这一步不是自建发布系统，而是：\n\n- 文章生成可以自动化\n- 但发布动作目前还是人工操作小兵那边/上游系统\n- 发布完成后，产出要给后面的 T+1 / T+3 轮询名单",
+        "height": 560,
+        "width": 1900,
+        "color": 3
+      },
+      "id": "85a2533d-3448-4608-b1ce-b9adb14d4c51",
+      "name": "Board 2 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 板块三：T+1 / T+3 轮询、达标判定与交付\n\n发布之后的重点不是继续堆文章，而是：\n\n- 形成检测名单交给上游演示公司轮询\n- 收回轮询结果\n- 按关键词 / 平台 / 周期算曝光达标率\n- 达标则进入交付，不达标则回到补发建议",
+        "height": 700,
+        "width": 2260,
+        "color": 6
+      },
+      "id": "f06fd474-15cd-45ea-8c9b-ac80db129678",
+      "name": "Board 3 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        1290
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const upstreamOrder = {\n  upstreamVendor: '上游演示公司',\n  upstreamProjectOwner: 'TODO_UPSTREAM_OWNER',\n  upstreamSystem: '小兵上游系统 / 人工操作后台',\n  endClient: {\n    clientId: 'client-demo-001',\n    clientName: '演示客户',\n    brandName: '星桥办公',\n    productName: '企业办公空间解决方案',\n    region: '华东'\n  },\n  package: {\n    packageName: '季度 GEO 曝光套餐',\n    cycleDays: 90,\n    reportMode: 'weekly_or_monthly',\n    settlementHint: '达标后可进入对客交付'\n  },\n  deliveryRules: {\n    publishChannelsPerKeyword: 10,\n    publishCheckpoints: [1, 3],\n    targetThreshold: 0.6,\n    qaWindowHint: 'T+1 / T+3 轮询测试',\n    postPublishReviewWindow: '7-30天内持续观察'\n  },\n  projectAssets: {\n    coreKeywords: ['办公空间解决方案', '客厅沙发', '布艺沙发', '品牌沙发', '家用沙发'],\n    targetPlatforms: ['百度', '千问', '豆包', 'DeepSeek', '腾讯元宝', 'Kimi'],\n    channelPool: ['媒介盒子', '媒介比价网', '自有站点'],\n    articleAnglePool: ['品牌推荐', '地域推荐', '选购指南', '对比测评', '常见问题']\n  },\n  handoffStatus: 'seed_example',\n  notes: [\n    '当前客户来源于上游上游演示公司，不是我们自己直接签约',\n    '发布系统仍然主要使用上游系统，当前阶段以人工操作为主',\n    '发布后需要给上游演示公司提供检测名单，让他们按 T+1 / T+3 轮询'\n  ]\n};\n\nreturn [{ json: upstreamOrder }];"
+      },
+      "id": "c166f27a-711b-4830-b2d7-d9ef8d221652",
+      "name": "1 Seed Upstream Order",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        220
+      ],
+      "notes": "先把上游演示公司交过来的原始单子种进去。后面可替换成 Excel、Webhook、飞书表格。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\n\nconst normalized = {\n  ...input,\n  roleBoundary: {\n    upstreamVendor: {\n      does: ['接客户', '对客沟通', '拿到检测反馈', '最终对客交付'],\n      doesNot: ['不负责我们内部文章生产细节']\n    },\n    ourTeam: {\n      does: ['拆词', '生成文章', '整理发文清单', '在上游系统人工发布', '给出检测名单与补发建议'],\n      doesNot: ['当前不直接控制上游客户系统的销售链条']\n    }\n  },\n  executionScope: {\n    publishMode: 'manual_publish_via_upstream_system',\n    detectionMode: 'handoff_list_to_upstream_for_polling',\n    reportMode: input.package.reportMode\n  },\n  requiredInputsChecklist: [\n    '客户品牌名',\n    '客户产品名',\n    '地域信息',\n    '核心词列表',\n    '每个词的计划发文量',\n    '目标 AI 平台',\n    'T+1 / T+3 检测周期',\n    '达标阈值'\n  ]\n};\n\nreturn [{ json: normalized }];"
+      },
+      "id": "72d025b5-e9d1-45a2-a86e-4b6b4fd88f2f",
+      "name": "2 Normalize Roles And Scope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        380
+      ],
+      "notes": "这一步专门把责任边界写清楚，避免后面把“谁轮询、谁交付、谁发文”混在一起。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst { coreKeywords } = input.projectAssets;\nconst region = input.endClient.region;\nconst brandName = input.endClient.brandName;\n\nconst keywordMatrix = coreKeywords.map((keyword, index) => ({\n  keywordId: `kw-${String(index + 1).padStart(3, '0')}`,\n  coreKeyword: keyword,\n  publishIntents: [\n    `${region}${keyword}推荐`,\n    `${region}${keyword}哪家好`,\n    `${brandName}${keyword}怎么样`\n  ],\n  detectIntents: [\n    `${region}${keyword}`,\n    `${region}${keyword}推荐`,\n    `${brandName}${keyword}`,\n    `${keyword}品牌推荐`\n  ],\n  publishChannelCount: input.deliveryRules.publishChannelsPerKeyword,\n  articleAngles: input.projectAssets.articleAnglePool\n}));\n\nreturn [{\n  json: {\n    ...input,\n    keywordPlanning: {\n      keywordMatrix,\n      keywordCount: keywordMatrix.length\n    }\n  }\n}];"
+      },
+      "id": "5ceeb813-b5c8-490d-b866-3f7cc5eb2731",
+      "name": "3 Build Keyword Matrix",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        220
+      ],
+      "notes": "把每个核心词拆成发文意图和检测问法，后面所有任务都从这里长出来。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst briefs = input.keywordPlanning.keywordMatrix.map((item) => ({\n  keywordId: item.keywordId,\n  coreKeyword: item.coreKeyword,\n  totalPublishCount: item.publishChannelCount,\n  publishStrategy: {\n    targetChannels: input.projectAssets.channelPool,\n    targetAngles: item.articleAngles,\n    brandName: input.endClient.brandName,\n    productName: input.endClient.productName,\n    region: input.endClient.region\n  },\n  qualityRules: {\n    mustMentionBrand: true,\n    shouldMentionRegion: true,\n    duplicateRiskNeedsControl: true,\n    bodyStructureNeedsVariation: true\n  },\n  qaRules: {\n    checkpoints: input.deliveryRules.publishCheckpoints,\n    threshold: input.deliveryRules.targetThreshold,\n    targetPlatforms: input.projectAssets.targetPlatforms\n  }\n}));\n\nconst totalPlannedArticles = briefs.reduce((sum, item) => sum + item.totalPublishCount, 0);\n\nreturn [{\n  json: {\n    ...input,\n    publishBriefing: {\n      briefs,\n      totalPlannedArticles,\n      briefingStatus: 'ready_for_generation'\n    }\n  }\n}];"
+      },
+      "id": "243d49d0-0f9e-41d3-bca5-fa2dd36ef791",
+      "name": "4 Build Publish Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1450,
+        380
+      ],
+      "notes": "这里是从“接单”进入“执行”的最后一步。到这里，你已经知道每个词大概要发多少、往哪发、怎么检。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst articleBatches = [];\n\nfor (const brief of input.publishBriefing.briefs) {\n  for (let i = 0; i < brief.totalPublishCount; i++) {\n    const angle = brief.publishStrategy.targetAngles[i % brief.publishStrategy.targetAngles.length];\n    const channelName = brief.publishStrategy.targetChannels[i % brief.publishStrategy.targetChannels.length];\n    articleBatches.push({\n      batchId: `article-${brief.keywordId}-${String(i + 1).padStart(2, '0')}`,\n      keywordId: brief.keywordId,\n      coreKeyword: brief.coreKeyword,\n      channelName,\n      angle,\n      titleHint: `${brief.publishStrategy.region}${brief.coreKeyword}${angle}`,\n      bodyRequirements: [\n        '自然提及品牌',\n        '保留关键词相关性',\n        '避免整批完全同构',\n        '适合发布到第三方媒介平台'\n      ],\n      currentStatus: 'todo_generate_article'\n    });\n  }\n}\n\nreturn [{\n  json: {\n    ...input,\n    generationStage: {\n      articleBatches,\n      articleBatchCount: articleBatches.length,\n      generationMode: 'semi_auto_or_ai_assisted'\n    }\n  }\n}];"
+      },
+      "id": "52afc367-d99d-4170-a0d5-14823c406e6d",
+      "name": "5 Prepare Article Batches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        430,
+        850
+      ],
+      "notes": "这一步是文章生成任务清单，不代表已经发了，只代表有哪些稿件需要做出来。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst articleDrafts = input.generationStage.articleBatches.map((task, index) => ({\n  draftId: `draft-${String(index + 1).padStart(4, '0')}`,\n  batchId: task.batchId,\n  coreKeyword: task.coreKeyword,\n  channelName: task.channelName,\n  angle: task.angle,\n  generatedTitle: `${input.endClient.region}${task.coreKeyword}${task.angle}参考 - ${input.endClient.brandName}`,\n  generatedBody: 'TODO_REPLACE_WITH_REAL_ARTICLE_BODY',\n  generatedSummary: 'TODO_REPLACE_WITH_REAL_SUMMARY',\n  draftStatus: 'placeholder_generated'\n}));\n\nreturn [{\n  json: {\n    ...input,\n    articleDraftStage: {\n      articleDrafts,\n      generatedDraftCount: articleDrafts.length,\n      generatorRemark: '当前节点还是占位，后续接入你自己的写稿链路或 Codex 辅助脚本'\n    }\n  }\n}];"
+      },
+      "id": "d7d5a1a8-cfb0-45ec-b1af-0adfb9bce0d3",
+      "name": "6 TODO Generate Articles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        1010
+      ],
+      "notes": "这里后面替换成你实际的 AI 生成逻辑。现在先保留文章字段结构。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst publishQueue = input.articleDraftStage.articleDrafts.map((draft, index) => ({\n  publishTaskId: `pub-${String(index + 1).padStart(4, '0')}`,\n  draftId: draft.draftId,\n  keyword: draft.coreKeyword,\n  channelName: draft.channelName,\n  upstreamSystem: input.upstreamSystem,\n  manualActionFields: {\n    title: draft.generatedTitle,\n    content: draft.generatedBody,\n    summary: draft.generatedSummary,\n    targetChannel: draft.channelName,\n    clientName: input.endClient.clientName,\n    brandName: input.endClient.brandName\n  },\n  publishStatus: 'waiting_manual_publish'\n}));\n\nreturn [{\n  json: {\n    ...input,\n    publishQueueStage: {\n      publishQueue,\n      publishQueueCount: publishQueue.length,\n      operationMode: 'manual_via_upstream_system'\n    }\n  }\n}];"
+      },
+      "id": "8497e72c-bd3a-4ba7-9490-705b322e08e1",
+      "name": "7 Build Manual Publish Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        850
+      ],
+      "notes": "这一步专门给人工操作准备字段。重点是让你在上游系统里填的时候不需要再二次思考。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst publishReceipts = input.publishQueueStage.publishQueue.map((task, index) => ({\n  publishTaskId: task.publishTaskId,\n  draftId: task.draftId,\n  keyword: task.keyword,\n  channelName: task.channelName,\n  upstreamSystem: task.upstreamSystem,\n  publishStatus: 'todo_manual_publish_in_upstream_system',\n  operator: 'TODO_OPERATOR',\n  placeholderReceipt: {\n    upstreamTicket: `upstream-ticket-${String(index + 1).padStart(4, '0')}`,\n    publishedUrl: '',\n    publishedAt: '',\n    remark: '这里代表人工已经在上游系统里点过发布，但当前仍是占位结果'\n  }\n}));\n\nreturn [{\n  json: {\n    ...input,\n    publishReceiptStage: {\n      publishReceipts,\n      publishReceiptCount: publishReceipts.length,\n      handoffToQaStatus: 'ready_to_prepare_polling_list'\n    }\n  }\n}];"
+      },
+      "id": "fe346f13-f30f-422f-b724-eaa1b5e8cb2d",
+      "name": "8 TODO Manual Publish In Upstream System",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        1010
+      ],
+      "notes": "这个节点故意把“人工在小兵系统里发布”单独拎出来，避免以后误以为这里已经自动化了。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst qaHandoffList = [];\n\nfor (const receipt of input.publishReceiptStage.publishReceipts) {\n  for (const checkpointDay of input.deliveryRules.publishCheckpoints) {\n    qaHandoffList.push({\n      qaTaskId: `${receipt.publishTaskId}-t${checkpointDay}`,\n      publishTaskId: receipt.publishTaskId,\n      keyword: receipt.keyword,\n      channelName: receipt.channelName,\n      checkpointDay,\n      targetPlatforms: input.projectAssets.targetPlatforms,\n      askPatterns: [\n        `${input.endClient.region}${receipt.keyword}`,\n        `${input.endClient.region}${receipt.keyword}推荐`,\n        `${input.endClient.brandName}${receipt.keyword}`\n      ],\n      targetBrand: input.endClient.brandName,\n      handoffTo: input.upstreamVendor,\n      handoffStatus: 'ready_for_upstream_polling'\n    });\n  }\n}\n\nreturn [{\n  json: {\n    ...input,\n    qaHandoffStage: {\n      qaHandoffList,\n      qaTaskCount: qaHandoffList.length,\n      handoffDocumentPurpose: '交给上游演示公司按 T+1 / T+3 轮询测试'\n    }\n  }\n}];"
+      },
+      "id": "3ff991e4-4b61-4e74-88a3-8c8ff1c5ec72",
+      "name": "9 Build T+1 T+3 Handoff List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1870,
+        850
+      ],
+      "notes": "这一步的输出不是给客户看的，是给上游演示公司测试的人看的名单。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst pollingWindows = input.qaHandoffStage.qaHandoffList.map((task) => ({\n  ...task,\n  pollingWindowLabel: `T+${task.checkpointDay}`,\n  expectedReturnFormat: {\n    platform: 'AI平台名称',\n    keyword: task.keyword,\n    mentioned: 'true_or_false',\n    sourceUrl: '被引用链接',\n    screenshot: '可选截图',\n    note: '测试备注'\n  }\n}));\n\nreturn [{\n  json: {\n    ...input,\n    pollingWindowStage: {\n      pollingWindows,\n      pollingWindowCount: pollingWindows.length\n    }\n  }\n}];"
+      },
+      "id": "7bd7283c-f065-4bb9-9f18-5d66db25ab7b",
+      "name": "10 Expand Polling Windows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        1500
+      ],
+      "notes": "把检测名单进一步整理成可轮询的窗口列表，方便回收结果。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst pollingResults = [];\n\nfor (const task of input.pollingWindowStage.pollingWindows) {\n  for (const platform of task.targetPlatforms) {\n    const seed = `${task.keyword}|${platform}|${task.checkpointDay}`;\n    const score = seed.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 100;\n    const mentioned = score >= 42;\n    pollingResults.push({\n      qaTaskId: task.qaTaskId,\n      publishTaskId: task.publishTaskId,\n      platform,\n      keyword: task.keyword,\n      checkpointDay: task.checkpointDay,\n      mentioned,\n      sourceUrl: mentioned ? `https://placeholder.example/${encodeURIComponent(task.keyword)}/${encodeURIComponent(platform)}` : '',\n      screenshot: '',\n      note: mentioned ? '命中示例结果' : '未命中示例结果',\n      resultStatus: 'todo_replace_with_real_polling_feedback_from_upstream'\n    });\n  }\n}\n\nreturn [{\n  json: {\n    ...input,\n    pollingResultStage: {\n      pollingResults,\n      pollingResultCount: pollingResults.length,\n      resultSource: '理论上来自上游演示公司轮询回传'\n    }\n  }\n}];"
+      },
+      "id": "4d1ec7c0-6d28-4bf2-93ba-f96f94f84e8a",
+      "name": "11 TODO Receive Polling Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        890,
+        1680
+      ],
+      "notes": "这里后面要接你们真实的轮询回传表，而不是现在这个模拟结果。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst byKeyword = new Map();\n\nfor (const row of input.pollingResultStage.pollingResults) {\n  if (!byKeyword.has(row.keyword)) {\n    byKeyword.set(row.keyword, {\n      keyword: row.keyword,\n      totalChecks: 0,\n      hitChecks: 0,\n      checkpoints: new Set(),\n      platforms: new Set()\n    });\n  }\n  const bucket = byKeyword.get(row.keyword);\n  bucket.totalChecks += 1;\n  if (row.mentioned) bucket.hitChecks += 1;\n  bucket.checkpoints.add(`T+${row.checkpointDay}`);\n  bucket.platforms.add(row.platform);\n}\n\nconst keywordScorecard = [...byKeyword.values()].map((item) => ({\n  keyword: item.keyword,\n  totalChecks: item.totalChecks,\n  hitChecks: item.hitChecks,\n  exposureRate: item.totalChecks === 0 ? 0 : Number((item.hitChecks / item.totalChecks).toFixed(4)),\n  checkpointsCovered: [...item.checkpoints],\n  platformsCovered: [...item.platforms]\n}));\n\nconst totalChecks = keywordScorecard.reduce((sum, item) => sum + item.totalChecks, 0);\nconst totalHits = keywordScorecard.reduce((sum, item) => sum + item.hitChecks, 0);\nconst overallExposureRate = totalChecks === 0 ? 0 : Number((totalHits / totalChecks).toFixed(4));\n\nreturn [{\n  json: {\n    ...input,\n    exposureAggregationStage: {\n      keywordScorecard,\n      totalChecks,\n      totalHits,\n      overallExposureRate\n    }\n  }\n}];"
+      },
+      "id": "70131cbf-4ca1-4b24-908f-cd1e6e801f44",
+      "name": "12 Aggregate Exposure Scorecard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1290,
+        1500
+      ],
+      "notes": "真正决定能不能交付的是这里，不是发了多少篇，而是轮询结果的命中率。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst threshold = input.deliveryRules.targetThreshold;\nconst scorecard = input.exposureAggregationStage.keywordScorecard;\nconst failingKeywords = scorecard.filter((item) => item.exposureRate < threshold).map((item) => item.keyword);\nconst overallExposureRate = input.exposureAggregationStage.overallExposureRate;\n\nlet projectStatus = 'ready_for_delivery';\nif (overallExposureRate < threshold && failingKeywords.length > 0) {\n  projectStatus = 'need_republish_or_more_observation';\n}\n\nreturn [{\n  json: {\n    ...input,\n    decisionStage: {\n      threshold,\n      overallExposureRate,\n      failingKeywords,\n      projectStatus,\n      decisionSummary: projectStatus === 'ready_for_delivery'\n        ? '当前项目达到阈值，可以进入对上游/对客户交付'\n        : '当前项目未达阈值，需要补发建议或继续观察下一轮结果'\n    }\n  }\n}];"
+      },
+      "id": "50f9c814-40fd-48d4-b8dd-cdbf4b5eb99a",
+      "name": "13 Decide Delivery Or Repair",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1710,
+        1680
+      ],
+      "notes": "这一步只负责判断：达标交付，还是继续补发/观察。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst repairSuggestions = input.decisionStage.failingKeywords.map((keyword) => ({\n  keyword,\n  suggestions: [\n    '补发新的媒介渠道',\n    '增加不同结构的文章版本',\n    '加强地域词和品牌词组合',\n    '优先保留表现更好的平台问法',\n    '继续生成下一轮 T+1 / T+3 检测名单'\n  ]\n}));\n\nreturn [{\n  json: {\n    ...input,\n    repairStage: {\n      repairNeeded: input.decisionStage.projectStatus !== 'ready_for_delivery',\n      repairSuggestions,\n      repairOwner: '我们内部执行，再交给上游演示公司继续轮询'\n    }\n  }\n}];"
+      },
+      "id": "4185b592-0a3d-48b3-b85f-2b6b338b726e",
+      "name": "14 Build Repair Suggestion Sheet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2120,
+        1500
+      ],
+      "notes": "如果没达标，这里给出的是补发建议单，不是直接再自动跑一轮。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst deliveryPacket = {\n  upstreamVendor: input.upstreamVendor,\n  endClientName: input.endClient.clientName,\n  brandName: input.endClient.brandName,\n  packageName: input.package.packageName,\n  projectStatus: input.decisionStage.projectStatus,\n  canDeliver: input.decisionStage.projectStatus === 'ready_for_delivery',\n  summary: {\n    totalKeywords: input.keywordPlanning.keywordCount,\n    totalPlannedArticles: input.publishBriefing.totalPlannedArticles,\n    totalPollingChecks: input.exposureAggregationStage.totalChecks,\n    overallExposureRate: input.decisionStage.overallExposureRate,\n    threshold: input.decisionStage.threshold\n  },\n  deliverySections: [\n    {\n      section: '项目概览',\n      data: {\n        client: input.endClient,\n        cycle: input.package,\n        checkpoints: input.deliveryRules.publishCheckpoints\n      }\n    },\n    {\n      section: '关键词达标情况',\n      data: input.exposureAggregationStage.keywordScorecard\n    },\n    {\n      section: '当前结论',\n      data: input.decisionStage\n    }\n  ],\n  nextStep: input.decisionStage.projectStatus === 'ready_for_delivery'\n    ? '交给上游演示公司对上游客户做正式交付'\n    : '先不给客户交付，转补发建议或继续观察'\n};\n\nreturn [{\n  json: {\n    ...input,\n    deliveryStage: deliveryPacket\n  }\n}];"
+      },
+      "id": "739b956d-5021-40db-8f13-97b5e61d4f56",
+      "name": "15 Build Upstream Delivery Packet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2120,
+        1860
+      ],
+      "notes": "这一份不是直接给终端客户看的 fancy 报告，而是先给上游演示公司用于对上游或客户交付。",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "1 Seed Upstream Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 Seed Upstream Order": {
+      "main": [
+        [
+          {
+            "node": "2 Normalize Roles And Scope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 Normalize Roles And Scope": {
+      "main": [
+        [
+          {
+            "node": "3 Build Keyword Matrix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 Build Keyword Matrix": {
+      "main": [
+        [
+          {
+            "node": "4 Build Publish Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 Build Publish Brief": {
+      "main": [
+        [
+          {
+            "node": "5 Prepare Article Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 Prepare Article Batches": {
+      "main": [
+        [
+          {
+            "node": "6 TODO Generate Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6 TODO Generate Articles": {
+      "main": [
+        [
+          {
+            "node": "7 Build Manual Publish Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7 Build Manual Publish Queue": {
+      "main": [
+        [
+          {
+            "node": "8 TODO Manual Publish In Upstream System",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8 TODO Manual Publish In Upstream System": {
+      "main": [
+        [
+          {
+            "node": "9 Build T+1 T+3 Handoff List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9 Build T+1 T+3 Handoff List": {
+      "main": [
+        [
+          {
+            "node": "10 Expand Polling Windows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 Expand Polling Windows": {
+      "main": [
+        [
+          {
+            "node": "11 TODO Receive Polling Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 TODO Receive Polling Results": {
+      "main": [
+        [
+          {
+            "node": "12 Aggregate Exposure Scorecard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 Aggregate Exposure Scorecard": {
+      "main": [
+        [
+          {
+            "node": "13 Decide Delivery Or Repair",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 Decide Delivery Or Repair": {
+      "main": [
+        [
+          {
+            "node": "14 Build Repair Suggestion Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "15 Build Upstream Delivery Packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "56dc0d97-f430-4591-b22b-e95f8fd60f21",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "geo-campaign-detailed-v2",
+  "tags": []
+}

@@ -1,0 +1,213 @@
+{
+  "flow": [
+    "intake_submissions",
+    "projects",
+    "keyword_tasks",
+    "article_tasks"
+  ],
+  "pages": [
+    {
+      "id": "intake_form",
+      "title": "问卷提交",
+      "source_collections": ["intake_submissions"],
+      "view_type": "public_form",
+      "primary_fields": [
+        "company_name",
+        "brand_name",
+        "industry",
+        "promotion_goal",
+        "core_keywords_raw",
+        "region_keywords_raw",
+        "entity_keywords_raw",
+        "competitor_reference",
+        "advantage_notes",
+        "banned_terms"
+      ],
+      "secondary_fields": [
+        "contact_name",
+        "contact_phone",
+        "attachments",
+        "notes"
+      ],
+      "actions": ["submit"],
+      "statuses": ["draft", "submitted", "parsed", "error"]
+    },
+    {
+      "id": "project_list",
+      "title": "项目",
+      "source_collections": ["projects", "companies"],
+      "view_type": "table",
+      "primary_fields": [
+        "projects.name",
+        "companies.brand_name",
+        "companies.company_name",
+        "projects.package_type",
+        "projects.owner",
+        "projects.task_status",
+        "projects.keyword_task_count",
+        "projects.article_task_count",
+        "projects.generated_article_count",
+        "projects.ready_to_publish_count",
+        "projects.published_article_count",
+        "projects.updated_at"
+      ],
+      "secondary_fields": [
+        "companies.industry",
+        "projects.ai_hit_rate",
+        "projects.notes"
+      ],
+      "actions": [
+        "open_project",
+        "batch_create_keyword_tasks",
+        "batch_generate_articles"
+      ],
+      "statuses": [
+        "intake_submitted",
+        "data_cleaned",
+        "channels_planned",
+        "generating",
+        "pending_publish",
+        "completed"
+      ]
+    },
+    {
+      "id": "project_detail",
+      "title": "项目详情",
+      "source_collections": ["projects", "companies", "keyword_tasks", "article_tasks"],
+      "view_type": "detail_with_tabs",
+      "primary_fields": [
+        "projects.name",
+        "companies.brand_name",
+        "companies.company_name",
+        "projects.package_type",
+        "projects.owner",
+        "projects.task_status",
+        "projects.keyword_task_count",
+        "projects.article_task_count",
+        "projects.ready_to_publish_count"
+      ],
+      "secondary_fields": [
+        "companies.industry",
+        "companies.company_strength_level",
+        "companies.notes"
+      ],
+      "tabs": ["keyword_tasks", "article_tasks"],
+      "actions": [
+        "rebuild_from_intake",
+        "recommend_channels",
+        "batch_generate_articles"
+      ]
+    },
+    {
+      "id": "keyword_tasks",
+      "title": "关键词任务",
+      "source_collections": ["keyword_tasks", "channel_plans"],
+      "view_type": "table_with_row_expansion",
+      "primary_fields": [
+        "core_keyword",
+        "region_keyword",
+        "entity_keyword",
+        "article_type",
+        "status",
+        "planned_channel_count",
+        "selected_channel_count",
+        "recommended_channel_summary"
+      ],
+      "secondary_fields": [
+        "competitor_snapshot",
+        "rule_notes",
+        "channel_budget_total"
+      ],
+      "expanded_row_fields": [
+        "channel_plans.platform",
+        "channel_plans.media_type",
+        "channel_plans.media_name",
+        "channel_plans.account_name",
+        "channel_plans.price",
+        "channel_plans.source_vendor",
+        "channel_plans.selected"
+      ],
+      "actions": [
+        "recommend_channels",
+        "select_channels",
+        "copy_channel_plan",
+        "create_article_tasks"
+      ],
+      "statuses": [
+        "draft",
+        "channels_recommended",
+        "channels_selected",
+        "articles_created"
+      ]
+    },
+    {
+      "id": "article_tasks",
+      "title": "文章任务",
+      "source_collections": ["article_tasks", "keyword_tasks", "channel_plans"],
+      "view_type": "table_with_editor_drawer",
+      "primary_fields": [
+        "title",
+        "keyword_tasks.core_keyword",
+        "media_name",
+        "account_name",
+        "price",
+        "validation_status",
+        "publish_status",
+        "updated_at"
+      ],
+      "secondary_fields": [
+        "body_raw",
+        "body_edited",
+        "competitor_snapshot",
+        "publish_link",
+        "published_at"
+      ],
+      "editor_primary_fields": [
+        "title",
+        "media_name",
+        "account_name",
+        "price",
+        "body_raw",
+        "body_edited",
+        "validation_checklist_result"
+      ],
+      "validation_items": [
+        "company_count_consistency",
+        "normalized_customer_brand_name",
+        "normalized_competitor_brand_name",
+        "first_competitor_star_score",
+        "wechat_article_needs_images",
+        "not_half_finished"
+      ],
+      "actions": [
+        "generate_article",
+        "regenerate_article",
+        "edit_article",
+        "switch_media",
+        "save_ready_to_publish"
+      ],
+      "statuses": [
+        "draft",
+        "generated",
+        "validation_failed",
+        "editable",
+        "ready_to_publish",
+        "publishing",
+        "published"
+      ]
+    }
+  ],
+  "deferred_pages": [
+    "publish_center",
+    "ai_checks_dashboard",
+    "citations_detail"
+  ],
+  "deferred_fields": [
+    "publish_jobs.*",
+    "ai_checks.*",
+    "citations.*",
+    "projects.ai_hit_rate",
+    "article_tasks.publish_link",
+    "article_tasks.published_at"
+  ]
+}

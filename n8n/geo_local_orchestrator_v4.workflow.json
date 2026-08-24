@@ -1,0 +1,200 @@
+{
+  "name": "GEO Local Orchestrator v4",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-v4",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## GEO 本地一体化编排 v4\n\n这版直接执行本地主链路，而不是只生成草图：\n\n- 先检查并启动本地栈\n- 调 `geo_mvp.cli run-local-campaign`\n- 产出 campaign package / drafts / publish queue / detection queue / delivery record\n- 可选调 `sync-campaign-package-to-feishu`\n- 在 n8n 里直接给出最终摘要",
+        "height": 320,
+        "width": 1700,
+        "color": 7
+      },
+      "id": "sticky-overview-v4",
+      "name": "Overview Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 先改这里\n\n1. `pythonExe`\n2. `inputMode`\n3. `intakePath` 或 `feishuRecordId`\n4. `outputDir`\n5. `skipOllama`\n6. `syncPackageToFeishu`\n7. 如果飞书还没配好，先把 `dryRunFeishuSync` 设为 `true`",
+        "height": 320,
+        "width": 520,
+        "color": 4
+      },
+      "id": "sticky-edit-v4",
+      "name": "Edit Here Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const runtime = {\n  repoRoot: 'G:\\\\BDE\\\\GEO',\n  pythonExe: 'C:\\\\Users\\\\luoveau\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe',\n  inputMode: 'local_json',\n  intakePath: 'G:\\\\BDE\\\\GEO\\\\examples\\\\intake_record.sample.json',\n  feishuRecordId: '',\n  outputDir: 'G:\\\\BDE\\\\GEO\\\\output\\\\n8n_campaign_run_v4',\n  maxArticleTasks: 2,\n  maxRewriteRounds: 1,\n  skipOllama: false,\n  stackAction: 'start',\n  syncPackageToFeishu: false,\n  dryRunFeishuSync: true,\n  feishuPageSize: 500,\n  notes: [\n    '如果走飞书记录模式，把 inputMode 改成 feishu_record 并填写 feishuRecordId',\n    '如果只联调结构，先把 skipOllama 设为 true',\n    '如果飞书凭证还没配好，保留 dryRunFeishuSync=true',\n    '这版 workflow 直接编排本地 Python CLI，不在 n8n 重复实现 GEO 业务逻辑'\n  ]\n};\nreturn [{ json: runtime }];"
+      },
+      "id": "seed-runtime-v4",
+      "name": "1 Seed Local Runtime",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        420
+      ],
+      "notes": "优先只改这个节点，整条 workflow 都尽量读取这里的配置。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst sq = (value) => `'${String(value).replace(/'/g, \"''\")}'`;\nconst psBool = (value) => value ? '$true' : '$false';\nconst psParts = [\n  `[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n  `[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n  `$OutputEncoding = [System.Text.UTF8Encoding]::new($false)`,\n  `$env:PYTHONUTF8 = '1'`,\n  `$env:PYTHONIOENCODING = 'utf-8'`,\n  `Set-Location -LiteralPath ${sq(input.repoRoot)}`,\n  `& ${sq(`${input.repoRoot}\\\\ops\\\\geo_local_stack.ps1`)} -Action ${input.stackAction}`\n];\n\nlet campaignArgs = '';\nif (input.inputMode === 'feishu_record' && input.feishuRecordId) {\n  campaignArgs = `run-local-campaign-from-feishu-record --record-id ${sq(input.feishuRecordId)} --output-dir ${sq(input.outputDir)} --max-article-tasks ${input.maxArticleTasks} --max-rewrite-rounds ${input.maxRewriteRounds}`;\n} else {\n  campaignArgs = `run-local-campaign --input ${sq(input.intakePath)} --output-dir ${sq(input.outputDir)} --max-article-tasks ${input.maxArticleTasks} --max-rewrite-rounds ${input.maxRewriteRounds}`;\n}\nif (input.skipOllama) {\n  campaignArgs += ' --skip-ollama';\n}\n\nconst campaignCli = `& ${sq(input.pythonExe)} -X utf8 -m geo_mvp.cli ${campaignArgs}`;\nconst syncCli = `& ${sq(input.pythonExe)} -X utf8 -m geo_mvp.cli sync-campaign-package-to-feishu --campaign ${sq(`${input.outputDir}\\\\campaign_package.json`)} --page-size ${input.feishuPageSize}${input.dryRunFeishuSync ? ' --dry-run' : ''}`;\n\npsParts.push(`$campaignJson = ${campaignCli}`);\npsParts.push(`$campaign = $campaignJson | ConvertFrom-Json`);\npsParts.push(`$syncSummary = [ordered]@{ status = 'not_requested'; dryRun = ${psBool(input.dryRunFeishuSync)}; campaignPath = [string]$campaign.written_files.campaign_package }`);\npsParts.push(`if (${psBool(input.syncPackageToFeishu)} -and $campaign.written_files.campaign_package) { try { $syncJson = ${syncCli}; $sync = $syncJson | ConvertFrom-Json; $tableKeys = @(); if ($sync.results) { $tableKeys = @($sync.results.PSObject.Properties.Name) }; $syncSummary = [ordered]@{ status = 'completed'; dryRun = ${psBool(input.dryRunFeishuSync)}; campaignPath = [string]$campaign.written_files.campaign_package; tableKeys = $tableKeys } } catch { $syncSummary = [ordered]@{ status = 'failed'; dryRun = ${psBool(input.dryRunFeishuSync)}; campaignPath = [string]$campaign.written_files.campaign_package; error = $_.Exception.Message } } } elseif (-not ${psBool(input.syncPackageToFeishu)}) { $syncSummary = [ordered]@{ status = 'skipped'; reason = 'syncPackageToFeishu=false'; dryRun = ${psBool(input.dryRunFeishuSync)}; campaignPath = [string]$campaign.written_files.campaign_package } }`);\npsParts.push(`$result = [ordered]@{ runtime = [ordered]@{ inputMode = '${input.inputMode}'; outputDir = '${input.outputDir}'; skipOllama = ${psBool(input.skipOllama)}; syncPackageToFeishu = ${psBool(input.syncPackageToFeishu)}; dryRunFeishuSync = ${psBool(input.dryRunFeishuSync)}; maxArticleTasks = ${input.maxArticleTasks}; maxRewriteRounds = ${input.maxRewriteRounds} }; campaign = $campaign; sync = $syncSummary }; $result | ConvertTo-Json -Depth 12`);\n\nconst integratedCommand = `powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \\\"${psParts.join('; ')}\\\"`;\nreturn [{ json: { ...input, integratedCommand } }];"
+      },
+      "id": "build-command-v4",
+      "name": "2 Build Integrated Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        420
+      ],
+      "notes": "这一步会先起栈，再跑 campaign，最后按开关决定是否做飞书整体回填。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "executeOnce": true,
+        "command": "={{ $json.integratedCommand }}"
+      },
+      "id": "execute-integrated-v4",
+      "name": "3 Execute Integrated Flow",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        420
+      ],
+      "notes": "预期 stdout 返回最终 JSON 摘要。如果报路径错，优先回到 Seed 节点核对路径。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const row = $input.first().json;\nlet parsed;\ntry {\n  parsed = JSON.parse(row.stdout || '{}');\n} catch (error) {\n  parsed = {\n    status: 'parse_failed',\n    parseError: String(error),\n    stdout: row.stdout || '',\n    stderr: row.stderr || '',\n    exitCode: row.exitCode,\n  };\n}\nreturn [{ json: parsed }];"
+      },
+      "id": "parse-integrated-v4",
+      "name": "4 Parse Integrated Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        420
+      ],
+      "notes": "把集成命令的 stdout 解析成 JSON，后面只展示对人友好的摘要。",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nif (input.status === 'parse_failed') {\n  return [{ json: input }];\n}\nconst campaign = input.campaign || {};\nconst sync = input.sync || {};\nreturn [{\n  json: {\n    status: 'integrated_flow_ready',\n    runtime: input.runtime || {},\n    outputDir: campaign.output_dir || '',\n    writtenFiles: campaign.written_files || {},\n    summary: campaign.summary || {},\n    campaignRuntime: campaign.runtime || {},\n    sync,\n    nextSteps: [\n      '先抽查 drafts.json 与 publish_queue.json 是否符合当前投放策略',\n      '如果 sync.status=skipped，可以在 Seed 节点把 syncPackageToFeishu 打开',\n      '如果 sync.status=failed，先看飞书凭证和表字段映射，再重新执行',\n      '后续可以把检测脚本和定时调度继续挂到这条 workflow 后面'\n    ]\n  }\n}];"
+      },
+      "id": "final-summary-v4",
+      "name": "5 Final Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        420
+      ],
+      "notes": "最终只保留你在 n8n UI 里最需要看的摘要。",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "1 Seed Local Runtime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 Seed Local Runtime": {
+      "main": [
+        [
+          {
+            "node": "2 Build Integrated Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 Build Integrated Command": {
+      "main": [
+        [
+          {
+            "node": "3 Execute Integrated Flow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 Execute Integrated Flow": {
+      "main": [
+        [
+          {
+            "node": "4 Parse Integrated Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 Parse Integrated Result": {
+      "main": [
+        [
+          {
+            "node": "5 Final Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "geo-local-orchestrator-v4",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "geo-local-orchestrator-v4",
+  "tags": []
+}

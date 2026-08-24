@@ -1,0 +1,1739 @@
+:root {
+  --reference-canvas: #f4f5f7;
+  --reference-surface: #ffffff;
+  --reference-sidebar: #172b4d;
+  --reference-ink: #172b4d;
+  --reference-muted: #6b778c;
+  --reference-line: #dfe1e6;
+  --reference-primary: #0052cc;
+  --reference-primary-hover: #0747a6;
+  --reference-success: #36b37e;
+  --reference-warning: #ffab00;
+  --reference-danger: #de350b;
+  --reference-radius: 8px;
+  --reference-shadow: 0 1px 2px rgba(9, 30, 66, 0.08), 0 4px 10px rgba(9, 30, 66, 0.04);
+  --ui-canvas: #f4f5f7;
+  --ui-surface: #ffffff;
+  --ui-surface-soft: #fafbfc;
+  --ui-surface-active: #deebff;
+  --ui-rail: #172b4d;
+  --ui-rail-active: #0052cc;
+  --ui-text: #172b4d;
+  --ui-text-muted: #6b778c;
+  --ui-text-soft: #8993a4;
+  --ui-line: #dfe1e6;
+  --ui-line-strong: #c1c7d0;
+  --ui-accent: #0052cc;
+  --ui-accent-hover: #0747a6;
+  --ui-accent-soft: #deebff;
+  --ui-blue: #0052cc;
+  --ui-amber: #ffab00;
+  --ui-amber-soft: #fffae6;
+  --ui-red: #de350b;
+  --ui-red-soft: #ffebe6;
+  --ui-radius-panel: 8px;
+  --ui-radius-control: 6px;
+  --ui-radius-small: 5px;
+  --ui-shadow: var(--reference-shadow);
+  --ui-shadow-hover: 0 4px 12px rgba(9, 30, 66, 0.12);
+}
+
+html,
+body {
+  background: var(--reference-canvas) !important;
+  color: var(--reference-ink) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif !important;
+}
+
+body {
+  overflow-x: hidden !important;
+}
+
+/* The global workbench uses the reference's single navigation column. */
+.shell:has(#view-master.active) {
+  grid-template-columns: 240px minmax(0, 1fr) !important;
+}
+
+.shell:has(#view-master.active) .side {
+  display: block !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--reference-sidebar) !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}
+
+.shell:has(#view-master.active) .side-rail {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  padding: 18px 14px 16px !important;
+  align-items: stretch !important;
+  background: var(--reference-sidebar) !important;
+}
+
+.shell:has(#view-master.active) .side-context {
+  display: none !important;
+}
+
+.shell:has(#view-master.active) .brand-mark {
+  display: flex !important;
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 0 24px !important;
+  padding: 0 10px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.shell:has(#view-master.active) .brand-mark::after {
+  content: "阿良OS-GEO";
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.shell:has(#view-master.active) .brand-mark .icon {
+  width: 28px !important;
+  height: 28px !important;
+  color: #ffffff !important;
+}
+
+.shell:has(#view-master.active) .rail-nav {
+  display: grid !important;
+  width: 100% !important;
+  gap: 4px !important;
+  align-content: start !important;
+}
+
+.shell:has(#view-master.active) .rail-tab {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  padding: 0 12px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #c1c7d0 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.shell:has(#view-master.active) .rail-tab .icon {
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px !important;
+  margin: 0 !important;
+  color: inherit !important;
+}
+
+.shell:has(#view-master.active) .rail-tab span {
+  width: auto !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  color: inherit !important;
+  text-align: left !important;
+}
+
+.shell:has(#view-master.active) .rail-tab:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.shell:has(#view-master.active) .rail-tab.active {
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.shell:has(#view-master.active) .rail-bottom {
+  display: flex !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding: 14px 4px 0 !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.shell:has(#view-master.active) .rail-icon-button {
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  color: #c1c7d0 !important;
+}
+
+.shell:has(#view-master.active) .rail-icon-button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.shell:has(#view-master.active) .main {
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: var(--reference-canvas) !important;
+}
+
+.shell:has(#view-master.active) .topbar {
+  position: static !important;
+  min-height: 76px !important;
+  margin: 0 !important;
+  padding: 18px 32px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--reference-line) !important;
+  border-radius: 0 !important;
+  background: var(--reference-surface) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.shell:has(#view-master.active) .topbar .eyebrow {
+  margin: 0 0 3px !important;
+  color: var(--reference-muted) !important;
+  font-size: 11px !important;
+}
+
+.shell:has(#view-master.active) .topbar h1 {
+  margin: 0 !important;
+  color: var(--reference-ink) !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+.shell:has(#view-master.active) .status-strip {
+  gap: 8px !important;
+}
+
+.shell:has(#view-master.active) .status-strip .pill {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #ebecf0 !important;
+  color: var(--reference-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.shell:has(#view-master.active) .status-strip .pill.good {
+  background: #e3fcef !important;
+  color: #006644 !important;
+}
+
+.shell:has(#view-master.active) .status-strip .pill.warn {
+  background: #fffae6 !important;
+  color: #974f00 !important;
+}
+
+.shell:has(#view-master.active) .global-command-strip {
+  display: none !important;
+}
+
+.shell:has(#view-master.active) .product-overview {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 28px 32px 42px !important;
+  gap: 20px !important;
+}
+
+.reference-overview-shell {
+  position: relative;
+}
+
+.shell:has(#view-master.active) .overview-toolbar {
+  align-items: center !important;
+}
+
+.shell:has(#view-master.active) .overview-toolbar h2 {
+  margin: 0 0 5px !important;
+  color: var(--reference-ink) !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+}
+
+.shell:has(#view-master.active) .overview-toolbar p {
+  color: var(--reference-muted) !important;
+  font-size: 13px !important;
+}
+
+.shell:has(#view-master.active) .section-kicker {
+  color: var(--reference-muted) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.shell:has(#view-master.active) .overview-toolbar-actions {
+  align-items: flex-end !important;
+}
+
+.shell:has(#view-master.active) .overview-filter {
+  min-width: 142px !important;
+}
+
+.shell:has(#view-master.active) .overview-filter span {
+  color: var(--reference-muted) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+.shell:has(#view-master.active) .overview-filter select,
+.shell:has(#view-master.active) .overview-refresh {
+  min-height: 36px !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 6px !important;
+  background: var(--reference-surface) !important;
+  color: var(--reference-ink) !important;
+  box-shadow: none !important;
+}
+
+.shell:has(#view-master.active) .overview-refresh:hover {
+  border-color: #b3bac5 !important;
+  background: #f4f5f7 !important;
+  color: var(--reference-primary) !important;
+}
+
+.overview-primary-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #28765c !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+.overview-primary-btn:hover {
+  background: #1f5e49 !important;
+}
+
+.shell:has(#view-master.active) .overview-kpi-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: var(--reference-radius) !important;
+  background: var(--reference-surface) !important;
+  box-shadow: var(--reference-shadow) !important;
+}
+
+.shell:has(#view-master.active) .overview-kpi {
+  min-height: 108px !important;
+  padding: 17px 18px !important;
+  border-right: 1px solid var(--reference-line) !important;
+  background: var(--reference-surface) !important;
+}
+
+.shell:has(#view-master.active) .overview-kpi::before {
+  height: 3px !important;
+  background: var(--reference-line) !important;
+}
+
+.shell:has(#view-master.active) .overview-kpi.blue::before { background: var(--reference-primary) !important; }
+.shell:has(#view-master.active) .overview-kpi.green::before { background: var(--reference-success) !important; }
+.shell:has(#view-master.active) .overview-kpi.amber::before { background: var(--reference-warning) !important; }
+.shell:has(#view-master.active) .overview-kpi span,
+.shell:has(#view-master.active) .overview-kpi small { color: var(--reference-muted) !important; }
+.shell:has(#view-master.active) .overview-kpi strong { color: var(--reference-ink) !important; font-size: 26px !important; }
+
+.shell:has(#view-master.active) .overview-analysis-surface,
+.shell:has(#view-master.active) .overview-lower-grid,
+.shell:has(#view-master.active) .overview-bottom-grid {
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+.shell:has(#view-master.active) .overview-analysis-surface {
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr) !important;
+}
+
+.shell:has(#view-master.active) .overview-lower-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr) !important;
+}
+
+.shell:has(#view-master.active) .overview-bottom-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr) !important;
+}
+
+.shell:has(#view-master.active) .reference-publication-pipeline,
+.shell:has(#view-master.active) .reference-company-summary,
+.shell:has(#view-master.active) .reference-platform-table,
+.shell:has(#view-master.active) .reference-action-queue {
+  display: contents !important;
+}
+
+.shell:has(#view-master.active) .overview-chart-panel,
+.shell:has(#view-master.active) .overview-table-panel,
+.shell:has(#view-master.active) .overview-platform-panel,
+.shell:has(#view-master.active) .overview-actions-panel,
+.shell:has(#view-master.active) .overview-health-panel {
+  min-width: 0 !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: var(--reference-radius) !important;
+  background: var(--reference-surface) !important;
+  box-shadow: var(--reference-shadow) !important;
+}
+
+.shell:has(#view-master.active) .overview-chart-panel,
+.shell:has(#view-master.active) .overview-platform-panel,
+.shell:has(#view-master.active) .overview-actions-panel,
+.shell:has(#view-master.active) .overview-health-panel {
+  padding: 20px !important;
+}
+
+.shell:has(#view-master.active) .overview-table-panel {
+  overflow: hidden !important;
+}
+
+.shell:has(#view-master.active) .overview-table-panel .overview-panel-head {
+  padding: 20px 20px 14px !important;
+}
+
+.shell:has(#view-master.active) .overview-panel-head h3 {
+  color: var(--reference-ink) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+.shell:has(#view-master.active) .overview-legend,
+.shell:has(#view-master.active) .overview-unit {
+  color: var(--reference-muted) !important;
+}
+
+.shell:has(#view-master.active) .overview-legend .legend-dot.published { background: var(--reference-primary) !important; }
+.shell:has(#view-master.active) .overview-legend .legend-dot.indexed { background: var(--reference-success) !important; }
+
+.shell:has(#view-master.active) .overview-trend-chart {
+  height: 230px !important;
+  margin-top: 8px !important;
+}
+
+.shell:has(#view-master.active) .overview-trend-chart svg {
+  overflow: visible !important;
+}
+
+.shell:has(#view-master.active) .chart-grid-line {
+  stroke: #ebecf0 !important;
+}
+
+.shell:has(#view-master.active) .chart-axis-label {
+  fill: var(--reference-muted) !important;
+  font-size: 10px !important;
+}
+
+.shell:has(#view-master.active) .chart-line-published { stroke: var(--reference-primary) !important; }
+.shell:has(#view-master.active) .chart-line-indexed { stroke: var(--reference-success) !important; }
+
+.shell:has(#view-master.active) .overview-donut-chart {
+  width: 178px !important;
+  height: 178px !important;
+  margin: 18px auto 14px !important;
+}
+
+.shell:has(#view-master.active) .overview-company-table {
+  min-width: 720px !important;
+}
+
+.shell:has(#view-master.active) .overview-table-wrap {
+  max-height: 360px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--reference-line) !important;
+  border-radius: 0 !important;
+}
+
+.shell:has(#view-master.active) .overview-table-wrap th {
+  color: var(--reference-muted) !important;
+  background: #f4f5f7 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+.shell:has(#view-master.active) .overview-table-wrap td {
+  color: var(--reference-ink) !important;
+  font-size: 12px !important;
+  white-space: nowrap !important;
+}
+
+.shell:has(#view-master.active) .overview-table-wrap tbody tr:hover td {
+  background: #f4f5f7 !important;
+}
+
+.shell:has(#view-master.active) .overview-company-link:hover,
+.shell:has(#view-master.active) .overview-company-link:focus-visible {
+  border-radius: 5px !important;
+  background: #deebff !important;
+  color: var(--reference-primary) !important;
+  box-shadow: none !important;
+}
+
+.shell:has(#view-master.active) .overview-platform-bars {
+  display: grid !important;
+  gap: 18px !important;
+  margin-top: 18px !important;
+}
+
+.shell:has(#view-master.active) .platform-bar-head strong,
+.shell:has(#view-master.active) .platform-bar-head span {
+  color: var(--reference-ink) !important;
+  font-size: 12px !important;
+}
+
+.shell:has(#view-master.active) .platform-bar-track {
+  height: 8px !important;
+  margin-top: 8px !important;
+  border-radius: 4px !important;
+  background: #ebecf0 !important;
+}
+
+.shell:has(#view-master.active) .platform-bar-track i {
+  border-radius: 4px !important;
+  background: var(--reference-primary) !important;
+}
+
+.shell:has(#view-master.active) .platform-bar-row small,
+.shell:has(#view-master.active) .overview-chart-footer,
+.shell:has(#view-master.active) .overview-health-summary small {
+  color: var(--reference-muted) !important;
+}
+
+.shell:has(#view-master.active) .overview-pending-actions,
+.shell:has(#view-master.active) .overview-health-summary {
+  display: grid !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+}
+
+.shell:has(#view-master.active) .overview-pending-item,
+.shell:has(#view-master.active) .health-row {
+  min-width: 0 !important;
+  padding: 11px 10px !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 6px !important;
+  background: var(--reference-surface) !important;
+}
+
+.shell:has(#view-master.active) .overview-pending-item:hover {
+  border-color: #b3bac5 !important;
+  background: #f4f5f7 !important;
+}
+
+.shell:has(#view-master.active) .overview-action-dot {
+  background: var(--reference-warning) !important;
+}
+
+.shell:has(#view-master.active) .overview-pending-item strong,
+.shell:has(#view-master.active) .health-row strong {
+  color: var(--reference-ink) !important;
+}
+
+.shell:has(#view-master.active) .health-row b {
+  color: var(--reference-success) !important;
+}
+
+.shell:has(#view-master.active) .health-row .health-indicator.bad { background: var(--reference-danger) !important; }
+.shell:has(#view-master.active) .health-row .health-indicator.pending { background: var(--reference-warning) !important; }
+
+.shell:has(#view-master.active) .legacy-master-view {
+  display: none !important;
+}
+
+@media (max-width: 1180px) and (min-width: 761px) {
+  .shell:has(#view-master.active) .overview-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .shell:has(#view-master.active) .overview-kpi:nth-child(n + 4) {
+    border-top: 1px solid var(--reference-line) !important;
+  }
+
+  .shell:has(#view-master.active) .overview-kpi:nth-child(3n) {
+    border-right: 0 !important;
+  }
+
+  .shell:has(#view-master.active) .overview-analysis-surface,
+  .shell:has(#view-master.active) .overview-lower-grid,
+  .shell:has(#view-master.active) .overview-bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell:has(#view-master.active) {
+    display: block !important;
+  }
+
+  .shell:has(#view-master.active) .side {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .shell:has(#view-master.active) .side-rail {
+    min-height: 0 !important;
+    padding: 10px !important;
+    overflow-x: auto !important;
+  }
+
+  .shell:has(#view-master.active) .brand-mark {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 14px 0 0 !important;
+    padding: 0 4px !important;
+  }
+
+  .shell:has(#view-master.active) .brand-mark::after {
+    display: none !important;
+  }
+
+  .shell:has(#view-master.active) .rail-nav {
+    display: flex !important;
+    width: max-content !important;
+    gap: 4px !important;
+  }
+
+  .shell:has(#view-master.active) .rail-tab {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 0 10px !important;
+  }
+
+  .shell:has(#view-master.active) .rail-bottom {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+  }
+
+  .shell:has(#view-master.active) .main {
+    padding: 0 14px 28px !important;
+  }
+
+  .shell:has(#view-master.active) .topbar {
+    min-height: 66px !important;
+    margin: 0 -14px 14px !important;
+    padding: 14px !important;
+  }
+
+  .shell:has(#view-master.active) .topbar h1 {
+    font-size: 21px !important;
+  }
+
+  .shell:has(#view-master.active) .product-overview {
+    padding: 0 !important;
+  }
+
+  .shell:has(#view-master.active) .overview-toolbar,
+  .shell:has(#view-master.active) .overview-panel-head {
+    display: grid !important;
+    gap: 12px !important;
+  }
+
+  .shell:has(#view-master.active) .overview-toolbar-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px !important;
+    align-items: end !important;
+  }
+
+  .shell:has(#view-master.active) .overview-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .shell:has(#view-master.active) .overview-kpi:nth-child(odd) {
+    border-right: 1px solid var(--reference-line) !important;
+  }
+
+  .shell:has(#view-master.active) .overview-kpi:nth-child(even) {
+    border-right: 0 !important;
+  }
+
+  .shell:has(#view-master.active) .overview-kpi:nth-child(n + 3) {
+    border-top: 1px solid var(--reference-line) !important;
+  }
+
+  .shell:has(#view-master.active) .overview-analysis-surface,
+  .shell:has(#view-master.active) .overview-lower-grid,
+  .shell:has(#view-master.active) .overview-bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .shell:has(#view-master.active) .overview-chart-panel,
+  .shell:has(#view-master.active) .overview-platform-panel,
+  .shell:has(#view-master.active) .overview-actions-panel,
+  .shell:has(#view-master.active) .overview-health-panel {
+    padding: 15px !important;
+  }
+
+  .shell:has(#view-master.active) .overview-trend-chart {
+    height: 190px !important;
+  }
+}
+
+/* All views share the first-page sidebar geometry. Inner context stays inside
+   the same dark column instead of becoming a second white navigation rail. */
+.shell:not(:has(#view-master.active)) {
+  grid-template-columns: 240px minmax(0, 1fr) !important;
+}
+
+.shell:not(:has(#view-master.active)) .side {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: var(--reference-sidebar) !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-rail {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-height: auto !important;
+  padding: 18px 14px 14px !important;
+  align-items: stretch !important;
+  background: var(--reference-sidebar) !important;
+}
+
+.shell:not(:has(#view-master.active)) .brand-mark {
+  display: flex !important;
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 0 24px !important;
+  padding: 0 10px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .brand-mark::after {
+  content: "阿良OS-GEO";
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.shell:not(:has(#view-master.active)) .brand-mark .icon {
+  width: 28px !important;
+  height: 28px !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-nav {
+  display: grid !important;
+  width: 100% !important;
+  gap: 4px !important;
+  align-content: start !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  padding: 0 12px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #c1c7d0 !important;
+  text-align: left !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab .icon {
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px !important;
+  margin: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab span {
+  width: auto !important;
+  color: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  text-align: left !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab.active {
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-bottom {
+  display: flex !important;
+  width: 100% !important;
+  margin-top: 18px !important;
+  padding: 14px 4px 0 !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-icon-button {
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context {
+  display: block !important;
+  min-width: 0 !important;
+  padding: 0 14px 18px !important;
+  background: var(--reference-sidebar) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-brand {
+  display: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-heading {
+  margin: 0 !important;
+  padding: 16px 4px 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-heading strong,
+.shell:not(:has(#view-master.active)) .context-section-head strong {
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-label,
+.shell:not(:has(#view-master.active)) .context-section-head,
+.shell:not(:has(#view-master.active)) .context-section-head strong {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-add-button,
+.shell:not(:has(#view-master.active)) .text-icon-button {
+  width: 36px !important;
+  height: 36px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-nav {
+  display: grid !important;
+  gap: 4px !important;
+  padding: 12px 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link {
+  min-height: 42px !important;
+  padding: 8px 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link small {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link:hover {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link.active {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-search {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-search input {
+  border: 0 !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-search input::placeholder {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .project-list {
+  display: grid !important;
+  gap: 5px !important;
+  margin-top: 9px !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item {
+  min-height: 56px !important;
+  padding: 9px !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item strong {
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item small {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item:hover,
+.shell:not(:has(#view-master.active)) .side-context .project-item.active {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (max-width: 760px) {
+  .shell:not(:has(#view-master.active)) .side {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .side-rail {
+    flex-direction: row !important;
+    min-height: 66px !important;
+    padding: 10px !important;
+    overflow-x: auto !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .brand-mark {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 14px 0 0 !important;
+    padding: 0 4px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .brand-mark::after {
+    display: none !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .rail-nav {
+    display: flex !important;
+    width: max-content !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .rail-tab {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 0 10px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .rail-bottom {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .side-context {
+    padding: 0 14px 14px !important;
+  }
+}
+
+/* Inner pages use the same reference language while retaining their context panel. */
+.shell:not(:has(#view-master.active)) .side {
+  background: #ffffff !important;
+  border-right: 1px solid var(--reference-line) !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-rail {
+  background: var(--reference-sidebar) !important;
+}
+
+.shell:not(:has(#view-master.active)) .brand-mark {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #203b63 !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #c1c7d0 !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab:hover {
+  border-color: transparent !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab.active {
+  border-color: transparent !important;
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-icon-button {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-icon-button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context {
+  background: #ffffff !important;
+  border-left: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-brand,
+.shell:not(:has(#view-master.active)) .context-heading,
+.shell:not(:has(#view-master.active)) .context-section-head {
+  color: var(--reference-ink) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-overline,
+.shell:not(:has(#view-master.active)) .context-label,
+.shell:not(:has(#view-master.active)) .context-version,
+.shell:not(:has(#view-master.active)) .companyListMeta {
+  color: var(--reference-muted) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-add-button,
+.shell:not(:has(#view-master.active)) .text-icon-button {
+  border-color: var(--reference-primary) !important;
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-add-button:hover,
+.shell:not(:has(#view-master.active)) .text-icon-button:hover {
+  border-color: var(--reference-primary-hover) !important;
+  background: var(--reference-primary-hover) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link {
+  border-color: transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--reference-ink) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link:hover {
+  border-color: var(--reference-line) !important;
+  background: #f4f5f7 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link.active {
+  border-color: #b3d4ff !important;
+  background: var(--reference-surface-active) !important;
+  color: var(--reference-primary) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link small,
+.shell:not(:has(#view-master.active)) .project-item small {
+  color: var(--reference-muted) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-search {
+  border-color: var(--reference-line) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-search:focus-within {
+  border-color: var(--reference-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12) !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item:hover,
+.shell:not(:has(#view-master.active)) .side-context .project-item.active {
+  border-color: #b3d4ff !important;
+  background: var(--reference-surface-active) !important;
+  color: var(--reference-ink) !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item:hover strong,
+.shell:not(:has(#view-master.active)) .side-context .project-item.active strong {
+  color: var(--reference-primary) !important;
+}
+
+.shell:not(:has(#view-master.active)) .main {
+  min-width: 0 !important;
+  padding: 0 24px 36px !important;
+  background: var(--reference-canvas) !important;
+}
+
+.shell:not(:has(#view-master.active)) .topbar {
+  position: static !important;
+  min-height: 76px !important;
+  margin: 0 -24px 18px !important;
+  padding: 18px 24px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--reference-line) !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .topbar .eyebrow {
+  margin: 0 0 3px !important;
+  color: var(--reference-muted) !important;
+  font-size: 11px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .topbar h1 {
+  margin: 0 !important;
+  color: var(--reference-ink) !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .global-command-strip {
+  min-width: 0 !important;
+  margin-bottom: 18px !important;
+  border: 1px solid var(--reference-line) !important;
+  border-top: 3px solid var(--reference-primary) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: var(--reference-shadow) !important;
+}
+
+.shell:not(:has(#view-master.active)) .global-command-strip strong,
+.shell:not(:has(#view-master.active)) .workspace-section h2,
+.shell:not(:has(#view-master.active)) .panel h2,
+.shell:not(:has(#view-master.active)) .panel h3,
+.shell:not(:has(#view-master.active)) .section-head h2,
+.shell:not(:has(#view-master.active)) .sub-panel-head h3 {
+  color: var(--reference-ink) !important;
+}
+
+.shell:not(:has(#view-master.active)) .workspace-section,
+.shell:not(:has(#view-master.active)) .hero-panel,
+.shell:not(:has(#view-master.active)) .panel,
+.shell:not(:has(#view-master.active)) .reader,
+.shell:not(:has(#view-master.active)) .content-planner,
+.shell:not(:has(#view-master.active)) .delivery-planner,
+.shell:not(:has(#view-master.active)) .settings-panel,
+.shell:not(:has(#view-master.active)) .settings-readiness-panel,
+.shell:not(:has(#view-master.active)) .settings-status-card,
+.shell:not(:has(#view-master.active)) .advanced-drawer,
+.shell:not(:has(#view-master.active)) .exposure-workspace,
+.shell:not(:has(#view-master.active)) .delivery-plan-block,
+.shell:not(:has(#view-master.active)) .planner-side {
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: var(--reference-shadow) !important;
+}
+
+.shell:not(:has(#view-master.active)) .hero-panel,
+.shell:not(:has(#view-master.active)) .settings-hero {
+  min-height: 104px !important;
+}
+
+.shell:not(:has(#view-master.active)) .section-kicker,
+.shell:not(:has(#view-master.active)) .context-overline {
+  color: var(--reference-primary) !important;
+}
+
+.shell:not(:has(#view-master.active)) .muted-text,
+.shell:not(:has(#view-master.active)) .eyebrow,
+.shell:not(:has(#view-master.active)) .plain-list,
+.shell:not(:has(#view-master.active)) td {
+  color: var(--reference-muted) !important;
+}
+
+.shell:not(:has(#view-master.active)) input,
+.shell:not(:has(#view-master.active)) select,
+.shell:not(:has(#view-master.active)) textarea {
+  border-color: var(--reference-line) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--reference-ink) !important;
+}
+
+.shell:not(:has(#view-master.active)) input:focus,
+.shell:not(:has(#view-master.active)) select:focus,
+.shell:not(:has(#view-master.active)) textarea:focus {
+  border-color: var(--reference-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12) !important;
+}
+
+.shell:not(:has(#view-master.active)) body button,
+.shell:not(:has(#view-master.active)) button:not(.rail-tab):not(.brand-mark):not(.rail-icon-button):not(.project-item):not(.context-link):not(.text-action):not(.overview-company-link):not(.overview-pending-item):not(.master-risk-item):not(.master-action-item):not(.knowledge-tab):not(.knowledge-mode):not(.ghost) {
+  border-color: var(--reference-primary) !important;
+  border-radius: 6px !important;
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) button:not(.rail-tab):not(.brand-mark):not(.rail-icon-button):not(.project-item):not(.context-link):not(.text-action):not(.overview-company-link):not(.overview-pending-item):not(.master-risk-item):not(.master-action-item):not(.knowledge-tab):not(.knowledge-mode):not(.ghost):hover {
+  border-color: var(--reference-primary-hover) !important;
+  background: var(--reference-primary-hover) !important;
+  box-shadow: var(--ui-shadow-hover) !important;
+}
+
+.shell:not(:has(#view-master.active)) button.ghost,
+.shell:not(:has(#view-master.active)) .hero-actions button.ghost,
+.shell:not(:has(#view-master.active)) .toolbar button.ghost,
+.shell:not(:has(#view-master.active)) .reader-head button,
+.shell:not(:has(#view-master.active)) a.ghost {
+  border-color: var(--reference-line) !important;
+  background: #ffffff !important;
+  color: var(--reference-ink) !important;
+}
+
+.shell:not(:has(#view-master.active)) button.ghost:hover,
+.shell:not(:has(#view-master.active)) .hero-actions button.ghost:hover,
+.shell:not(:has(#view-master.active)) .toolbar button.ghost:hover,
+.shell:not(:has(#view-master.active)) .reader-head button:hover,
+.shell:not(:has(#view-master.active)) a.ghost:hover {
+  border-color: #b3d4ff !important;
+  background: var(--reference-surface-active) !important;
+  color: var(--reference-primary) !important;
+}
+
+.shell:not(:has(#view-master.active)) .text-action,
+.shell:not(:has(#view-master.active)) .overview-company-link {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--reference-primary) !important;
+}
+
+.shell:not(:has(#view-master.active)) #view-company .fact-item {
+  border: 1px solid var(--reference-line) !important;
+  border-left: 3px solid var(--reference-primary) !important;
+  border-radius: 6px !important;
+  background: #fafbfc !important;
+  color: var(--reference-ink) !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .metrics,
+.shell:not(:has(#view-master.active)) .master-kpis,
+.shell:not(:has(#view-master.active)) .content-flow-metrics,
+.shell:not(:has(#view-master.active)) .delivery-result-metrics,
+.shell:not(:has(#view-master.active)) .settings-metrics,
+.shell:not(:has(#view-master.active)) .company-ops-bar-grid,
+.shell:not(:has(#view-master.active)) .delivery-plan-summary,
+.shell:not(:has(#view-master.active)) .content-command-grid,
+.shell:not(:has(#view-master.active)) .delivery-command-grid {
+  overflow: hidden !important;
+  border: 1px solid var(--reference-line) !important;
+  border-radius: 8px !important;
+  background: var(--reference-line) !important;
+  box-shadow: var(--reference-shadow) !important;
+}
+
+.shell:not(:has(#view-master.active)) .metric,
+.shell:not(:has(#view-master.active)) .data-card,
+.shell:not(:has(#view-master.active)) .content-flow-metric,
+.shell:not(:has(#view-master.active)) .content-command-card,
+.shell:not(:has(#view-master.active)) .content-command-lead,
+.shell:not(:has(#view-master.active)) .delivery-command-card,
+.shell:not(:has(#view-master.active)) .delivery-command-lead,
+.shell:not(:has(#view-master.active)) .delivery-plan-card,
+.shell:not(:has(#view-master.active)) .company-ops-item,
+.shell:not(:has(#view-master.active)) .settings-readiness-card {
+  border-color: var(--reference-line) !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .metric::before,
+.shell:not(:has(#view-master.active)) .data-card::before {
+  background: var(--reference-line) !important;
+}
+
+.shell:not(:has(#view-master.active)) .data-card.good::before,
+.shell:not(:has(#view-master.active)) .settings-readiness-card.good::before,
+.shell:not(:has(#view-master.active)) .content-command-card.good::before,
+.shell:not(:has(#view-master.active)) .delivery-command-card.good::before {
+  background: var(--reference-success) !important;
+}
+
+.shell:not(:has(#view-master.active)) .data-card.warn::before,
+.shell:not(:has(#view-master.active)) .settings-readiness-card.warn::before,
+.shell:not(:has(#view-master.active)) .content-command-card.warn::before,
+.shell:not(:has(#view-master.active)) .delivery-command-card.warn::before {
+  background: var(--reference-warning) !important;
+}
+
+.shell:not(:has(#view-master.active)) .data-card.bad::before,
+.shell:not(:has(#view-master.active)) .settings-readiness-card.bad::before,
+.shell:not(:has(#view-master.active)) .content-command-card.bad::before,
+.shell:not(:has(#view-master.active)) .delivery-command-card.bad::before {
+  background: var(--reference-danger) !important;
+}
+
+.shell:not(:has(#view-master.active)) .progress-meter b,
+.shell:not(:has(#view-master.active)) .platform-bar-track i,
+.shell:not(:has(#view-master.active)) .before-after-bars b {
+  background: var(--reference-primary) !important;
+}
+
+.shell:not(:has(#view-master.active)) .table-wrap {
+  border-color: var(--reference-line) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) table th {
+  background: #f4f5f7 !important;
+  color: var(--reference-muted) !important;
+  border-bottom-color: var(--reference-line) !important;
+}
+
+.shell:not(:has(#view-master.active)) table td {
+  background: #ffffff !important;
+  color: var(--reference-ink) !important;
+  border-bottom-color: #ebecf0 !important;
+}
+
+.shell:not(:has(#view-master.active)) table tbody tr:hover td {
+  background: #f4f5f7 !important;
+}
+
+.shell:not(:has(#view-master.active)) .pill,
+.shell:not(:has(#view-master.active)) .mini-badge,
+.shell:not(:has(#view-master.active)) .context-version {
+  border-radius: 999px !important;
+}
+
+.shell:not(:has(#view-master.active)) .pill {
+  border-color: var(--reference-line) !important;
+  background: #f4f5f7 !important;
+  color: var(--reference-muted) !important;
+}
+
+.shell:not(:has(#view-master.active)) .pill.good,
+.shell:not(:has(#view-master.active)) .mini-badge.good {
+  border-color: #abf5d1 !important;
+  background: #e3fcef !important;
+  color: #006644 !important;
+}
+
+.shell:not(:has(#view-master.active)) .pill.warn,
+.shell:not(:has(#view-master.active)) .mini-badge.warn {
+  border-color: #ffe380 !important;
+  background: #fffae6 !important;
+  color: #974f00 !important;
+}
+
+.shell:not(:has(#view-master.active)) .pill.bad,
+.shell:not(:has(#view-master.active)) .mini-badge.bad {
+  border-color: #ffbdad !important;
+  background: #ffebe6 !important;
+  color: #de350b !important;
+}
+
+@media (max-width: 760px) {
+  .shell:not(:has(#view-master.active)) .main {
+    padding: 0 14px 28px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .topbar {
+    margin: 0 -14px 14px !important;
+    padding: 14px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .global-command-strip {
+    margin-bottom: 14px !important;
+  }
+}
+
+/* Final sidebar override: this must remain last so legacy inner-page rules
+   cannot recreate the split 72px rail plus white context column. */
+.shell:not(:has(#view-master.active)) {
+  grid-template-columns: 240px minmax(0, 1fr) !important;
+}
+
+.shell:not(:has(#view-master.active)) .side {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: var(--reference-sidebar) !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-rail {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-height: auto !important;
+  padding: 18px 14px 14px !important;
+  align-items: stretch !important;
+  background: var(--reference-sidebar) !important;
+}
+
+.shell:not(:has(#view-master.active)) .brand-mark {
+  display: flex !important;
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 0 24px !important;
+  padding: 0 10px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .brand-mark::after {
+  content: "阿良OS-GEO";
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.shell:not(:has(#view-master.active)) .brand-mark .icon {
+  width: 28px !important;
+  height: 28px !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-nav {
+  display: grid !important;
+  width: 100% !important;
+  gap: 4px !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  padding: 0 12px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #c1c7d0 !important;
+  text-align: left !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab .icon {
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px !important;
+  margin: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab span {
+  width: auto !important;
+  color: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  text-align: left !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-tab.active {
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-bottom {
+  display: flex !important;
+  width: 100% !important;
+  margin-top: 18px !important;
+  padding: 14px 4px 0 !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.shell:not(:has(#view-master.active)) .rail-icon-button {
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context {
+  display: block !important;
+  min-width: 0 !important;
+  padding: 0 14px 18px !important;
+  background: var(--reference-sidebar) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-brand {
+  display: none !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-heading {
+  margin: 0 !important;
+  padding: 16px 4px 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-heading strong,
+.shell:not(:has(#view-master.active)) .context-section-head strong {
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-label,
+.shell:not(:has(#view-master.active)) .context-section-head {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-add-button,
+.shell:not(:has(#view-master.active)) .text-icon-button {
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--reference-primary) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-nav {
+  display: grid !important;
+  gap: 4px !important;
+  padding: 12px 0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link {
+  min-height: 42px !important;
+  padding: 8px 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link small {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-link:hover,
+.shell:not(:has(#view-master.active)) .context-link.active {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-search {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-search input {
+  border: 0 !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .context-search input::placeholder {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .project-list {
+  display: grid !important;
+  gap: 5px !important;
+  margin-top: 9px !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item {
+  min-height: 56px !important;
+  padding: 9px !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item strong {
+  color: #ffffff !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item small {
+  color: #c1c7d0 !important;
+}
+
+.shell:not(:has(#view-master.active)) .side-context .project-item:hover,
+.shell:not(:has(#view-master.active)) .side-context .project-item.active {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (max-width: 760px) {
+  .shell:not(:has(#view-master.active)) .side-rail {
+    flex-direction: row !important;
+    min-height: 66px !important;
+    padding: 10px !important;
+    overflow-x: auto !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .brand-mark {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 14px 0 0 !important;
+    padding: 0 4px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .brand-mark::after {
+    display: none !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .rail-nav {
+    display: flex !important;
+    width: max-content !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .rail-tab {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 0 10px !important;
+  }
+
+  .shell:not(:has(#view-master.active)) .rail-bottom {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+  }
+}
+
+/* ── Truncation & Corner Radius Fixes for Legacy Workbench View ────────────────── */
+.db-candidate-item {
+  height: auto !important;
+  min-height: 72px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 12px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+}
+
+.db-candidate-item * {
+  white-space: normal !important;
+}
+
+.health-card {
+  height: auto !important;
+  min-height: 64px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 12px 14px !important;
+  white-space: normal !important;
+}
+
+.panel-head {
+  height: auto !important;
+  min-height: 48px !important;
+  overflow: visible !important;
+}
+
+.panel-body {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Hide horizontal scrollbar handles */
+::-webkit-scrollbar {
+  height: 0px !important;
+  display: none !important;
+}
+
+/* FORCE ALL PANELS AND DETAILS TO BE 100% UNCOLLAPSED AND FULLY EXPANDED */
+details {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+details summary ~ * {
+  display: block !important;
+}
+.panel, .settings-panel, .sub-panel, .health-card, .db-candidate-item {
+  height: auto !important;
+  max-height: none !important;
+  min-height: auto !important;
+  overflow: visible !important;
+}
+.panel-body, .settings-list, .due-run-panel, .action-log {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+

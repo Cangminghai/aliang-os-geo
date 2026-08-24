@@ -1,0 +1,30 @@
+{
+  "asset_version": "2026-04-26",
+  "source": "default_local_routes",
+  "routes": [
+    {
+      "route_id": "vendor_box_outbox",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "vendor_name": "媒介盒子"
+      },
+      "delivery": {
+        "mode": "outbox",
+        "vendor_name": "媒介盒子"
+      }
+    },
+    {
+      "route_id": "vendor_compare_outbox",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "vendor_name": "媒介比价"
+      },
+      "delivery": {
+        "mode": "outbox",
+        "vendor_name": "媒介比价"
+      }
+    }
+  ]
+}

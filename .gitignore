@@ -1,0 +1,70 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Runtime databases and generated output
+output/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Logs and temporary runtime files
+*.log
+*.tmp
+*.bak
+*.pid
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Node / frontend caches
+node_modules/
+dist/
+build/
+.next/
+.vite/
+
+# Browser automation state and screenshots
+.playwright/
+.playwright-cli/
+playwright-report/
+test-results/
+
+# Desktop build output and local scratch space
+**/target/
+scratch/
+图片/
+GEO 图.canvas
+**/.codex-shots/
+**/.codex-shots-*/
+规划.md
+流程.md
+
+# Local archives and private customer exports
+*.zip
+*.7z
+*.rar
+GEO_全部公司资料_*.json
+ops/release_audit.private_terms.local.txt
+ops/feishu_*_apply_result.json
+ops/feishu_live_schema_*.json
+docs/session_archive_*.md
+ops/nocobase_*.md
+ops/ensure_nocobase_geo_actions.*
+
+# NocoBase local runtime state
+nocobase-geo/storage/
+nocobase-geo/start.log
+nocobase-geo/*.log
+
+# Deprecated/private implementations kept only on the local workstation
+legacy/
+nocobase-geo/

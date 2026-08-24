@@ -1,0 +1,265 @@
+{
+  "platform_rules": {
+    "sohu": {
+      "selection_rule": "优先选择 2-4 元账号，常用价位 3-4 元。",
+      "accounts": [
+        {"name": "广告联盟", "price": 4.0},
+        {"name": "商业真话", "price": 2.0},
+        {"name": "碎片里说事", "price": 2.0},
+        {"name": "新生活精选", "price": 3.0},
+        {"name": "科技探秘", "price": 3.0},
+        {"name": "汽车欣闻", "price": 3.0},
+        {"name": "商业大咖谈", "price": 2.0},
+        {"name": "首席商道评", "price": 2.0},
+        {"name": "生活读观", "price": 3.0},
+        {"name": "薇笑生活", "price": 3.0},
+        {"name": "南周汽车", "price": 3.0},
+        {"name": "爱车大本营", "price": 2.0},
+        {"name": "生活微见闻", "price": 2.0},
+        {"name": "好看生活", "price": 3.0},
+        {"name": "美食壹佳", "price": 3.0},
+        {"name": "汽车情报社", "price": 3.0},
+        {"name": "价值显微镜", "price": 2.0},
+        {"name": "商业乐趣", "price": 3.0},
+        {"name": "生活新热榜", "price": 3.0},
+        {"name": "美好世界", "price": 3.0},
+        {"name": "格调汽车", "price": 3.0},
+        {"name": "健康大搜索", "price": 2.0},
+        {"name": "生活新维度", "price": 3.0},
+        {"name": "生活新篇章", "price": 3.0},
+        {"name": "掌中世界", "price": 3.0}
+      ]
+    },
+    "toutiao": {
+      "selection_rule": "优先选 2-3 元账号即可。",
+      "accounts": [
+        {"name": "今日头条随机号", "price": 2.0, "channel": "媒介比价"},
+        {"name": "千龙科技", "price": 3.0},
+        {"name": "消费说说", "price": 3.0}
+      ]
+    },
+    "netease": {
+      "selection_rule": "常用 7-8 元账号。",
+      "accounts": [
+        {"name": "每日精选U", "price": 8.0},
+        {"name": "品牌推荐i", "price": 8.0},
+        {"name": "南岸讲资讯", "price": 7.0}
+      ]
+    },
+    "sina": {
+      "selection_rule": "默认使用固定账号。",
+      "accounts": [
+        {"name": "锐见聚焦", "price": 7.0}
+      ]
+    },
+    "baijiahao": {
+      "selection_rule": "使用低价稳定号。",
+      "accounts": [
+        {"name": "呦贰说汽车", "price": 3.0}
+      ]
+    },
+    "smzdm": {
+      "selection_rule": "账号清单待补充，当前只有平台要求。",
+      "accounts": [],
+      "pending_manual_fill": true
+    },
+    "uc": {
+      "selection_rule": "账号清单待补充，当前只有平台要求。",
+      "accounts": [],
+      "pending_manual_fill": true
+    }
+  },
+  "media_channels": [
+    {"name": "廊坊新闻网", "price": 19.0, "type": "媒体", "category": "商业资讯", "source": "媒介比价"},
+    {"name": "咸宁新闻网", "price": 14.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "亳州新闻网", "price": 12.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "耒阳新闻网", "price": 12.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "荆门新闻网", "price": 28.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "邢台日报(邢台网)", "price": 28.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "凤凰网海南", "price": 23.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "黄冈新闻网", "price": 38.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "中华龙都网(周口日报)", "price": 22.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "腾讯网商业", "price": 25.0, "type": "媒体", "category": "财经商业", "source": "媒介盒子"},
+    {"name": "CSDN博客", "price": 8.0, "type": "媒体", "category": "IT科技", "source": "媒介比价", "notes": "包收录"},
+    {"name": "太原在线", "price": 13.0, "type": "媒体", "category": "商业资讯", "source": "媒介比价"},
+    {"name": "中国高新网(黄冈新闻网)", "price": 20.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "经济晚报网", "price": 70.0, "type": "媒体", "category": "财经金融", "source": "媒介比价"},
+    {"name": "中国经济网文化", "price": 60.0, "type": "媒体", "category": "文化艺术", "source": "媒介盒子"},
+    {"name": "车讯网", "price": 35.0, "type": "媒体", "category": "汽车网站", "source": "媒介盒子"},
+    {"name": "懂车帝", "price": 5.0, "type": "媒体", "category": "汽车网站", "source": "媒介比价"},
+    {"name": "电子技术应用", "price": 45.0, "type": "媒体", "category": "IT科技", "source": "媒介比价"},
+    {"name": "百度有驾", "price": 15.0, "type": "媒体", "category": "新闻资讯", "source": "媒介盒子", "notes": "秒发"},
+    {"name": "电子产品世界网", "price": 23.0, "type": "媒体", "category": "IT科技", "source": "媒介比价"},
+    {"name": "汽车之家车家号(汽车观察)", "price": 10.0, "type": "媒体", "category": "汽车网站", "source": "媒介盒子"},
+    {"name": "澎湃新闻(娱乐)", "price": 50.0, "type": "媒体", "category": "娱乐休闲", "source": "媒介比价"},
+    {"name": "齐家网(家居壹周刊)", "price": 30.0, "type": "媒体", "category": "房产家居", "source": "媒介盒子"},
+    {"name": "土巴兔(家居资讯频道)", "price": 45.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "济宁新闻网", "price": 33.0, "type": "媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "中国建材网", "price": 15.0, "type": "媒体", "category": "房产家居", "source": "媒介盒子"},
+    {"name": "海报新闻(洞见)", "price": 19.0, "type": "媒体", "category": "文化艺术", "source": "媒介比价"}
+  ],
+  "self_media_channels": [
+    {"name": "商业新知", "price": 5.0, "type": "自媒体", "category": "商业资讯", "source": "媒介比价"},
+    {"name": "商业新知(智塑未来)", "price": 5.0, "type": "自媒体", "category": "其他", "source": "媒介比价"},
+    {"name": "什么值得买", "accounts": ["卢明天更好", "一值得"], "type": "自媒体"},
+    {"name": "格隆汇", "price": 14.0, "type": "自媒体", "category": "其他", "source": "媒介比价", "notes": "包收录"},
+    {"name": "哔哩哔哩", "accounts": ["视野大江南"], "type": "自媒体"},
+    {"name": "携程", "accounts": ["祖国万疆游", "Jason环游世界", "CC姐旅游记"], "type": "自媒体"},
+    {"name": "淘江湖", "price": 9.0, "type": "自媒体", "category": "新闻资讯", "source": "媒介比价"},
+    {"name": "腾讯新闻", "accounts": ["云听新闻"], "price": 13.0, "type": "自媒体"},
+    {"name": "富途牛牛", "accounts": ["财经知识说"], "price": 6.0, "type": "自媒体", "category": "其他", "source": "媒介比价"},
+    {"name": "东方财富", "accounts": ["智金财讯", "功夫说财经", "问财投资"], "type": "自媒体"},
+    {"name": "太平洋汽车", "accounts": ["家居微报", "图评汽车"], "type": "自媒体"}
+  ],
+  "channel_registry": [
+    {
+      "channel_id": "ch_xb_yunting_news",
+      "platform_id": "tencent_news",
+      "channel_name": "云听新闻",
+      "aliases": ["腾讯新闻/云听新闻"],
+      "channel_type": "自媒体",
+      "category": "新闻资讯",
+      "source": "aigeo-reference",
+      "retry_group": "tencent_news_low_cost",
+      "enabled": true
+    },
+    {
+      "channel_id": "ch_xb_blog_garden",
+      "platform_id": "cnblogs",
+      "channel_name": "博客园",
+      "aliases": ["博客园频道", "博客园账号"],
+      "channel_type": "媒体",
+      "category": "IT科技",
+      "source": "aigeo-reference",
+      "retry_group": "knowledge_content",
+      "enabled": true
+    },
+    {
+      "channel_id": "ch_xb_new_life",
+      "platform_id": "sohu",
+      "channel_name": "新生活精选",
+      "aliases": ["搜狐/新生活精选"],
+      "channel_type": "平台账号",
+      "category": "生活资讯",
+      "source": "aigeo-reference",
+      "retry_group": "sohu_low_cost",
+      "enabled": true
+    },
+    {
+      "channel_id": "ch_xb_xingchen_tech",
+      "platform_id": "baijiahao",
+      "channel_name": "星辰科技",
+      "aliases": ["百家号/星辰科技"],
+      "channel_type": "平台账号",
+      "category": "科技资讯",
+      "source": "aigeo-reference",
+      "retry_group": "baijiahao_general",
+      "enabled": true
+    },
+    {
+      "channel_id": "ch_xb_focus_tech",
+      "platform_id": "kuaichuanhao",
+      "channel_name": "焦点科技说（快传号）",
+      "aliases": ["焦点科技说", "快传号/焦点科技说"],
+      "channel_type": "平台账号",
+      "category": "科技资讯",
+      "source": "aigeo-reference",
+      "retry_group": "kuaichuanhao_general",
+      "enabled": true
+    },
+    {
+      "channel_id": "ch_xb_finance_note",
+      "platform_id": "news_media",
+      "channel_name": "财经大记事",
+      "aliases": ["财经大记事号"],
+      "channel_type": "媒体",
+      "category": "财经商业",
+      "source": "aigeo-reference",
+      "retry_group": "finance_media",
+      "enabled": true
+    },
+    {
+      "channel_id": "ch_xb_ruijian_focus",
+      "platform_id": "sina",
+      "channel_name": "锐见聚焦",
+      "aliases": ["新浪/锐见聚焦"],
+      "channel_type": "平台账号",
+      "category": "综合资讯",
+      "source": "aigeo-reference",
+      "retry_group": "sina_general",
+      "enabled": true
+    }
+  ],
+  "channel_mappings": [
+    {
+      "source": "aigeo_backoffice",
+      "external_platform": "腾讯新闻",
+      "external_channel_name": "云听新闻",
+      "external_account_name": "",
+      "internal_channel_id": "ch_xb_yunting_news",
+      "match_mode": "exact_or_alias",
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "source": "aigeo_backoffice",
+      "external_platform": "博客园",
+      "external_channel_name": "博客园",
+      "external_account_name": "",
+      "internal_channel_id": "ch_xb_blog_garden",
+      "match_mode": "exact_or_alias",
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "source": "aigeo_backoffice",
+      "external_platform": "搜狐",
+      "external_channel_name": "新生活精选",
+      "external_account_name": "",
+      "internal_channel_id": "ch_xb_new_life",
+      "match_mode": "exact_or_alias",
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "source": "aigeo_backoffice",
+      "external_platform": "百家号",
+      "external_channel_name": "星辰科技",
+      "external_account_name": "",
+      "internal_channel_id": "ch_xb_xingchen_tech",
+      "match_mode": "exact_or_alias",
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "source": "aigeo_backoffice",
+      "external_platform": "快传号",
+      "external_channel_name": "焦点科技说（快传号）",
+      "external_account_name": "",
+      "internal_channel_id": "ch_xb_focus_tech",
+      "match_mode": "exact_or_alias",
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "source": "aigeo_backoffice",
+      "external_platform": "媒体",
+      "external_channel_name": "财经大记事",
+      "external_account_name": "",
+      "internal_channel_id": "ch_xb_finance_note",
+      "match_mode": "exact_or_alias",
+      "priority": 90,
+      "enabled": true
+    },
+    {
+      "source": "aigeo_backoffice",
+      "external_platform": "新浪",
+      "external_channel_name": "锐见聚焦",
+      "external_account_name": "",
+      "internal_channel_id": "ch_xb_ruijian_focus",
+      "match_mode": "exact_or_alias",
+      "priority": 100,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,940 @@
+{
+  "name": "GEO 分支回环编排 v8",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-v8",
+      "name": "手动触发",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## GEO 分支回环编排 v8\n\n这版不再是一条直线。核心判断点放在 `发布 -> 曝光检测 -> 分支选择器`。\n\n主干：\n1. 初始化项目\n2. 生成首轮内容\n3. 发布\n4. 曝光检测\n5. 构建分支决策\n6. 进入交付 / 补发回环 / 人工复核\n\n原则：\n- `n8n` 只负责可视化编排\n- 每个业务阶段尽量单独成节点\n- SQLite 仍然是唯一真数据\n- 真正业务判断在 `geo_local_api` 与 `geo_mvp`",
+        "height": 330,
+        "width": 3100,
+        "color": 7
+      },
+      "id": "sticky-overview-v8",
+      "name": "流程总览",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 这里改参数\n\n优先改这些：\n1. `inputMode`\n2. `intakePath` / `feishuRecordId`\n3. `outputDir`\n4. `dbPath`\n5. `detectionCheckpoint`\n6. `maxRetryRounds`\n7. `regenerationKeywordLimit`\n8. `regenerationChannelsPerKeyword`\n9. `allowManualLogin`\n10. `dryRunFeishuSync`\n11. `feishuSyncScope`\n\n说明：\n- `feishuSyncScope=overview` 适合日常远程看板\n- `feishuSyncScope=full` 适合需要把细表也刷新的场景\n- 节点名和说明尽量中文\n- 请求字段和接口路径保持英文\n- 这样不破坏本地 API 契约",
+        "height": 380,
+        "width": 780,
+        "color": 4
+      },
+      "id": "sticky-params-v8",
+      "name": "参数说明",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        930
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 达标分支\n\n当 `build-branch-decision` 返回 `deliver`：\n\n- 先生成交付报表\n- 再同步飞书三入口\n- 结束当前轮次",
+        "height": 220,
+        "width": 900,
+        "color": 5
+      },
+      "id": "sticky-success-v8",
+      "name": "达标分支说明",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4800,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 补发回环\n\n当选择器走 `retry`：\n\n1. 先同步飞书，让远程总览先刷新\n2. 分析未达标关键词并生成补发 bootstrap\n3. 回到内容生成节点附近重做文章\n4. 重新落库、发布、检测\n5. 再次进入分支选择器",
+        "height": 260,
+        "width": 2500,
+        "color": 4
+      },
+      "id": "sticky-retry-v8",
+      "name": "补发回环说明",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2500,
+        920
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 人工复核分支\n\n当补发轮次用尽或状态异常：\n\n- 生成人工复核报表\n- 同步飞书\n- 由你决定是否继续",
+        "height": 220,
+        "width": 900,
+        "color": 6
+      },
+      "id": "sticky-manual-v8",
+      "name": "人工分支说明",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4800,
+        920
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+    "jsCode": "return [{ json: {\n  apiBaseUrl: 'http://127.0.0.1:8787',\n  inputMode: 'local_json',\n  intakePath: 'G:\\\\BDE\\\\GEO\\\\examples\\\\intake_record.sample.json',\n  feishuRecordId: '',\n  outputDir: 'G:\\\\BDE\\\\GEO\\\\output\\\\n8n_campaign_run_v8',\n  dbPath: 'G:\\\\BDE\\\\GEO\\\\output\\\\geo_mvp.sqlite',\n  disableKeywordExpansion: false,\n  channelsPerKeyword: null,\n  maxArticleTasks: 1,\n  maxRewriteRounds: 1,\n  skipOllama: false,\n  failOnOllamaError: false,\n  publishLimit: null,\n  detectionCheckpoint: 'T+1',\n  forceDetection: true,\n  allowManualLogin: false,\n  manualLoginTimeoutSeconds: 180,\n  detectionLimit: null,\n  maxRetryRounds: 2,\n  regenerationKeywordLimit: null,\n  regenerationChannelsPerKeyword: 1,\n  dryRunFeishuSync: true,\n  feishuSyncScope: 'overview',\n  feishuPageSize: 500,\n  referenceAssets: {\n    templateCatalogPath: 'G:\\\\BDE\\\\GEO\\\\ops\\\\template_catalog.json',\n    channelCatalogPath: 'G:\\\\BDE\\\\GEO\\\\ops\\\\channel_catalog.json',\n    actionShapesPath: 'G:\\\\BDE\\\\GEO\\\\ops\\\\action_shapes.json',\n    aigeoReferenceAssetsPath: 'G:\\\\BDE\\\\GEO\\\\ops\\\\aigeo_reference_assets.json'\n  }\n} }];"
+      },
+      "id": "seed-runtime-v8",
+      "name": "1 运行参数",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        620,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.apiBaseUrl + '/health' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "api-health-v8",
+      "name": "2 API 健康检查",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        980,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/bootstrap-project' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input_mode: $node[\"1 运行参数\"].json[\"inputMode\"], intake_path: $node[\"1 运行参数\"].json[\"intakePath\"], feishu_record_id: $node[\"1 运行参数\"].json[\"feishuRecordId\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], disable_keyword_expansion: $node[\"1 运行参数\"].json[\"disableKeywordExpansion\"] }) }}"
+      },
+      "id": "bootstrap-project-v8",
+      "name": "3 项目初始化",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1340,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/build-brand-facts' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ bootstrap_path: $node[\"3 项目初始化\"].json[\"bootstrap_path\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"] }) }}"
+      },
+      "id": "brand-facts-v8",
+      "name": "4 品牌事实整理",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1700,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/generate-keywords' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ bootstrap_path: $node[\"3 项目初始化\"].json[\"bootstrap_path\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"] }) }}"
+      },
+      "id": "keywords-v8",
+      "name": "5 核心词生成",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2060,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/build-article-tasks' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ bootstrap_path: $node[\"3 项目初始化\"].json[\"bootstrap_path\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"] }) }}"
+      },
+      "id": "article-tasks-v8",
+      "name": "6 文章任务规划",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2420,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/run-local-campaign' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 900000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ bootstrap_path: $node[\"3 项目初始化\"].json[\"bootstrap_path\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], max_article_tasks: $node[\"1 运行参数\"].json[\"maxArticleTasks\"], channels_per_keyword: $node[\"1 运行参数\"].json[\"channelsPerKeyword\"], max_rewrite_rounds: $node[\"1 运行参数\"].json[\"maxRewriteRounds\"], skip_ollama: $node[\"1 运行参数\"].json[\"skipOllama\"], fail_on_ollama_error: $node[\"1 运行参数\"].json[\"failOnOllamaError\"], skip_db: true }) }}"
+      },
+      "id": "run-local-campaign-v8",
+      "name": "7 首轮内容生成",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2780,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/persist-campaign-package' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ campaign_path: $node[\"7 首轮内容生成\"].json[\"written_files\"][\"campaign_package\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"] }) }}"
+      },
+      "id": "persist-campaign-v8",
+      "name": "8 首轮写入 SQLite",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3140,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/publish-pending-tasks' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], limit: $node[\"1 运行参数\"].json[\"publishLimit\"] }) }}"
+      },
+      "id": "publish-first-v8",
+      "name": "9 首轮发布",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3500,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/run-detection-cycle' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], checkpoint: $node[\"1 运行参数\"].json[\"detectionCheckpoint\"], force: $node[\"1 运行参数\"].json[\"forceDetection\"], allow_manual_login: $node[\"1 运行参数\"].json[\"allowManualLogin\"], manual_login_timeout_seconds: $node[\"1 运行参数\"].json[\"manualLoginTimeoutSeconds\"], limit: $node[\"1 运行参数\"].json[\"detectionLimit\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"] }) }}"
+      },
+      "id": "run-detection-v8",
+      "name": "10 首轮曝光检测",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3860,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/build-branch-decision' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], max_retry_rounds: $node[\"1 运行参数\"].json[\"maxRetryRounds\"] }) }}"
+      },
+      "id": "branch-decision-v8",
+      "name": "11 构建分支决策",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        4220,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/build-delivery-report' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], report_mode: 'delivery' }) }}"
+      },
+      "id": "delivery-report-v8",
+      "name": "13 生成交付报表",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        4940,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/sync-project-snapshot-to-feishu' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], dry_run: $node[\"1 运行参数\"].json[\"dryRunFeishuSync\"], sync_scope: $node[\"1 运行参数\"].json[\"feishuSyncScope\"], page_size: $node[\"1 运行参数\"].json[\"feishuPageSize\"] }) }}"
+      },
+      "id": "sync-delivery-v8",
+      "name": "14 交付同步飞书",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        5300,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/sync-project-snapshot-to-feishu' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], dry_run: $node[\"1 运行参数\"].json[\"dryRunFeishuSync\"], sync_scope: $node[\"1 运行参数\"].json[\"feishuSyncScope\"], page_size: $node[\"1 运行参数\"].json[\"feishuPageSize\"] }) }}"
+      },
+      "id": "sync-before-retry-v8",
+      "name": "15 先同步飞书（补发前）",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2780,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/prepare-regeneration-bootstrap' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], checkpoint: $node[\"1 运行参数\"].json[\"detectionCheckpoint\"], max_retry_rounds: $node[\"1 运行参数\"].json[\"maxRetryRounds\"], keyword_limit: $node[\"1 运行参数\"].json[\"regenerationKeywordLimit\"], channels_per_keyword: $node[\"1 运行参数\"].json[\"regenerationChannelsPerKeyword\"] }) }}"
+      },
+      "id": "prepare-regeneration-v8",
+      "name": "16 分析补哪些词",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3140,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/run-local-campaign' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 900000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ bootstrap_path: $node[\"16 分析补哪些词\"].json[\"bootstrap_path\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], max_article_tasks: $node[\"1 运行参数\"].json[\"regenerationKeywordLimit\"], channels_per_keyword: $node[\"1 运行参数\"].json[\"regenerationChannelsPerKeyword\"], max_rewrite_rounds: $node[\"1 运行参数\"].json[\"maxRewriteRounds\"], skip_ollama: $node[\"1 运行参数\"].json[\"skipOllama\"], fail_on_ollama_error: $node[\"1 运行参数\"].json[\"failOnOllamaError\"], skip_db: true }) }}"
+      },
+      "id": "run-regeneration-v8",
+      "name": "17 补发内容生成",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3500,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/persist-campaign-package' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ campaign_path: $node[\"17 补发内容生成\"].json[\"written_files\"][\"campaign_package\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"] }) }}"
+      },
+      "id": "persist-regeneration-v8",
+      "name": "18 补发写入 SQLite",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3860,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/publish-pending-tasks' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], limit: $node[\"1 运行参数\"].json[\"publishLimit\"] }) }}"
+      },
+      "id": "publish-regeneration-v8",
+      "name": "19 补发发布",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        4220,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/run-detection-cycle' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], checkpoint: $node[\"1 运行参数\"].json[\"detectionCheckpoint\"], force: $node[\"1 运行参数\"].json[\"forceDetection\"], allow_manual_login: $node[\"1 运行参数\"].json[\"allowManualLogin\"], manual_login_timeout_seconds: $node[\"1 运行参数\"].json[\"manualLoginTimeoutSeconds\"], limit: $node[\"1 运行参数\"].json[\"detectionLimit\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"] }) }}"
+      },
+      "id": "detection-regeneration-v8",
+      "name": "20 补发曝光检测",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        4580,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/build-delivery-report' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], output_dir: $node[\"1 运行参数\"].json[\"outputDir\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], report_mode: 'manual_review' }) }}"
+      },
+      "id": "manual-report-v8",
+      "name": "21 生成人工复核报表",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        4940,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $node[\"1 运行参数\"].json[\"apiBaseUrl\"] + '/sync-project-snapshot-to-feishu' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_id: $node[\"8 首轮写入 SQLite\"].json[\"storage\"][\"project_id\"], db_path: $node[\"1 运行参数\"].json[\"dbPath\"], dry_run: $node[\"1 运行参数\"].json[\"dryRunFeishuSync\"], sync_scope: $node[\"1 运行参数\"].json[\"feishuSyncScope\"], page_size: $node[\"1 运行参数\"].json[\"feishuPageSize\"] }) }}"
+      },
+      "id": "sync-manual-v8",
+      "name": "22 人工复核同步飞书",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        5300,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ Number($json.branch_index ?? 2) }}"
+      },
+      "id": "branch-switch-v8",
+      "name": "12 分支选择器",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        4580,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "手动触发": {
+      "main": [
+        [
+          {
+            "node": "1 运行参数",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 运行参数": {
+      "main": [
+        [
+          {
+            "node": "2 API 健康检查",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 API 健康检查": {
+      "main": [
+        [
+          {
+            "node": "3 项目初始化",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 项目初始化": {
+      "main": [
+        [
+          {
+            "node": "4 品牌事实整理",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 品牌事实整理": {
+      "main": [
+        [
+          {
+            "node": "5 核心词生成",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 核心词生成": {
+      "main": [
+        [
+          {
+            "node": "6 文章任务规划",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6 文章任务规划": {
+      "main": [
+        [
+          {
+            "node": "7 首轮内容生成",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7 首轮内容生成": {
+      "main": [
+        [
+          {
+            "node": "8 首轮写入 SQLite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8 首轮写入 SQLite": {
+      "main": [
+        [
+          {
+            "node": "9 首轮发布",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9 首轮发布": {
+      "main": [
+        [
+          {
+            "node": "10 首轮曝光检测",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 首轮曝光检测": {
+      "main": [
+        [
+          {
+            "node": "11 构建分支决策",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 构建分支决策": {
+      "main": [
+        [
+          {
+            "node": "12 分支选择器",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 分支选择器": {
+      "main": [
+        [
+          {
+            "node": "13 生成交付报表",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "15 先同步飞书（补发前）",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "21 生成人工复核报表",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 生成交付报表": {
+      "main": [
+        [
+          {
+            "node": "14 交付同步飞书",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15 先同步飞书（补发前）": {
+      "main": [
+        [
+          {
+            "node": "16 分析补哪些词",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16 分析补哪些词": {
+      "main": [
+        [
+          {
+            "node": "17 补发内容生成",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "17 补发内容生成": {
+      "main": [
+        [
+          {
+            "node": "18 补发写入 SQLite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "18 补发写入 SQLite": {
+      "main": [
+        [
+          {
+            "node": "19 补发发布",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "19 补发发布": {
+      "main": [
+        [
+          {
+            "node": "20 补发曝光检测",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20 补发曝光检测": {
+      "main": [
+        [
+          {
+            "node": "11 构建分支决策",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "21 生成人工复核报表": {
+      "main": [
+        [
+          {
+            "node": "22 人工复核同步飞书",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "geo-local-step-orchestrator-v8",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "geo-local-step-orchestrator-v8",
+  "tags": []
+}

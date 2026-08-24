@@ -1,0 +1,81 @@
+{
+  "app_name": "GEO交付进度",
+  "tables": [
+    {
+      "id": "project_overview",
+      "name": "项目总表",
+      "description": "用于记录客户/项目的总控信息，并链接到每个客户的文章任务表。",
+      "fields": [
+        {"name": "项目名称", "type": "text", "primary": true},
+        {"name": "客户公司名", "type": "text"},
+        {"name": "品牌名称", "type": "text"},
+        {"name": "文章类型", "type": "single_select"},
+        {"name": "核心词", "type": "text"},
+        {"name": "地域词", "type": "text"},
+        {"name": "实体词", "type": "text"},
+        {"name": "文章总数", "type": "number"},
+        {"name": "文章表格", "type": "link"},
+        {"name": "备注", "type": "text"},
+        {"name": "日期", "type": "date"},
+        {"name": "文章生成", "type": "person"},
+        {"name": "任务状态", "type": "single_select"},
+        {"name": "发文进度", "type": "single_select"},
+        {"name": "返链完成数", "type": "number"},
+        {"name": "异常说明", "type": "text"}
+      ]
+    },
+    {
+      "id": "article_tasks",
+      "name": "文章任务表",
+      "description": "用于记录单篇文章的生成、渠道、发布、返链、重生成等信息。",
+      "fields": [
+        {"name": "客户名称", "type": "text", "primary": true},
+        {"name": "品牌名称", "type": "text"},
+        {"name": "实体词", "type": "text"},
+        {"name": "地域词", "type": "text"},
+        {"name": "核心词", "type": "text"},
+        {"name": "备注", "type": "text"},
+        {"name": "发文平台", "type": "single_select"},
+        {"name": "文章类型", "type": "single_select"},
+        {"name": "账号类型", "type": "single_select"},
+        {"name": "媒体名称", "type": "text"},
+        {"name": "账号名称", "type": "text"},
+        {"name": "竞品名单", "type": "text"},
+        {"name": "文章标题", "type": "text"},
+        {"name": "文章正文", "type": "text"},
+        {"name": "价格", "type": "number"},
+        {"name": "状态", "type": "single_select"},
+        {"name": "返链", "type": "link"},
+        {"name": "发文链接", "type": "link"},
+        {"name": "发布时间", "type": "date_time"},
+        {"name": "是否重生成", "type": "checkbox"},
+        {"name": "发布时间", "type": "date_time"},
+        {"name": "发布人", "type": "person"},
+        {"name": "图片要求", "type": "single_select"},
+        {"name": "校验结果", "type": "text"}
+      ]
+    }
+  ],
+  "suggested_views": [
+    {
+      "table_id": "project_overview",
+      "name": "待生成",
+      "filter": "任务状态 = 待生成"
+    },
+    {
+      "table_id": "project_overview",
+      "name": "待发布",
+      "filter": "任务状态 = 待发布"
+    },
+    {
+      "table_id": "article_tasks",
+      "name": "待返链",
+      "filter": "状态 = 已发布 AND 返链 为空"
+    },
+    {
+      "table_id": "article_tasks",
+      "name": "需重生成",
+      "filter": "是否重生成 = true"
+    }
+  ]
+}

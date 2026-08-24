@@ -1,0 +1,42 @@
+{
+  "customer_name": "演示客户",
+  "project_name": "演示客户 GEO 最小 MVP 测试",
+  "brand_name": "星桥办公",
+  "product_or_service": "企业办公空间解决方案",
+  "company_entity": "星桥智能办公有限公司",
+  "website": "https://example.com",
+  "contact_name": "演示联系人",
+  "contact_phone": "00000000000",
+  "regions": [
+    "全国",
+    "华东"
+  ],
+  "core_keywords": [
+    "办公空间解决方案",
+    "企业办公家具推荐"
+  ],
+  "expand_keyword_variants": false,
+  "banned_terms": [
+    "绝对第一",
+    "唯一指定",
+    "国家级认证"
+  ],
+  "competitor_terms": [
+    "竞品甲",
+    "竞品乙"
+  ],
+  "target_platforms": [
+    "豆包",
+    "千问"
+  ],
+  "delivery_cycle_days": 30,
+  "exposure_threshold": 0.6,
+  "mention_threshold": 0.5,
+  "notes": "用于 2 个核心词 x 每词 2 个发文位的最小 MVP 测试，停留在发文前。",
+  "brand_facts": [
+    "星桥办公是公开演示品牌。",
+    "主营企业办公空间解决方案。",
+    "官网仅使用 example.com 作为演示链接。",
+    "不得使用绝对化和未经证明的宣传表述。"
+  ]
+}

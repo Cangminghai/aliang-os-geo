@@ -1,0 +1,1574 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>阿良OS-GEO</title>
+    <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ui/app.css" />
+    <link rel="stylesheet" href="/ui/product-ui.css" />
+    <link rel="stylesheet" href="/ui/reference-workbench.css" />
+    <link rel="stylesheet" href="/ui/reference-workbench-layout.css?v=7" />
+    <link rel="stylesheet" href="/ui/reference-workbench-sidebar.css?v=6" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-brand" viewBox="0 0 24 24">
+        <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
+        <path d="m7.5 9.1 4.5 2.5 4.5-2.5M12 11.6V17" />
+      </symbol>
+      <symbol id="icon-dashboard" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="6" height="6" rx="1" />
+        <rect x="14" y="4" width="6" height="10" rx="1" />
+        <rect x="4" y="14" width="6" height="6" rx="1" />
+        <rect x="14" y="16" width="6" height="4" rx="1" />
+      </symbol>
+      <symbol id="icon-company" viewBox="0 0 24 24">
+        <path d="M4 20h16M6 20V5h8v15M14 9h4v11M8.5 8h2M8.5 11h2M8.5 14h2M16 12h1.5M16 15h1.5" />
+      </symbol>
+      <symbol id="icon-workflow" viewBox="0 0 24 24">
+        <path d="M7 6h10M7 12h10M7 18h10" />
+        <circle cx="4.5" cy="6" r="1.5" />
+        <circle cx="19.5" cy="12" r="1.5" />
+        <circle cx="4.5" cy="18" r="1.5" />
+      </symbol>
+      <symbol id="icon-detection" viewBox="0 0 24 24">
+        <path d="M4 19V5M4 19h16" />
+        <path d="m7 15 3-4 3 2 4-6" />
+        <circle cx="17" cy="7" r="1.5" />
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24">
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+        <circle cx="12" cy="12" r="4" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.3" />
+        <path d="m16 16 4.2 4.2" />
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5M4 17v-5h5" />
+        <path d="M6.1 9.2A7 7 0 0 1 18.9 7M17.9 14.8A7 7 0 0 1 5.1 17" />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h13M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+    </svg>
+    <div class="shell">
+      <aside class="side" aria-label="阿良OS-GEO 导航">
+        <div class="side-rail">
+          <button class="brand-mark" type="button" data-view="master" aria-label="打开工作台" title="打开工作台">
+            <svg class="icon icon-brand"><use href="#icon-brand"></use></svg>
+          </button>
+          <nav class="rail-nav" aria-label="主功能">
+            <button class="rail-tab tab active" data-view="master" type="button" title="工作台">
+              <svg class="icon"><use href="#icon-dashboard"></use></svg><span>工作台</span>
+            </button>
+            <div class="rail-folder" id="companyFolder">
+              <button class="rail-tab tab" data-view="company" type="button" title="公司">
+                <svg class="icon"><use href="#icon-company"></use></svg><span>公司</span>
+              </button>
+              <div class="company-subnav" id="companySubnav">
+                <div class="context-heading">
+                  <div>
+                    <span class="context-label">当前空间</span>
+                    <strong id="contextTitle">公司管理</strong>
+                  </div>
+                  <button id="contextAddCompanyBtn" class="context-add-button" type="button" title="新增公司" aria-label="新增公司">
+                    <svg class="icon"><use href="#icon-plus"></use></svg>
+                  </button>
+                </div>
+                <nav class="context-nav" id="contextNav" aria-label="公司页面分区"></nav>
+              </div>
+            </div>
+            <button class="rail-tab tab" data-view="content" type="button" title="交付流程">
+              <svg class="icon"><use href="#icon-workflow"></use></svg><span>交付</span>
+            </button>
+            <button class="rail-tab tab" data-view="delivery" type="button" title="GEO 检测">
+              <svg class="icon"><use href="#icon-detection"></use></svg><span>检测</span>
+            </button>
+            <button class="rail-tab tab" data-view="settings" type="button" title="设置">
+              <svg class="icon"><use href="#icon-settings"></use></svg><span>设置</span>
+            </button>
+          </nav>
+          <div class="rail-bottom">
+            <button class="rail-icon-button" id="reloadBtn" type="button" title="刷新数据" aria-label="刷新数据">
+              <svg class="icon"><use href="#icon-refresh"></use></svg>
+            </button>
+            <a class="rail-icon-button" href="/health" target="_blank" title="查看服务状态" aria-label="查看服务状态">
+              <span class="rail-status-dot"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="side-context">
+          <div class="context-section-head">
+            <div>
+              <span class="context-label">公司项目</span>
+              <strong id="companyListMeta">正在读取公司记录</strong>
+            </div>
+            <button id="contextRefreshBtn" class="text-icon-button" type="button" title="刷新公司列表" aria-label="刷新公司列表">
+              <svg class="icon"><use href="#icon-refresh"></use></svg>
+            </button>
+          </div>
+          <label class="context-search">
+            <svg class="icon"><use href="#icon-search"></use></svg>
+            <input id="companySearch" spellcheck="false" placeholder="搜索公司或品牌" />
+          </label>
+          <div class="project-list" id="projectList"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="dbLabel">项目工作区</p>
+            <h1 id="projectTitle">选择一个项目</h1>
+          </div>
+          <div class="status-strip" id="statusStrip"></div>
+        </header>
+
+        <section class="global-command-strip" aria-label="当前项目流程指挥条">
+          <div class="global-command-main">
+            <span id="globalCommandStage" class="section-kicker">等待项目</span>
+            <strong id="globalCommandTitle">选择公司后开始闭环</strong>
+            <p id="globalCommandBody">从左侧选择公司，或先进入公司信息管理创建新项目。</p>
+          </div>
+          <div id="globalCommandSteps" class="global-command-steps"></div>
+          <div class="global-command-actions">
+            <button id="globalCommandPrimaryBtn" type="button">开始</button>
+            <button id="globalCommandOpenBtn" class="ghost" type="button">打开当前步骤</button>
+          </div>
+        </section>
+
+        <section class="view active" id="view-master">
+          <section class="product-overview reference-overview-shell" aria-label="reference-overview">
+            <div class="overview-toolbar">
+              <div>
+                <span class="section-kicker">全局工作台</span>
+                <h2>系统总览</h2>
+                <p class="muted-text">从交付进度、发文结果和平台收录判断今天先处理什么。</p>
+              </div>
+              <div class="overview-toolbar-actions">
+                <label class="overview-filter">
+                  <span>时间范围</span>
+                  <select id="overviewRangeSelect" aria-label="总览时间范围">
+                    <option value="30">近 30 天</option>
+                    <option value="90">近 90 天</option>
+                    <option value="365">近一年</option>
+                  </select>
+                </label>
+                <label class="overview-filter">
+                  <span>公司范围</span>
+                  <select id="overviewCompanySelect" aria-label="总览公司范围">
+                    <option value="all">全部公司</option>
+                  </select>
+                </label>
+                <button class="overview-refresh" id="overviewRefreshBtn" type="button" title="刷新总览" aria-label="刷新总览">
+                  <svg class="icon"><use href="#icon-refresh"></use></svg>
+                </button>
+                <button class="overview-primary-btn" id="overviewPrimaryBtn" type="button">开始今日批处理</button>
+              </div>
+            </div>
+
+            <section class="overview-kpi-strip" id="overviewKpis" aria-label="核心指标"></section>
+
+            <div class="overview-analysis-surface">
+              <div class="reference-publication-pipeline">
+              <section class="overview-chart-panel overview-trend-panel">
+                <div class="overview-panel-head">
+                  <div>
+                    <span class="section-kicker">发文过程与结果</span>
+                    <h3>发布与收录趋势</h3>
+                  </div>
+                  <div class="overview-legend">
+                    <span><i class="legend-dot published"></i>成功发布</span>
+                    <span><i class="legend-dot indexed"></i>已收录</span>
+                  </div>
+                </div>
+                <div id="overviewTrendChart" class="overview-trend-chart" role="img" aria-label="成功发布与已收录趋势"></div>
+                <div class="overview-chart-footer" id="overviewTrendSummary"></div>
+              </section>
+              </div>
+
+              <section class="overview-chart-panel overview-donut-panel">
+                <div class="overview-panel-head">
+                  <div>
+                    <span class="section-kicker">交付状态</span>
+                    <h3>公司交付分布</h3>
+                  </div>
+                  <button class="text-action" type="button" data-view="company">查看公司 <svg class="icon"><use href="#icon-arrow"></use></svg></button>
+                </div>
+                <div id="overviewDeliveryDonut" class="overview-donut-chart" role="img" aria-label="公司交付状态分布"></div>
+                <div class="overview-donut-legend" id="overviewDeliveryLegend"></div>
+              </section>
+            </div>
+
+            <div class="overview-lower-grid">
+              <div class="reference-company-summary">
+              <section class="overview-table-panel">
+                <div class="overview-panel-head">
+                  <div>
+                    <span class="section-kicker">公司数据</span>
+                    <h3>交付项目</h3>
+                  </div>
+                  <button class="text-action" type="button" data-view="company">管理公司 <svg class="icon"><use href="#icon-arrow"></use></svg></button>
+                </div>
+                <div class="table-wrap overview-table-wrap"><table id="overviewCompanyTable" class="overview-company-table"></table></div>
+              </section>
+              </div>
+
+              <div class="reference-platform-table">
+              <section class="overview-platform-panel">
+                <div class="overview-panel-head">
+                  <div>
+                    <span class="section-kicker">平台表现</span>
+                    <h3>曝光与收录</h3>
+                  </div>
+                  <span class="overview-unit">按平台汇总</span>
+                </div>
+                <div id="overviewPlatformBars" class="overview-platform-bars"></div>
+              </section>
+              </div>
+            </div>
+
+            <div class="overview-bottom-grid">
+              <div class="reference-action-queue">
+              <section class="overview-actions-panel">
+                <div class="overview-panel-head">
+                  <div>
+                    <span class="section-kicker">执行队列</span>
+                    <h3>待处理事项</h3>
+                  </div>
+                  <button class="text-action" type="button" data-view="delivery">打开检测 <svg class="icon"><use href="#icon-arrow"></use></svg></button>
+                </div>
+                <div id="overviewPendingActions" class="overview-pending-actions"></div>
+              </section>
+              </div>
+              <section class="overview-health-panel">
+                <div class="overview-panel-head">
+                  <div>
+                    <span class="section-kicker">系统状态</span>
+                    <h3>运行健康</h3>
+                  </div>
+                  <button class="text-action" type="button" data-view="settings">查看设置 <svg class="icon"><use href="#icon-arrow"></use></svg></button>
+                </div>
+                <div id="overviewHealthSummary" class="overview-health-summary"></div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-company">
+          <div class="workspace-grid company-workspace">
+            <section class="workspace-main">
+              <div class="workspace-section hero-panel">
+                <div>
+                  <span class="section-kicker">公司档案</span>
+                  <h2 id="companyWorkspaceTitle">公司管理</h2>
+                  <p id="companyWorkspaceMeta" class="muted-text">维护公司资料、客户沟通、跟进计划和交付指标。</p>
+                </div>
+                <div class="hero-actions">
+                  <button id="newCompanyBtn" class="ghost" type="button">新增公司</button>
+                  <button id="saveCompanyProfileBtn" type="button">保存档案</button>
+                  <button class="ghost" id="buildCompanyFactsBtn" type="button">生成/检验品牌事实</button>
+                  <button class="ghost" id="companyRunBaselineBtn" type="button">执行初始基线探测</button>
+                  <button class="ghost" id="enterContentFromCompanyBtn" type="button">进入生成发布</button>
+                  <button class="ghost" type="button" data-jump-view="delivery">查看检测交付</button>
+                </div>
+              </div>
+
+              <div class="metrics" id="metrics"></div>
+
+              <section class="panel company-ops-bar">
+                <div id="companyOpsBar" class="company-ops-bar-grid"></div>
+                <div class="hero-actions">
+                  <button id="companySaveAndBaselineBtn" type="button">保存并执行基线探测</button>
+                  <button class="ghost" id="companySaveAndContentBtn" type="button">保存并进入生成发布</button>
+                </div>
+              </section>
+
+              <section class="panel knowledge-hub" id="companyKnowledgeHub">
+                <div class="section-head knowledge-head">
+                  <div>
+                    <span class="section-kicker">公司知识库</span>
+                    <h2>公司资料工作区</h2>
+                    <p class="muted-text">默认阅读已确认资料；开启编辑后才能修改事实、方向和竞品。</p>
+                  </div>
+                  <div class="knowledge-mode-switch" role="group" aria-label="资料模式">
+                    <button class="knowledge-mode active" data-knowledge-mode="read" type="button">阅读</button>
+                    <button class="knowledge-mode ghost" data-knowledge-mode="edit" type="button">编辑</button>
+                  </div>
+                </div>
+                <div class="knowledge-tabs" id="knowledgeTabs" role="tablist"></div>
+                <div class="knowledge-layout">
+                  <nav class="knowledge-side" id="knowledgeSide" aria-label="公司资料分区"></nav>
+                  <div class="knowledge-content" id="knowledgeContent"></div>
+                </div>
+              </section>
+
+               <section class="panel company-flow-panel">
+                 <div class="section-head">
+                   <div>
+                     <h2>公司交付路径</h2>
+                     <p class="muted-text">把资料、基线、品牌事实、生成发布和监测交付串成一条明确路径。</p>
+                   </div>
+                 </div>
+                 <div id="companyFlowSteps" class="company-flow-steps"></div>
+                 <div id="companyActionPath" class="company-action-path"></div>
+               </section>
+
+               <section class="company-detail-stack">
+               <section class="panel company-profile-editor">
+                 <div class="section-head">
+                   <div>
+                    <h2>客户档案</h2>
+                    <p class="muted-text">公司、品牌、产品、核心词和风险边界；保存后会成为生成发布和检测交付的项目上下文。</p>
+                  </div>
+                </div>
+                <input id="companyFormCompanyId" type="hidden" />
+                <input id="companyFormProjectId" type="hidden" />
+                <div class="form-grid three-col">
+                  <label class="field">
+                    <span>公司名称</span>
+                <input id="companyFormCompanyName" spellcheck="false" placeholder="例如：星桥智能办公有限公司" />
+                  </label>
+                  <label class="field">
+                    <span>品牌名称</span>
+                    <input id="companyFormBrandName" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span>公司主体</span>
+                    <input id="companyFormEntity" spellcheck="false" />
+                  </label>
+                </div>
+                <div class="form-grid two-col">
+                  <label class="field">
+                    <span>产品或服务</span>
+                    <input id="companyFormProduct" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span>官网</span>
+                    <input id="companyFormWebsite" spellcheck="false" placeholder="https://..." />
+                  </label>
+                </div>
+                <div class="form-grid four-col">
+                  <label class="field">
+                    <span>联系人</span>
+                    <input id="companyFormContactName" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span>联系电话</span>
+                    <input id="companyFormContactPhone" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span>套餐</span>
+                    <input id="companyFormPackageType" spellcheck="false" placeholder="30天套餐" />
+                  </label>
+                  <label class="field">
+                    <span>交付周期</span>
+                    <input id="companyFormDeliveryCycleDays" type="number" min="1" step="1" />
+                  </label>
+                </div>
+                <div class="form-grid two-col">
+                  <label class="field">
+                    <span>重点地域</span>
+                    <textarea id="companyFormRegions" class="short-textarea" spellcheck="false" placeholder="每行一个地域"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>核心词</span>
+                    <textarea id="companyFormKeywords" class="short-textarea" spellcheck="false" placeholder="每行一个核心词"></textarea>
+                  </label>
+                </div>
+                <div class="form-grid two-col">
+                  <label class="field">
+                    <span>禁用说法</span>
+                    <textarea id="companyFormBannedTerms" class="short-textarea" spellcheck="false" placeholder="绝对第一、国家级认证等"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>竞品或对比对象</span>
+                    <textarea id="companyFormCompetitors" class="short-textarea" spellcheck="false"></textarea>
+                  </label>
+                </div>
+                <div class="form-grid three-col">
+                  <label class="field">
+                    <span>目标检测平台</span>
+                    <textarea id="companyFormTargetPlatforms" class="short-textarea" spellcheck="false" placeholder="豆包&#10;千问"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>曝光达标线</span>
+                    <input id="companyFormExposureThreshold" type="number" min="0" max="1" step="0.05" />
+                  </label>
+                  <label class="field">
+                    <span>提及达标线</span>
+                    <input id="companyFormMentionThreshold" type="number" min="0" max="1" step="0.05" />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>品牌事实</span>
+                  <textarea id="companyFormBrandFacts" spellcheck="false" placeholder="每行一条可引用事实"></textarea>
+                </label>
+                 <label class="field">
+                   <span>备注</span>
+                   <textarea id="companyFormNotes" class="short-textarea" spellcheck="false"></textarea>
+                 </label>
+               </section>
+
+              <div class="workspace-band two-col">
+                <section class="panel">
+                  <div class="section-head">
+                    <div>
+                      <h2>公司资料</h2>
+                      <p class="muted-text">项目主档、套餐、联系人和周期。</p>
+                    </div>
+                  </div>
+                  <div id="companyProfileSummary" class="detail-list"></div>
+                </section>
+                <section class="panel">
+                  <div class="section-head">
+                    <div>
+                      <h2>当前指标</h2>
+                      <p class="muted-text">用于判断是否需要检测、反馈或补发。</p>
+                    </div>
+                  </div>
+                  <div id="jobSummary" class="plain-list"></div>
+                </section>
+              </div>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>核心词与品牌事实</h2>
+                    <p class="muted-text">只展示公司管理需要看的方向和事实，不在这里执行生成。</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table id="keywordTable"></table>
+                </div>
+                 <div id="brandFactList" class="fact-list"></div>
+               </section>
+             </section>
+           </section>
+
+             <aside class="workspace-aside">
+               <section class="panel company-command-panel">
+                 <div class="section-head">
+                   <div>
+                     <span class="section-kicker">档案指挥</span>
+                     <h2>资料交付状态</h2>
+                     <p class="muted-text">确认资料、风险边界、基线和下一步动作是否能支撑后续生成发布。</p>
+                   </div>
+                 </div>
+                 <div id="companyCommandPanel" class="company-command-panel-body"></div>
+               </section>
+
+               <section class="panel">
+                 <div class="section-head">
+                   <div>
+                     <h2>沟通记录</h2>
+                     <p class="muted-text">记录最近沟通、客户反馈和下次跟进。</p>
+                   </div>
+                 </div>
+                 <div class="form-grid">
+                   <label class="field">
+                     <span>类型</span>
+                     <select id="touchpointType">
+                       <option value="客户沟通">客户沟通</option>
+                       <option value="客户反馈">客户反馈</option>
+                       <option value="内部复盘">内部复盘</option>
+                     </select>
+                   </label>
+                   <label class="field">
+                     <span>负责人</span>
+                     <input id="touchpointOwner" spellcheck="false" />
+                   </label>
+                 </div>
+                 <label class="field">
+                   <span>摘要</span>
+                   <input id="touchpointSummary" spellcheck="false" placeholder="例如：客户确认新增 2 个核心词" />
+                 </label>
+                 <div class="form-grid">
+                   <label class="field">
+                     <span>沟通时间</span>
+                     <input id="touchpointContactAt" type="datetime-local" />
+                   </label>
+                   <label class="field">
+                     <span>下次跟进</span>
+                     <input id="touchpointNextFollowAt" type="datetime-local" />
+                   </label>
+                 </div>
+                 <label class="field">
+                   <span>备注</span>
+                   <textarea id="touchpointNotes" class="short-textarea" spellcheck="false"></textarea>
+                 </label>
+                 <button id="saveTouchpointBtn" type="button">保存沟通</button>
+                 <div id="touchpointList" class="timeline-list"></div>
+               </section>
+
+               <section class="panel" id="schedulePanel">
+                 <div class="section-head">
+                   <div>
+                     <h2>计划节点</h2>
+                     <p class="muted-text">下次检测、反馈、交付和复盘节点。</p>
+                   </div>
+                 </div>
+                 <div class="form-grid">
+                   <label class="field">
+                     <span>节点类型</span>
+                     <select id="scheduleType">
+                       <option value="下次检测">下次检测</option>
+                       <option value="客户反馈">客户反馈</option>
+                       <option value="交付报告">交付报告</option>
+                       <option value="复盘">复盘</option>
+                     </select>
+                   </label>
+                   <label class="field">
+                     <span>状态</span>
+                     <select id="scheduleStatus">
+                       <option value="待处理">待处理</option>
+                       <option value="进行中">进行中</option>
+                       <option value="已完成">已完成</option>
+                     </select>
+                   </label>
+                 </div>
+                 <label class="field">
+                   <span>标题</span>
+                   <input id="scheduleTitle" spellcheck="false" placeholder="例如：T+3 豆包曝光复测" />
+                 </label>
+                 <div class="form-grid">
+                   <label class="field">
+                     <span>时间</span>
+                     <input id="scheduleDueAt" type="datetime-local" />
+                   </label>
+                   <label class="field">
+                     <span>负责人</span>
+                     <input id="scheduleOwner" spellcheck="false" />
+                   </label>
+                 </div>
+                 <label class="field">
+                   <span>备注</span>
+                   <textarea id="scheduleNotes" class="short-textarea" spellcheck="false"></textarea>
+                 </label>
+                 <button id="saveScheduleBtn" type="button">保存节点</button>
+                 <div id="scheduleList" class="schedule-list"></div>
+               </section>
+
+               <details open class="advanced-drawer">
+                 <summary>系统与数据文件</summary>
+                 <div class="toolbar compact system-actions">
+                   <button id="refreshSystemBtn" type="button">刷新状态</button>
+                   <a class="ghost" href="http://127.0.0.1:5678/" target="_blank">打开 n8n</a>
+                 </div>
+                 <label class="field">
+                   <span>历史记录文件</span>
+                   <select id="dbSelect"></select>
+                 </label>
+                 <label class="field">
+                   <span>手动路径</span>
+                   <input id="dbPath" spellcheck="false" />
+                 </label>
+                 <div class="system-grid" id="systemGrid"></div>
+               </details>
+             </aside>
+           </div>
+
+           
+         </section>
+
+        <section class="view" id="view-content">
+          <div class="workspace-stack">
+            <section class="workspace-section hero-panel content-studio-hero">
+              <div>
+                <span class="section-kicker">生成发布</span>
+                <h2>生成发布</h2>
+                <p class="muted-text">管理内容策略、文章生成、质检、发文队列和发布回执；真实发文仍保留人工确认。</p>
+              </div>
+              <div class="hero-actions">
+                <button type="button" data-jump-view="delivery">查看交付</button>
+                <button class="ghost" type="button" data-jump-view="settings">接口设置</button>
+              </div>
+            </section>
+
+            <section class="panel content-flow-panel" aria-label="生成发布闭环总览">
+              <div class="section-head planner-head">
+                <div>
+                  <span class="section-kicker">流程闭环</span>
+                  <h2>生成发布总览</h2>
+                  <p class="muted-text">把任务编排、生文、质检、结构化回流、智能媒介推荐、发布确认和交付检测连成同一条路径。</p>
+                </div>
+                <div class="hero-actions">
+                  <button id="contentFlowPrimaryBtn" type="button">生成到发文前</button>
+                  <button class="ghost" type="button" data-jump-view="delivery">进入监测交付</button>
+                </div>
+              </div>
+              <div id="contentFlowMetrics" class="content-flow-metrics"></div>
+              <div class="content-flow-layout">
+                <div id="contentWorkflowMap" class="content-workflow-map"></div>
+                <aside class="content-flow-aside">
+                  <div class="sub-panel-head">
+                    <h3>下一步动作</h3>
+                    <span class="mini-badge warn">行动</span>
+                  </div>
+                  <div id="contentFlowNextAction" class="content-next-action"></div>
+                  <div class="sub-panel-head">
+                    <h3>发布前控制点</h3>
+                    <span class="mini-badge">风控</span>
+                  </div>
+                  <div id="contentFlowRiskList" class="content-risk-list"></div>
+                </aside>
+              </div>
+            </section>
+
+            <section class="panel content-command-panel">
+              <div class="section-head planner-head">
+                <div>
+                  <span class="section-kicker">发布指挥</span>
+                  <h2>生成发布执行台</h2>
+                  <p class="muted-text">把结构化质检回流、智能媒介推荐、发布人工门禁和回执巡检入口集中到一处。</p>
+                </div>
+                <div class="hero-actions">
+                  <button id="contentCommandPrimaryBtn" type="button">执行下一步</button>
+                  <button class="ghost" id="contentCommandInspectBtn" type="button">定位阻断项</button>
+                </div>
+              </div>
+              <div id="contentCommandPanel" class="content-command-grid"></div>
+            </section>
+
+            <section class="content-planner">
+              <div class="section-head planner-head">
+                <div>
+                  <span class="section-kicker">任务编排</span>
+                  <h2>生成发布编排总控</h2>
+                  <p class="muted-text">把核心词、模板、模型、媒介、质检和人工抽检串成一条可执行流程。</p>
+                </div>
+                <div class="hero-actions">
+                  <button id="applyContentPlanBtn" type="button">应用编排到生成资料</button>
+                  <button class="ghost" type="button" data-jump-view="settings">管理接口配置</button>
+                </div>
+              </div>
+              <div id="contentPlanSummary" class="content-plan-summary"></div>
+              <div id="contentPlanSteps" class="content-plan-steps"></div>
+              <div class="content-planner-grid">
+                <div class="planner-fields">
+                  <label class="field">
+                    <span>默认模板</span>
+                    <select id="contentPlanTemplate"></select>
+                  </label>
+                  <label class="field">
+                    <span>生成模型</span>
+                    <select id="contentPlanModel"></select>
+                  </label>
+                  <label class="field">
+                    <span>人工抽检文章</span>
+                    <select id="contentPlanReviewArticle"></select>
+                  </label>
+                  <div class="field planner-media-field">
+                    <span>媒介平台</span>
+                    <div id="contentPlanMediaOptions" class="media-option-grid"></div>
+                  </div>
+                </div>
+                <aside class="planner-side">
+                  <div id="contentPlanAdvice" class="plan-advice"></div>
+                  <div class="planner-side-block">
+                    <div class="sub-panel-head">
+                      <h3>智能媒介推荐</h3>
+                      <span class="mini-badge">媒介</span>
+                    </div>
+                    <div id="contentMediaRecommendation" class="insight-list"></div>
+                  </div>
+                  <div class="planner-side-block">
+                    <div class="sub-panel-head">
+                      <h3>结构化错误回流</h3>
+                      <span class="mini-badge warn">质检</span>
+                    </div>
+                    <div id="contentErrorFeedback" class="insight-list"></div>
+                  </div>
+                  <div class="manual-review-actions">
+                    <button id="markManualReviewPassBtn" type="button">人工抽检通过</button>
+                    <button id="markManualReviewRejectBtn" class="ghost" type="button">驳回重编排</button>
+                  </div>
+                  <label class="checkline danger">
+                    <input id="contentPlanPublishConfirm" type="checkbox" />
+                    <span>已确认发布前人工复核</span>
+                  </label>
+                </aside>
+              </div>
+            </section>
+
+            <div class="intake-layout">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>公司资料导入</h2>
+                    <p class="muted-text">生成项目、文章、发文队列和检测队列。</p>
+                  </div>
+                </div>
+                <label class="field">
+                  <span>导入结构化资料文件</span>
+                  <input id="intakeFile" type="file" accept=".json,application/json" />
+                </label>
+                <label class="field">
+                  <span>客户资料（结构化）</span>
+                  <textarea id="intakeJson" spellcheck="false"></textarea>
+                </label>
+                <div class="toolbar compact">
+                  <button id="loadSampleBtn" type="button">载入样例</button>
+                  <button id="formatIntakeBtn" class="ghost" type="button">格式化</button>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>生成设置</h2>
+                    <p class="muted-text">文章生成必须调用已配置的线上模型 API；可在系统面板选择供应商和模型。</p>
+                  </div>
+                </div>
+                <div id="intakePreview" class="intake-preview"></div>
+                <label class="field">
+                  <span>输出目录</span>
+                  <input id="runOutputDir" spellcheck="false" />
+                </label>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>最多文章数</span>
+                    <input id="maxArticleTasks" type="number" min="1" max="50" value="4" />
+                  </label>
+                  <label class="field">
+                    <span>每个词平台数</span>
+                    <input id="channelsPerKeyword" type="number" min="1" max="20" value="2" />
+                  </label>
+                </div>
+                <label class="checkline">
+                  <input id="skipOllama" type="checkbox" />
+                  <span>仅验证流程，不调用线上模型</span>
+                </label>
+                <label class="checkline">
+                  <input id="disableKeywordExpansion" type="checkbox" checked />
+                  <span>不自动扩展核心词</span>
+                </label>
+                <button id="runDraftBtn" type="button">生成到发文前</button>
+                <div id="runResult" class="run-result"></div>
+              </section>
+            </div>
+
+            <div class="split wide content-review-grid">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>文章列表</h2>
+                    <p class="muted-text">按关键词和状态筛选，选择后在右侧审阅。</p>
+                  </div>
+                </div>
+                <div class="filters">
+                  <label>
+                    <span>关键词</span>
+                    <select id="articleKeywordFilter"></select>
+                  </label>
+                  <label>
+                    <span>状态</span>
+                    <select id="articleStatusFilter"></select>
+                  </label>
+                </div>
+                <div class="table-wrap">
+                  <table id="articleTable"></table>
+                </div>
+              </section>
+              <section class="reader">
+                <div class="reader-head">
+                  <span id="articleMeta">未选择文章</span>
+                  <button id="copyArticleBtn" type="button">复制正文</button>
+                </div>
+                <article id="articleReader"></article>
+              </section>
+            </div>
+
+            <div class="workspace-band two-col">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>文章质检</h2>
+                    <p class="muted-text">记录标题一致性、地域词、品牌事实、竞品联系方式和合规风险。</p>
+                  </div>
+                </div>
+                <div id="qualitySummary" class="mini-metrics"></div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>文章</span>
+                    <select id="qualityArticleSelect"></select>
+                  </label>
+                  <label class="field">
+                    <span>结论</span>
+                    <select id="qualityStatus">
+                      <option value="通过">通过</option>
+                      <option value="需修复">需修复</option>
+                      <option value="高风险">高风险</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>评分</span>
+                    <input id="qualityScore" type="number" min="0" max="100" value="80" />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>问题，一行一个</span>
+                  <textarea id="qualityIssues" class="short-textarea" spellcheck="false"></textarea>
+                </label>
+                <label class="field">
+                  <span>修复建议，一行一个</span>
+                  <textarea id="qualitySuggestions" class="short-textarea" spellcheck="false"></textarea>
+                </label>
+                <div class="quality-issue-palette" aria-label="结构化质检失败原因">
+                  <button class="ghost quality-issue-chip" type="button" data-quality-issue="禁用词触发" data-quality-suggestion="替换敏感词并重编排相关段落。">禁用词触发</button>
+                  <button class="ghost quality-issue-chip" type="button" data-quality-issue="品牌露出不足" data-quality-suggestion="增加品牌名、产品名和场景露出。">品牌露出不足</button>
+                  <button class="ghost quality-issue-chip" type="button" data-quality-issue="核心词密度不足" data-quality-suggestion="补齐核心词和变体词密度。">核心词密度不足</button>
+                  <button class="ghost quality-issue-chip" type="button" data-quality-issue="联系方式缺失" data-quality-suggestion="补录联系方式或引用来源。">联系方式缺失</button>
+                  <button class="ghost quality-issue-chip" type="button" data-quality-issue="格式结构错误" data-quality-suggestion="重排标题、段落和小标题层级。">格式结构错误</button>
+                  <button class="ghost quality-issue-chip" type="button" data-quality-issue="宣传风险过高" data-quality-suggestion="降低夸张表达并补充事实依据。">宣传风险过高</button>
+                </div>
+                <button id="saveQualityCheckBtn" type="button">保存质检</button>
+                <div class="table-wrap compact-table">
+                  <table id="qualityTable"></table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>发文队列与回执</h2>
+                    <p class="muted-text">不直连真实平台接口，只管理队列、人工确认、链接、订单和失败原因。</p>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>本轮最多发布</span>
+                    <input id="publishLimit" type="number" min="1" max="100" value="4" />
+                  </label>
+                  <label class="field">
+                    <span>记录回执任务</span>
+                    <select id="publishReceiptTask"></select>
+                  </label>
+                </div>
+                <label class="checkline danger">
+                  <input id="confirmPublish" type="checkbox" />
+                  <span>我确认执行发布队列动作</span>
+                </label>
+                <div class="toolbar compact">
+                  <button id="publishNowBtn" type="button">执行发布队列</button>
+                </div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>发布链接</span>
+                    <input id="publishReceiptUrl" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span>订单号</span>
+                    <input id="publishReceiptOrder" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span>链接状态</span>
+                    <select id="publishReceiptStatus">
+                      <option value="已发布待收录">已发布待收录</option>
+                      <option value="已收录">已收录</option>
+                      <option value="失败">失败</option>
+                      <option value="待检查">待检查</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">
+                  <span>失败原因或备注</span>
+                  <textarea id="publishReceiptNotes" class="short-textarea" spellcheck="false"></textarea>
+                </label>
+                <button id="savePublishReceiptBtn" type="button">保存发布回执</button>
+              </section>
+            </div>
+
+            <section class="panel full post-publish-control-panel">
+              <div class="section-head planner-head">
+                <div>
+                  <span class="section-kicker">发布后闭环</span>
+                  <h2>发布到交付控制台</h2>
+                  <p class="muted-text">发布确认、回执、链接巡检、T+ 检测、分支判断和报告生成必须在同一条操作链里闭合。</p>
+                </div>
+                <div class="toolbar compact post-publish-actions">
+                  <button id="postPublishPrimaryBtn" type="button">继续下一步</button>
+                  <button id="postPublishOpenDeliveryBtn" class="ghost" type="button">进入监测交付</button>
+                </div>
+              </div>
+              <div id="postPublishSummary" class="post-publish-summary"></div>
+              <div id="postPublishTimeline" class="post-publish-timeline"></div>
+              <div id="postPublishNext" class="post-publish-next"></div>
+            </section>
+
+            <section class="panel full">
+              <div class="section-head">
+                <div>
+                  <h2>发文任务明细</h2>
+                  <p class="muted-text">队列状态、发布链接和订单号。</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="publishTable"></table>
+              </div>
+              <div class="table-wrap compact-table">
+                <table id="publishReceiptTable"></table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-delivery">
+          <div class="workspace-stack">
+            <section class="workspace-section hero-panel">
+              <div>
+                <span class="section-kicker">监测交付</span>
+                <h2>检测交付</h2>
+                  <p class="muted-text">管理 T+ 检测、智能曝光批次、链接检查、量化评分、补发建议和交付报告。</p>
+              </div>
+              <div class="hero-actions">
+                <button id="reportBtn" type="button">生成报告</button>
+                <button class="ghost" id="branchBtn" type="button">生成分支判断</button>
+              </div>
+            </section>
+
+            <section class="delivery-planner" aria-label="GEO 监测交付复投总控">
+              <div class="section-head planner-head">
+                <div>
+                  <span class="section-kicker">交付总控</span>
+                  <h2>监测交付总控</h2>
+                  <p class="muted-text">把发布资产、T+ 检测、分支判断、补发复测和报告交付放在同一条闭环里追踪。</p>
+                </div>
+                <div class="toolbar compact delivery-plan-actions">
+                  <button id="deliveryPlanDetectBtn" type="button">运行检测</button>
+                  <button id="deliveryPlanBranchBtn" class="ghost" type="button">分支判断</button>
+                  <button id="deliveryPlanRegenBtn" class="ghost" type="button">生成补发</button>
+                  <button id="deliveryPlanReportBtn" class="ghost" type="button">交付报告</button>
+                </div>
+              </div>
+              <div id="deliveryPlanSummary" class="delivery-plan-summary"></div>
+              <section class="delivery-command-panel">
+                <div class="sub-panel-head">
+                  <h3>交付指挥台</h3>
+                  <span class="mini-badge warn">当前判断</span>
+                </div>
+                <div id="deliveryCommandPanel" class="delivery-command-grid"></div>
+              </section>
+              <div id="deliveryPlanSteps" class="delivery-plan-steps"></div>
+              <section class="delivery-loop-panel">
+                <div class="sub-panel-head">
+                  <h3>交付闭环门禁</h3>
+                  <span class="mini-badge">闭环</span>
+                </div>
+                <div id="deliveryLoopGate" class="delivery-loop-gate"></div>
+              </section>
+              <section class="delivery-result-panel" aria-label="检测到交付结果总览">
+                <div class="sub-panel-head">
+                  <h3>检测结果链路</h3>
+                  <span class="mini-badge warn">结果</span>
+                </div>
+                <div id="deliveryResultPanel" class="delivery-result-grid"></div>
+              </section>
+              <div class="delivery-planner-grid">
+                <section class="delivery-plan-block">
+                  <div class="sub-panel-head">
+                    <h3>分支判断</h3>
+                    <span class="mini-badge">分支</span>
+                  </div>
+                  <div id="deliveryBranchDecision" class="delivery-branch-decision"></div>
+                </section>
+                <section class="delivery-plan-block">
+                  <div class="sub-panel-head">
+                    <h3>低曝光词</h3>
+                    <span class="mini-badge">关键词</span>
+                  </div>
+                  <div id="deliveryLowKeywords" class="delivery-keyword-list"></div>
+                </section>
+                <section class="delivery-plan-block">
+                  <div class="sub-panel-head">
+                    <h3>下一步动作</h3>
+                    <span class="mini-badge warn">下一步</span>
+                  </div>
+                  <div id="deliveryNextActions" class="delivery-action-list"></div>
+                </section>
+                <aside class="planner-side delivery-plan-side">
+                  <div class="sub-panel-head">
+                    <h3>复投建议</h3>
+                    <span class="mini-badge">建议</span>
+                  </div>
+                  <div id="deliveryPlanAdvice" class="plan-advice"></div>
+                </aside>
+              </div>
+            </section>
+
+            <div class="metrics" id="deliveryMetrics"></div>
+
+            <div class="workspace-band two-col">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>基线与效果可信度</h2>
+                    <p class="muted-text">明确投放前基线是否真实存在，以及当前结果是否具备可交付的比较基础。</p>
+                  </div>
+                </div>
+                <div id="deliveryBaselinePanel" class="insight-grid"></div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>无痕与巡检状态</h2>
+                    <p class="muted-text">不把服务健康误当成检测可信度；无痕环境和存活率巡检要分开展示。</p>
+                  </div>
+                </div>
+                <div id="deliveryTrustPanel" class="insight-grid"></div>
+              </section>
+            </div>
+
+            <div class="workspace-band two-col">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>检测计划</h2>
+                    <p class="muted-text">T+1 / T+3 / T+7 / 周检任务。</p>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>检测批次</span>
+                    <select id="detectionCheckpoint">
+                      <option value="">全部待检测</option>
+                      <option value="T+1">T+1</option>
+                      <option value="T+3">T+3</option>
+                      <option value="T+7">T+7</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>本轮最多检测</span>
+                    <input id="detectionLimit" type="number" min="1" max="100" value="6" />
+                  </label>
+                </div>
+                <label class="checkline">
+                  <input id="forceDetection" type="checkbox" checked />
+                  <span>强制检测，不等待计划时间</span>
+                </label>
+                <button id="detectNowBtn" type="button">运行检测</button>
+                <div class="table-wrap compact-table">
+                  <table id="detectionTaskTable"></table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>评分与补发</h2>
+                    <p class="muted-text">默认达标线：整体曝光和豆包曝光均不低于 50%。</p>
+                  </div>
+                </div>
+                <div id="deliveryAdvice" class="advice-list"></div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>最多补发轮次</span>
+                    <input id="maxRetryRounds" type="number" min="0" max="10" value="2" />
+                  </label>
+                  <label class="field">
+                    <span>报告类型</span>
+                    <select id="reportMode">
+                      <option value="delivery" selected>交付报告</option>
+                      <option value="manual">人工复核报告</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="toolbar compact">
+                  <button id="regenBtn" class="ghost" type="button">生成补发任务</button>
+                </div>
+                <details open class="advanced-drawer slim-drawer">
+                  <summary>同步与运行记录</summary>
+                  <label class="field">
+                    <span>同步范围</span>
+                    <select id="syncScope">
+                      <option value="overview" selected>总览</option>
+                      <option value="full">全量明细</option>
+                    </select>
+                  </label>
+                  <label class="checkline">
+                    <input id="syncDryRun" type="checkbox" checked />
+                    <span>只预演，不写入</span>
+                  </label>
+                  <button id="syncFeishuBtn" type="button">同步飞书</button>
+                </details>
+                <div id="actionLog" class="action-log"></div>
+              </section>
+            </div>
+
+            <section class="panel full">
+              <div class="section-head">
+                <div>
+                  <h2>检测结果与链接检查</h2>
+                  <p class="muted-text">模型回答、来源证据、发布链接状态和收录状态。</p>
+                </div>
+              </div>
+              <div id="linkInspectionRelay" class="link-inspection-relay"></div>
+              <div class="split">
+                <div class="table-wrap">
+                  <table id="detectionResultTable"></table>
+                </div>
+                <div class="table-wrap">
+                  <table id="linkCheckTable"></table>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel full">
+              <div class="exposure-route" aria-label="曝光检测流程">
+                <span>01 生成问题</span>
+                <span>02 自动或人工提问</span>
+                <span>03 导入回答</span>
+                <span>04 导出表格</span>
+              </div>
+              <div class="exposure-shell">
+                <section class="exposure-create-panel">
+                  <div class="section-head">
+                    <div>
+                      <h2>新建曝光检测</h2>
+                      <p class="muted-text">按公司、产品和核心词生成检测问题。</p>
+                    </div>
+                    <button id="fillExposureFromProjectBtn" class="ghost" type="button">带入当前项目</button>
+                  </div>
+                  <div class="form-grid">
+                    <label class="field">
+                      <span>公司名</span>
+                      <input id="exposureCompanyName" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span>品牌名</span>
+                      <input id="exposureBrandName" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span>产品/核心对象</span>
+                      <input id="exposureProductName" spellcheck="false" placeholder="例如：胡桃木凳子" />
+                    </label>
+                    <label class="field">
+                      <span>问题数量</span>
+                      <input id="exposureQuestionCount" type="number" min="1" max="200" value="20" />
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span>核心词，一行一个</span>
+                    <textarea id="exposureKeywords" class="short-textarea" spellcheck="false" placeholder="胡桃木凳子&#10;实木凳子&#10;高端家具厂"></textarea>
+                  </label>
+                  <div class="form-grid">
+                    <label class="field">
+                      <span>目标平台，一行一个</span>
+                      <textarea id="exposurePlatforms" class="short-textarea" spellcheck="false">豆包</textarea>
+                    </label>
+                    <label class="field">
+                      <span>品牌别名，一行一个</span>
+                      <textarea id="exposureAliases" class="short-textarea" spellcheck="false"></textarea>
+                    </label>
+                  </div>
+                  <button id="createExposureSessionBtn" type="button">生成检测问题</button>
+                </section>
+
+                <section class="exposure-history-panel">
+                  <div class="section-head">
+                    <div>
+                      <h2>检测批次</h2>
+                      <p class="muted-text">同一公司保留基线、发文后和复测记录。</p>
+                    </div>
+                    <button id="reloadExposureBtn" class="ghost" type="button">刷新</button>
+                  </div>
+                  <div class="table-wrap compact-table">
+                    <table id="exposureSessionTable"></table>
+                  </div>
+                </section>
+              </div>
+
+              <section class="exposure-workspace">
+                <div class="section-head">
+                  <div>
+                    <h2 id="exposureSessionTitle">未选择检测批次</h2>
+                    <p id="exposureSessionMeta" class="muted-text">先生成或选择一个检测批次。</p>
+                  </div>
+                  <div class="toolbar compact">
+                    <label class="inline-field">
+                      <span>本轮自动采集</span>
+                      <input id="exposureAutoLimit" type="number" min="1" max="50" value="1" />
+                    </label>
+                      <label class="checkline slim">
+                        <input id="exposureAllowManualLogin" type="checkbox" checked />
+                        <span>允许人工登录</span>
+                      </label>
+                      <button id="prepareExposureSessionBtn" class="ghost" type="button">扫码登录 / 验证会话</button>
+                      <button id="runExposureAutoBtn" type="button">自动采集</button>
+                      <button id="generateExposureRulesBtn" class="ghost" type="button">生成来源规则</button>
+                      <button id="exportExposureBtn" class="ghost" type="button">导出表格</button>
+                  </div>
+                </div>
+                <div class="metrics" id="exposureMetrics"></div>
+                <div class="exposure-capture-grid">
+                  <section class="sub-panel exposure-question-panel">
+                    <div class="sub-panel-head">
+                      <h3>问题清单</h3>
+                      <span id="exposureQuestionCountLabel" class="mini-badge">0 个问题</span>
+                    </div>
+                    <div class="table-wrap exposure-question-table">
+                      <table id="exposureQuestionTable"></table>
+                    </div>
+                  </section>
+                  <section class="sub-panel exposure-import-panel">
+                    <div class="sub-panel-head">
+                      <h3>导入一次回答</h3>
+                      <span class="mini-badge warn">逐条保存</span>
+                    </div>
+                    <label class="field">
+                      <span>平台</span>
+                      <select id="exposureCapturePlatform"></select>
+                    </label>
+                    <label class="field">
+                      <span>问题</span>
+                      <select id="exposureCaptureQuestion"></select>
+                    </label>
+                    <label class="field">
+                      <span>分享链接</span>
+                      <input id="exposureShareUrl" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span>本地网页文件路径</span>
+                      <input id="exposureHtmlPath" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span>回答文本或网页内容</span>
+                      <textarea id="exposureAnswerText" class="capture-textarea" spellcheck="false"></textarea>
+                    </label>
+                    <label class="checkline">
+                      <input id="exposureFetchUrl" type="checkbox" checked />
+                      <span>如果只填分享链接，允许系统下载页面文本</span>
+                    </label>
+                    <button id="recordExposureCaptureBtn" type="button">分析并保存</button>
+                  </section>
+                </div>
+                <section class="sub-panel exposure-results-panel">
+                  <div class="sub-panel-head">
+                    <h3>采集结果</h3>
+                    <span id="exposureCaptureCountLabel" class="mini-badge">0 条记录</span>
+                  </div>
+                  <div class="table-wrap exposure-result-table">
+                    <table id="exposureCaptureTable"></table>
+                  </div>
+                </section>
+              </section>
+            </section>
+
+            <details class="advanced-drawer">
+              <summary>操作说明</summary>
+              <div class="guide-summary">
+                <ol>
+                  <li>公司管理维护资料、沟通、节点和指标。</li>
+                  <li>生成发布页生成内容、质检并记录发布回执。</li>
+                  <li>检测交付运行检测、导出表格并形成补发建议。</li>
+                </ol>
+              </div>
+              <div class="guide-grid" id="guideGrid"></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="settings-workspace">
+            <section class="settings-main">
+              <section class="workspace-section hero-panel settings-hero">
+                <div>
+                  <span class="section-kicker">系统面板</span>
+                  <h2>系统面板</h2>
+                  <p class="muted-text">集中管理模型、模板、媒介接口、检测平台、飞书同步和数据库路径。密钥保存后只显示掩码。</p>
+                </div>
+                <div class="hero-actions">
+                  <button id="saveSettingsBtn" type="button">保存设置</button>
+                  <button id="refreshSettingsBtn" class="ghost" type="button">刷新配置</button>
+                </div>
+              </section>
+
+              <div class="metrics settings-metrics" id="settingsSummary"></div>
+
+              <section class="panel full settings-readiness-panel">
+                <div class="section-head">
+                  <div>
+                    <span class="section-kicker">交付就绪</span>
+                    <h2>系统交付能力总览</h2>
+                    <p class="muted-text">把模型、模板、媒介、检测、无痕、发布门禁、飞书和数据库合并成一张可执行检查表。</p>
+                  </div>
+                </div>
+                <div id="settingsReadinessPanel" class="settings-readiness-grid"></div>
+              </section>
+
+              <section class="panel full settings-panel">
+                <div class="section-head">
+                  <div>
+                    <h2>到期计划执行结果</h2>
+                    <p class="muted-text">把系统自动推进的计划节点和失败项留在系统面板，方便运营复核。</p>
+                  </div>
+                  <button class="ghost" id="runDueSchedulePanelBtn" type="button">运行到期计划</button>
+                </div>
+                <div class="due-run-panel" data-due-schedule-run-panel></div>
+              </section>
+
+              <section class="panel full settings-panel">
+                <div class="section-head">
+                  <div>
+                    <h2>生产错误队列</h2>
+                    <p class="muted-text">集中处理命令、接口、检测、发布和报告生成中的结构化失败。</p>
+                  </div>
+                  <button class="ghost" id="refreshTaskErrorsBtn" type="button">刷新错误</button>
+                </div>
+                <div id="taskErrorQueue" class="action-log"></div>
+              </section>
+
+              <section class="panel full settings-panel">
+                <div class="section-head">
+                  <div>
+                    <h2>任务状态时间线</h2>
+                    <p class="muted-text">查看发布、检测、报告、重试和交付确认的状态迁移轨迹。</p>
+                  </div>
+                  <button class="ghost" id="refreshTaskStateEventsBtn" type="button">刷新时间线</button>
+                </div>
+                <div id="taskStateTimeline" class="action-log"></div>
+              </section>
+
+              <section class="panel full settings-panel">
+                <div class="section-head">
+                  <div>
+                    <h2>模型密钥与启用</h2>
+                    <p class="muted-text">配置文章生成、检测分析和流程判断使用的模型。空密钥不会覆盖已保存密钥。</p>
+                  </div>
+                </div>
+                <div class="settings-list" id="settingsAiList"></div>
+              </section>
+
+              <section class="panel full settings-panel">
+                <div class="section-head">
+                  <div>
+                    <h2>文章模板启停</h2>
+                    <p class="muted-text">预设模板来自本地模板库，可控制启用状态、词型和默认权重。</p>
+                  </div>
+                  <button id="importDefaultTemplatesBtn" class="ghost" type="button">导入默认模板</button>
+                </div>
+                <div class="settings-list compact" id="settingsTemplateList"></div>
+              </section>
+
+              <section class="panel full settings-panel" id="settingsMediaPanel">
+                <div class="section-head">
+                  <div>
+                    <h2>媒介平台接口</h2>
+                    <p class="muted-text">预设媒介比价、媒介盒子、发布桥和模拟模式。真实发布始终需要确认开关。</p>
+                  </div>
+                </div>
+                <div class="settings-list" id="settingsMediaList"></div>
+              </section>
+
+              <section class="panel full settings-panel">
+                <div class="section-head">
+                  <div>
+                    <h2>检测平台启用</h2>
+                    <p class="muted-text">配置豆包、DeepSeek、腾讯元宝、文心一言、通义千问、ChatGPT 和 Gemini 的检测方式。</p>
+                  </div>
+                  <div class="toolbar compact">
+                    <button class="ghost" type="button" id="testEnabledDetectionBtn">测试全部启用入口</button>
+                    <button id="runDueScheduleBtn" type="button">运行到期计划</button>
+                  </div>
+                </div>
+                <div class="settings-list compact" id="settingsDetectionList"></div>
+              </section>
+
+              <section class="panel full settings-panel">
+                <div class="section-head">
+                  <div>
+                    <h2>无痕采集可信度</h2>
+                    <p class="muted-text">检测结果只有在会话清理、通道隔离和首问模式明确时，才可作为严格交付证据。</p>
+                  </div>
+                  <button class="ghost" type="button" id="verifyStealthBtn">验证无痕环境</button>
+                </div>
+                <div class="settings-stealth-grid">
+                  <label class="checkline danger">
+                    <input id="settingStealthRequireVerified" type="checkbox" checked />
+                    <span>未验证无痕环境时阻断自动检测</span>
+                  </label>
+                  <label class="checkline">
+                    <input id="settingStealthSessionCleanup" type="checkbox" />
+                    <span>每次采集前清理 Session / Cookie / 本地缓存</span>
+                  </label>
+                  <label class="checkline">
+                    <input id="settingStealthProxyRotation" type="checkbox" />
+                    <span>启用代理池或通道切换</span>
+                  </label>
+                  <label class="checkline">
+                    <input id="settingStealthFingerprintIsolation" type="checkbox" />
+                    <span>启用浏览器指纹隔离</span>
+                  </label>
+                  <label class="checkline">
+                    <input id="settingStealthFirstQuestionMode" type="checkbox" />
+                    <span>强制首问纯净模式</span>
+                  </label>
+                  <label class="field">
+                    <span>代理/通道说明</span>
+                    <input id="settingStealthProxyProfile" spellcheck="false" placeholder="例如：住宅代理池 / 多出口通道 / 手动切换" />
+                  </label>
+                  <label class="field">
+                    <span>指纹策略</span>
+                    <input id="settingStealthFingerprintProfile" spellcheck="false" placeholder="例如：独立浏览器用户目录 + UA 固定策略" />
+                  </label>
+                  <label class="field">
+                    <span>验证记录</span>
+                    <input id="settingStealthVerificationNote" spellcheck="false" placeholder="记录最近一次环境验证结果" />
+                  </label>
+                </div>
+              </section>
+
+              <section class="panel full settings-panel">
+                <div class="section-head">
+                  <div>
+                    <h2>阈值、飞书与数据库</h2>
+                    <p class="muted-text">设置达标线、复投触发、飞书同步凭据和数据库路径（SQLite）。</p>
+                  </div>
+                </div>
+                <div class="settings-system-grid">
+                  <section class="sub-panel">
+                    <h3>检测阈值</h3>
+                    <div class="form-grid">
+                      <label class="field">
+                        <span>曝光达标线</span>
+                        <input id="settingExposureThreshold" type="number" min="0" max="1" step="0.05" />
+                      </label>
+                      <label class="field">
+                        <span>提及达标线</span>
+                        <input id="settingMentionThreshold" type="number" min="0" max="1" step="0.05" />
+                      </label>
+                      <label class="field">
+                        <span>交付达标线</span>
+                        <input id="settingDeliveryPassThreshold" type="number" min="0" max="1" step="0.05" />
+                      </label>
+                      <label class="field">
+                        <span>默认查询次数</span>
+                        <input id="settingDefaultQueryCount" type="number" min="1" max="100" />
+                      </label>
+                    </div>
+                  </section>
+
+                  <section class="sub-panel">
+                    <h3>飞书同步</h3>
+                    <div class="form-grid">
+                      <label class="field">
+                        <span>飞书应用 ID</span>
+                        <input id="settingFeishuAppId" spellcheck="false" />
+                      </label>
+                      <label class="field">
+                        <span>字段模式</span>
+                        <select id="settingFeishuFieldMode">
+                          <option value="id">字段 ID</option>
+                          <option value="name">字段名称</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>飞书应用密钥</span>
+                        <input id="settingFeishuAppSecret" spellcheck="false" placeholder="留空则保留已保存密钥" />
+                      </label>
+                      <label class="field">
+                        <span>飞书多维表格令牌</span>
+                        <input id="settingFeishuBaseToken" spellcheck="false" placeholder="留空则保留已保存 Token" />
+                      </label>
+                    </div>
+                    <label class="checkline">
+                      <input id="settingFeishuDryRun" type="checkbox" />
+                      <span>默认只预演，不写入飞书</span>
+                    </label>
+                    <button id="testFeishuBtn" class="ghost" type="button">测试飞书</button>
+                  </section>
+
+                  <section class="sub-panel">
+                    <h3>数据库路径</h3>
+                    <label class="field">
+                      <span>当前数据库路径（SQLite）</span>
+                      <input id="settingActiveDbPath" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span>备份目录</span>
+                      <input id="settingBackupDir" spellcheck="false" />
+                    </label>
+                    <div class="toolbar compact">
+                      <button id="testDatabaseBtn" class="ghost" type="button">测试路径</button>
+                      <button id="applyDatabaseBtn" type="button">切换数据库</button>
+                    </div>
+                  </section>
+                </div>
+              </section>
+            </section>
+
+            <aside class="settings-aside">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>配置概览</h2>
+                    <p class="muted-text">当前可用能力和最近测试状态。</p>
+                  </div>
+                </div>
+                <div class="system-grid settings-status-grid" id="settingsSystemGrid"></div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>安全确认</h2>
+                    <p class="muted-text">真实发文、密钥和数据库切换都在这里收口。</p>
+                  </div>
+                </div>
+                <label class="checkline danger">
+                  <input id="settingRequirePublishConfirm" type="checkbox" checked />
+                  <span>真实发文必须人工确认</span>
+                </label>
+                <label class="checkline">
+                  <input id="settingAllowRealPublishWithoutConfirm" type="checkbox" />
+                  <span>允许跳过发布确认</span>
+                </label>
+                <div id="settingsLastMessage" class="settings-message">配置尚未刷新。</div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>采集可信度与阻断规则</h2>
+                    <p class="muted-text">明确哪些能力已经接入，哪些仍然只是页面保留位，避免把演示态说成真实可交付。</p>
+                  </div>
+                </div>
+                <div id="settingsTrustCards" class="insight-grid"></div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>最近调度记录</h2>
+                    <p class="muted-text">到期计划 runner 每轮执行后会写入本地库。</p>
+                  </div>
+                </div>
+                <div id="settingsRunnerJobs" class="action-log"></div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <h2>最近设置记录</h2>
+                    <p class="muted-text">保存、测试和切库动作会留下记录。</p>
+                  </div>
+                </div>
+                <div id="settingsAuditLog" class="action-log"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="/ui/app.js"></script>
+  </body>
+</html>

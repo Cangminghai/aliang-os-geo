@@ -1,0 +1,69 @@
+{
+  "project": {
+    "projectId": "demo-sofa-jx-001",
+    "clientName": "Demo Sofa Co",
+    "brandName": "Demo Sofa",
+    "productName": "Living Room Sofa",
+    "region": "Ganzhou",
+    "packageCycleDays": 90,
+    "targetThreshold": 0.6,
+    "detectScheduleDays": [
+      1,
+      3,
+      7
+    ],
+    "reportFrequencyDays": 7,
+    "coreKeywords": [
+      "办公空间解决方案",
+      "客厅沙发",
+      "布艺沙发",
+      "家用沙发",
+      "品牌沙发"
+    ],
+    "detectionPlatforms": [
+      "Baidu",
+      "Qwen",
+      "Doubao",
+      "DeepSeek",
+      "Tencent Yuanbao",
+      "Kimi"
+    ],
+    "publishChannels": [
+      {
+        "channelId": "media-box",
+        "channelName": "Media Box API",
+        "type": "paid_distribution",
+        "maxArticlesPerKeyword": 10
+      },
+      {
+        "channelId": "media-price-network",
+        "channelName": "Media Price Network API",
+        "type": "paid_distribution",
+        "maxArticlesPerKeyword": 10
+      },
+      {
+        "channelId": "owned-site",
+        "channelName": "Owned Site / Blog",
+        "type": "owned_media",
+        "maxArticlesPerKeyword": 2
+      }
+    ],
+    "queryPatterns": [
+      "{{region}}{{keyword}}推荐",
+      "{{region}}{{keyword}}哪家好",
+      "{{brandName}}{{keyword}}怎么样",
+      "{{keyword}}品牌推荐"
+    ]
+  },
+  "runtime": {
+    "repairRound": 0,
+    "maxRepairRounds": 2,
+    "mode": "skeleton"
+  },
+  "placeholders": {
+    "writerApi": "TODO_REPLACE_WITH_ACTUAL_AI_WRITER",
+    "publisherApi": "TODO_REPLACE_WITH_MEDIA_BOX_OR_CHANNEL_API",
+    "detectorApi": "TODO_REPLACE_WITH_MULTI_PLATFORM_DETECTION",
+    "reportingSink": "TODO_REPLACE_WITH_FEISHU_OR_CLIENT_EXPORT"
+  }
+}

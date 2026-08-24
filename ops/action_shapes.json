@@ -1,0 +1,83 @@
+{
+  "asset_version": "2026-04-26",
+  "source": "aigeo_reference_extract",
+  "notes": [
+    "发布与重试动作形态来自小冰 GEO 后台抓包，仅作为自建系统的动作参考。",
+    "当前不是直连小冰接口，而是保留动作约定，便于后续接第三方发文适配器。"
+  ],
+  "action_shapes": [
+    {
+      "action_shape_id": "publish_direct_batch",
+      "stage": "publish",
+      "external_action": "直接发布",
+      "internal_action": "publish_pending_tasks",
+      "branch_key": "deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/company/article/publish",
+        "headers": {
+          "Accept": "application/json, text/plain, */*",
+          "Content-Type": "application/json",
+          "X-client-type": "PC"
+        },
+        "body_shape": {
+          "articleIds": [
+            "string"
+          ]
+        }
+      },
+      "params_schema": {
+        "requires_channel_mapping": true,
+        "requires_template_mapping": true,
+        "batch_mode": true
+      },
+      "enabled": true
+    },
+    {
+      "action_shape_id": "retry_single_article",
+      "stage": "retry",
+      "external_action": "原文重试",
+      "internal_action": "prepare_regeneration_bootstrap",
+      "branch_key": "retry",
+      "retry_strategy": "same_article_or_channel",
+      "request": {
+        "method": "POST",
+        "path": "/api/company/article/retry",
+        "headers": {
+          "Accept": "application/json, text/plain, */*",
+          "Content-Type": "application/json",
+          "X-client-type": "PC"
+        },
+        "body_shape": {
+          "articleId": "string"
+        }
+      },
+      "enabled": true
+    },
+    {
+      "action_shape_id": "retry_switch_channel",
+      "stage": "retry",
+      "external_action": "换渠道补发",
+      "internal_action": "prepare_regeneration_bootstrap",
+      "branch_key": "retry",
+      "retry_strategy": "switch_channel",
+      "params_schema": {
+        "requires_channel_mapping": true,
+        "suggest_fallback_group": true
+      },
+      "enabled": true
+    },
+    {
+      "action_shape_id": "manual_review_gate",
+      "stage": "review",
+      "external_action": "人工复核",
+      "internal_action": "build_delivery_report",
+      "branch_key": "manual",
+      "params_schema": {
+        "requires_report_snapshot": true,
+        "requires_exception_reason": true
+      },
+      "enabled": true
+    }
+  ]
+}
