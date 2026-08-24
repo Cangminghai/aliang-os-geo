@@ -47,7 +47,6 @@ function Get-RelativePath {
 
 $sourceRoots = @(
     "README.md",
-    ".env.example",
     ".gitignore",
     "requirements.txt",
     "geo_mvp",
