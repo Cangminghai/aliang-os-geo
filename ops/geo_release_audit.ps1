@@ -59,10 +59,11 @@ $sourceRoots = @(
 
 $sourceFiles = New-Object System.Collections.Generic.List[System.IO.FileInfo]
 foreach ($root in $sourceRoots) {
-    if (Test-Path -LiteralPath $root -PathType Leaf) {
-        $sourceFiles.Add((Get-Item -LiteralPath $root)) | Out-Null
-    } elseif (Test-Path -LiteralPath $root -PathType Container) {
-        Get-ChildItem -LiteralPath $root -Recurse -File -Force -ErrorAction SilentlyContinue |
+    $sourcePath = Join-Path $repoRoot.Path $root
+    if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
+        $sourceFiles.Add((Get-Item -LiteralPath $sourcePath)) | Out-Null
+    } elseif (Test-Path -LiteralPath $sourcePath -PathType Container) {
+        Get-ChildItem -LiteralPath $sourcePath -Recurse -File -Force -ErrorAction SilentlyContinue |
             Where-Object {
                 $_.FullName -notmatch "\\__pycache__\\|\\node_modules\\|\\storage\\logs\\|\\output\\" -and
                 $_.Length -lt 8MB
